@@ -20,7 +20,7 @@ Each phase ends with: budgets passing in Lighthouse CI, Playwright + axe green, 
 - [x] Design system in `theme.json`: palette, fluid type, spacing, layout widths, shadows, radii
 - [x] Self-hosted variable font(s) + preload
 - [x] SVG icon system (sprite + `wub_shop_icon()` helper)
-- [ ] Critical/base CSS strategy; per-block CSS
+- [x] Critical/base CSS strategy; per-block CSS
 - [ ] LCP image preload / `fetchpriority`; lazy-load rules
 - [ ] Speculation Rules with WooCommerce exclusions
 - [ ] Cross-document View Transitions (progressive)

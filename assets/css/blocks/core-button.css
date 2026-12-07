@@ -1,0 +1,5 @@
+.wp-block-button__link {
+	transition:
+		background-color var(--wp--custom--duration--fast) var(--wp--custom--easing--standard),
+		color var(--wp--custom--duration--fast) var(--wp--custom--easing--standard);
+}

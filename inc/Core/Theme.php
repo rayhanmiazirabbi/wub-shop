@@ -10,8 +10,10 @@ declare( strict_types=1 );
 namespace WubShop\Core;
 
 use WubShop\Assets\AssetManager;
+use WubShop\Assets\BlockStyles;
 use WubShop\Assets\Manifest;
 use WubShop\Icons\IconRegistry;
+use WubShop\Performance\BaseCss;
 use WubShop\Performance\FontPreload;
 use WubShop\Performance\HeadCleanup;
 
@@ -69,6 +71,8 @@ final class Theme {
 		add_action( 'after_setup_theme', array( $this, 'setup' ) );
 		add_action( 'after_setup_theme', array( new HeadCleanup(), 'register' ) );
 		( new FontPreload() )->register();
+		( new BaseCss() )->register();
+		( new BlockStyles() )->register();
 
 		// Load core block CSS only for blocks present on the page.
 		add_filter( 'should_load_separate_core_block_assets', '__return_true' );

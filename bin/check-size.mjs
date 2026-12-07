@@ -13,7 +13,10 @@ const root = fileURLToPath( new URL( '..', import.meta.url ) );
 const budgets = JSON.parse(
 	readFileSync( join( root, 'benchmarks/budgets.json' ), 'utf8' )
 );
-const buildDir = join( root, 'assets/build' );
+const buildDirs = [
+	join( root, 'assets/build' ),
+	join( root, 'assets/css' ),
+];
 
 const walk = ( dir ) =>
 	existsSync( dir )
@@ -24,7 +27,7 @@ const walk = ( dir ) =>
 		: [];
 
 const totals = { css: 0, js: 0 };
-for ( const file of walk( buildDir ) ) {
+for ( const file of buildDirs.flatMap( walk ) ) {
 	const ext = extname( file ).slice( 1 );
 	if ( ! ( ext in totals ) ) {
 		continue;
