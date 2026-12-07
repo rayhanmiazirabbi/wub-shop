@@ -18,7 +18,7 @@ Each phase ends with: budgets passing in Lighthouse CI, Playwright + axe green, 
 - [x] Asset manager: registration, manifest versioning, conditional enqueue
 - [x] Head cleanup (emoji, oEmbed discovery, unneeded core output) — configurable
 - [x] Design system in `theme.json`: palette, fluid type, spacing, layout widths, shadows, radii
-- [ ] Self-hosted variable font(s) + preload
+- [x] Self-hosted variable font(s) + preload
 - [ ] SVG icon system (sprite + `wub_icon()` helper)
 - [ ] Critical/base CSS strategy; per-block CSS
 - [ ] LCP image preload / `fetchpriority`; lazy-load rules
