@@ -1,0 +1,83 @@
+<?php
+/**
+ * Theme options schema and sanitisation tests.
+ *
+ * @package WubShop
+ */
+
+declare( strict_types=1 );
+
+namespace WubShop\Tests\Unit\Core;
+
+use PHPUnit\Framework\TestCase;
+use WubShop\Core\Options;
+
+final class OptionsTest extends TestCase {
+
+	public function test_empty_input_yields_defaults(): void {
+		$this->assertSame( Options::defaults(), Options::sanitize( array() ) );
+		$this->assertSame( Options::defaults(), Options::sanitize( 'garbage' ) );
+	}
+
+	public function test_every_option_has_a_default_and_valid_type(): void {
+		foreach ( Options::schema() as $fields ) {
+			foreach ( $fields as $field ) {
+				$this->assertContains( $field['type'], array( 'boolean', 'string', 'integer' ) );
+				$this->assertArrayHasKey( 'default', $field );
+				if ( isset( $field['enum'] ) ) {
+					$this->assertContains( $field['default'], $field['enum'] );
+				}
+			}
+		}
+	}
+
+	public function test_enum_rejects_unknown_values(): void {
+		$result = Options::sanitize( array( 'header' => array( 'sticky' => 'reveal-or-else' ) ) );
+		$this->assertSame( 'always', $result['header']['sticky'] );
+
+		$result = Options::sanitize( array( 'header' => array( 'sticky' => ' off ' ) ) );
+		$this->assertSame( 'off', $result['header']['sticky'] );
+	}
+
+	public function test_booleans_are_coerced(): void {
+		$result = Options::sanitize( array( 'performance' => array( 'remove_emoji' => '0', 'view_transitions' => 'nonsense' ) ) );
+
+		$this->assertFalse( $result['performance']['remove_emoji'] );
+		$this->assertTrue( $result['performance']['view_transitions'] );
+	}
+
+	public function test_integers_are_clamped_and_validated(): void {
+		$this->assertSame( 2000, Options::sanitize( array( 'general' => array( 'content_width' => '99999' ) ) )['general']['content_width'] );
+		$this->assertSame( 0, Options::sanitize( array( 'general' => array( 'content_width' => -5 ) ) )['general']['content_width'] );
+		$this->assertSame( 0, Options::sanitize( array( 'general' => array( 'content_width' => 'wide' ) ) )['general']['content_width'] );
+		$this->assertSame( 960, Options::sanitize( array( 'general' => array( 'content_width' => '960' ) ) )['general']['content_width'] );
+	}
+
+	public function test_unknown_keys_and_groups_are_dropped(): void {
+		$result = Options::sanitize( array( 'evil' => array( 'x' => 1 ), 'header' => array( 'nope' => 1 ) ) );
+
+		$this->assertSame( Options::defaults(), $result );
+	}
+
+	public function test_lookup_reads_dotted_paths(): void {
+		$this->assertSame( 'always', Options::lookup( Options::defaults(), 'header.sticky' ) );
+		$this->assertNull( Options::lookup( Options::defaults(), 'header.missing' ) );
+		$this->assertNull( Options::lookup( Options::defaults(), 'header' ) );
+	}
+
+	public function test_rest_schema_mirrors_schema(): void {
+		$schema = Options::rest_schema();
+
+		$this->assertSame( 'object', $schema['type'] );
+		$this->assertSame( array( 'off', 'always' ), $schema['properties']['header']['properties']['sticky']['enum'] );
+		$this->assertSame( 2000, $schema['properties']['general']['properties']['content_width']['maximum'] );
+	}
+
+	public function test_existing_options_gain_commerce_defaults(): void {
+		$result = Options::sanitize( array( 'header' => array( 'sticky' => 'off' ) ) );
+		$this->assertSame( 'off', $result['header']['sticky'] );
+		$this->assertSame( 'grid', $result['shop']['view'] );
+		$this->assertTrue( $result['product']['gallery_zoom'] );
+		$this->assertSame( 'two-column', $result['checkout']['layout'] );
+	}
+}

@@ -6,29 +6,29 @@ Each phase ends with: budgets passing in Lighthouse CI, Playwright + axe green, 
 
 - [x] Initialise git repo
 - [x] Write plan documents
-- [ ] `style.css` header, `functions.php` bootstrap, minimal `theme.json`, `templates/index.html`
-- [ ] `composer.json` (PSR-4 `WubShop\`, PHPCS WPCS, PHPStan, PHPUnit)
-- [ ] `package.json` (build, lint, test scripts); ADR 0001: build tool choice
-- [ ] `.editorconfig`, ESLint, Stylelint, PHPCS configs
-- [ ] GitHub Actions: lint + test + size budget
-- [ ] Fixture store: demo products import script
+- [x] `style.css` header, `functions.php` bootstrap, minimal `theme.json`, `templates/index.html`
+- [x] `composer.json` (PSR-4 `WubShop\`, PHPCS WPCS, PHPStan, PHPUnit)
+- [x] `package.json` (build, lint, test scripts); ADR 0001: build tool choice
+- [x] `.editorconfig`, ESLint, Stylelint, PHPCS configs
+- [x] GitHub Actions: lint + test + size budget
+- [x] Fixture store: demo products import script
 
 ## Phase 1 — Core performance engine
 
-- [ ] Asset manager: registration, manifest versioning, conditional enqueue
-- [ ] Head cleanup (emoji, oEmbed discovery, unneeded core output) — configurable
-- [ ] Design system in `theme.json`: palette, fluid type, spacing, layout widths, shadows, radii
-- [ ] Self-hosted variable font(s) + preload
-- [ ] SVG icon system (sprite + `wub_icon()` helper)
-- [ ] Critical/base CSS strategy; per-block CSS
-- [ ] LCP image preload / `fetchpriority`; lazy-load rules
-- [ ] Speculation Rules with WooCommerce exclusions
-- [ ] Cross-document View Transitions (progressive)
-- [ ] Base templates: index, home, page, single, archive, search, 404
-- [ ] Theme options page foundation: `Options` class, `register_setting` schema, React admin shell, General/Header/Performance groups
-- [ ] 404 page, store notice styling
-- [ ] Blog templates: home, single, archive, category/tag/author, search
-- [ ] Header/footer parts; mobile drawer; sticky header; announcement bar
+- [x] Asset manager: registration, manifest versioning, conditional enqueue
+- [x] Head cleanup (emoji, oEmbed discovery, unneeded core output) — configurable
+- [x] Design system in `theme.json`: palette, fluid type, spacing, layout widths, shadows, radii
+- [x] Self-hosted variable font(s) + preload
+- [x] SVG icon system (sprite + `wub_shop_icon()` helper)
+- [x] Critical/base CSS strategy; per-block CSS
+- [x] LCP image preload / `fetchpriority`; lazy-load rules
+- [x] Speculation Rules with WooCommerce exclusions
+- [x] Cross-document View Transitions (progressive)
+- [x] Base templates: index, home, page, single, archive, search, 404
+- [x] Theme options page foundation: `Options` class, `register_setting` schema, React admin shell, General/Header/Performance groups
+- [x] 404 page, store notice styling
+- [x] Blog templates: home, single, archive, category/tag/author, search
+- [x] Header/footer parts; mobile drawer; sticky header; announcement bar
 - [ ] Lighthouse CI budgets wired and passing
 
 ## Phase 2 — Commerce essentials

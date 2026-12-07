@@ -1,0 +1,32 @@
+name: Lighthouse
+
+# Runs the budgets in benchmarks/lighthouserc.json against a running fixture
+# store (see bin/import-fixtures.sh). Manual: the fixture site is not
+# provisioned in CI yet.
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: Base URL of the fixture store, no trailing slash
+        required: true
+      paths:
+        description: Space-separated paths to audit
+        required: true
+        default: "/"
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Audit
+        env:
+          BASE_URL: ${{ inputs.base_url }}
+          PATHS: ${{ inputs.paths }}
+        run: |
+          args=()
+          for path in $PATHS; do args+=("--collect.url=${BASE_URL}${path}"); done
+          npx --yes @lhci/cli@0.15.x autorun --config=benchmarks/lighthouserc.json "${args[@]}"

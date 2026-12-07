@@ -1,0 +1,7 @@
+{
+	"$comment": "Initial theme payload budgets from docs/plan/02-performance.md. Measured over assets/build until the asset manager separates initial from on-demand bundles.",
+	"initialGzipKb": {
+		"css": 25,
+		"js": 30
+	}
+}

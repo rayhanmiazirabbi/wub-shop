@@ -1,0 +1,20 @@
+/*
+ * Cross-document View Transitions. Progressive: browsers without support
+ * ignore the at-rule and navigate normally. Short fade only, so navigation
+ * never feels slower. The header keeps its own layer so it does not fade.
+ */
+@media (prefers-reduced-motion: no-preference) {
+
+	@view-transition {
+		navigation: auto;
+	}
+
+	.wp-site-blocks > header {
+		view-transition-name: site-header;
+	}
+
+	::view-transition-group(root) {
+		animation-duration: var(--wp--custom--duration--base, 200ms);
+		animation-timing-function: var(--wp--custom--easing--standard, ease);
+	}
+}

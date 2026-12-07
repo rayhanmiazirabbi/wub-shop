@@ -1,0 +1,17 @@
+.wp-block-navigation__responsive-container.is-menu-open {
+	padding: var(--wp--preset--spacing--50);
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	z-index: var(--wp--custom--z-index--drawer);
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content {
+	gap: var(--wp--preset--spacing--40);
+	font-size: var(--wp--preset--font-size--large);
+}
+
+.wp-block-navigation__responsive-container-open,
+.wp-block-navigation__responsive-container-close {
+	min-inline-size: 44px;
+	min-block-size: 44px;
+}

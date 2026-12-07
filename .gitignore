@@ -4,6 +4,7 @@
 
 # Build artefacts (keep assets/ source files; ignore generated)
 /build/
+/assets/build/
 *.map
 
 # Tests / tooling

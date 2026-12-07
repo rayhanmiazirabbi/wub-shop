@@ -1,0 +1,11 @@
+.has-sticky-header .wp-site-blocks > header {
+	position: sticky;
+	inset-block-start: 0;
+	z-index: var(--wp--custom--z-index--sticky);
+	background: var(--wp--preset--color--base);
+	border-block-end: 1px solid var(--wp--preset--color--border);
+}
+
+.admin-bar.has-sticky-header .wp-site-blocks > header {
+	inset-block-start: var(--wp-admin--admin-bar--height, 32px);
+}

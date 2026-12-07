@@ -1,0 +1,28 @@
+{
+	"$comment": "URLs are passed on the command line (--collect.url) so the same config runs against any fixture site. Budgets mirror docs/plan/02-performance.md. Add shop, product, cart and checkout URLs as those templates ship.",
+	"ci": {
+		"collect": {
+			"numberOfRuns": 3,
+			"settings": {
+				"preset": "perf",
+				"formFactor": "mobile"
+			}
+		},
+		"assert": {
+			"assertions": {
+				"categories:performance": [ "error", { "minScore": 0.95 } ],
+				"largest-contentful-paint": [ "error", { "maxNumericValue": 2500 } ],
+				"cumulative-layout-shift": [ "error", { "maxNumericValue": 0.1 } ],
+				"total-blocking-time": [ "error", { "maxNumericValue": 200 } ],
+				"resource-summary:stylesheet:size": [ "error", { "maxNumericValue": 25600 } ],
+				"resource-summary:script:size": [ "error", { "maxNumericValue": 30720 } ],
+				"uses-rel-preload": "warn",
+				"offscreen-images": "error",
+				"unused-css-rules": "warn"
+			}
+		},
+		"upload": {
+			"target": "temporary-public-storage"
+		}
+	}
+}

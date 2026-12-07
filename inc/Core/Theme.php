@@ -1,0 +1,134 @@
+<?php
+/**
+ * Theme bootstrap service.
+ *
+ * @package WubShop
+ */
+
+declare( strict_types=1 );
+
+namespace WubShop\Core;
+
+use WubShop\Admin\OptionsPage;
+use WubShop\Assets\AssetManager;
+use WubShop\Assets\BlockStyles;
+use WubShop\Assets\Manifest;
+use WubShop\Icons\IconRegistry;
+use WubShop\Layout\Header;
+use WubShop\Performance\BaseCss;
+use WubShop\Performance\FontPreload;
+use WubShop\Performance\HeadCleanup;
+use WubShop\Performance\LcpImage;
+use WubShop\Performance\SpeculationRules;
+use WubShop\WooCommerce\StoreNotice;
+
+/**
+ * Central entry point. Registers core theme supports; feature services are
+ * added here as they are built, each registering its own hooks so a disabled
+ * feature registers nothing.
+ */
+final class Theme {
+
+	/**
+	 * Shared instance.
+	 *
+	 * @var Theme|null
+	 */
+	private static ?Theme $instance = null;
+
+	/**
+	 * Whether hooks have been registered.
+	 *
+	 * @var bool
+	 */
+	private bool $booted = false;
+
+	/**
+	 * Asset manager; feature services declare their assets on it.
+	 *
+	 * @var AssetManager|null
+	 */
+	private ?AssetManager $assets = null;
+
+	/**
+	 * Icon registry.
+	 *
+	 * @var IconRegistry|null
+	 */
+	private ?IconRegistry $icons = null;
+
+	/**
+	 * Get the shared instance.
+	 */
+	public static function instance(): Theme {
+		return self::$instance ??= new self();
+	}
+
+	/**
+	 * Register hooks. Safe to call more than once.
+	 */
+	public function boot(): void {
+		if ( $this->booted ) {
+			return;
+		}
+		$this->booted = true;
+
+		// Options first: its filters feed the feature services registered below.
+		( new Options() )->register();
+
+		add_action( 'after_setup_theme', array( $this, 'setup' ) );
+		add_action( 'after_setup_theme', array( new HeadCleanup(), 'register' ) );
+		( new FontPreload() )->register();
+		( new BaseCss() )->register();
+		( new LcpImage() )->register();
+		( new SpeculationRules() )->register();
+		( new Header() )->register();
+		( new BlockStyles() )->register();
+		( new StoreNotice() )->register();
+
+		// Load core block CSS only for blocks present on the page.
+		add_filter( 'should_load_separate_core_block_assets', '__return_true' );
+
+		( new OptionsPage( new Manifest( WUB_SHOP_DIR . '/assets/build', WUB_SHOP_VERSION ), get_theme_file_uri( 'assets/build' ) ) )->register();
+
+		$this->assets()->register();
+		$this->icons()->register();
+	}
+
+	/**
+	 * Shared icon registry. Child theme icons take priority.
+	 */
+	public function icons(): IconRegistry {
+		return $this->icons ??= new IconRegistry(
+			array_values(
+				array_unique(
+					array(
+						get_stylesheet_directory() . '/assets/icons',
+						get_template_directory() . '/assets/icons',
+					)
+				)
+			)
+		);
+	}
+
+	/**
+	 * Shared asset manager.
+	 */
+	public function assets(): AssetManager {
+		return $this->assets ??= new AssetManager(
+			new Manifest( WUB_SHOP_DIR . '/assets/build', WUB_SHOP_VERSION ),
+			get_theme_file_uri( 'assets/build' )
+		);
+	}
+
+	/**
+	 * Theme supports and translations.
+	 */
+	public function setup(): void {
+		load_theme_textdomain( 'wub-shop', WUB_SHOP_DIR . '/languages' );
+
+		add_theme_support( 'responsive-embeds' );
+		add_theme_support( 'editor-styles' );
+		add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script', 'navigation-widgets' ) );
+	}
+}
