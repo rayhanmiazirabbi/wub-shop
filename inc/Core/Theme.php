@@ -9,6 +9,10 @@ declare( strict_types=1 );
 
 namespace WubShop\Core;
 
+use WubShop\Assets\AssetManager;
+use WubShop\Assets\Manifest;
+use WubShop\Performance\HeadCleanup;
+
 /**
  * Central entry point. Registers core theme supports; feature services are
  * added here as they are built, each registering its own hooks so a disabled
@@ -31,6 +35,13 @@ final class Theme {
 	private bool $booted = false;
 
 	/**
+	 * Asset manager; feature services declare their assets on it.
+	 *
+	 * @var AssetManager|null
+	 */
+	private ?AssetManager $assets = null;
+
+	/**
 	 * Get the shared instance.
 	 */
 	public static function instance(): Theme {
@@ -47,6 +58,22 @@ final class Theme {
 		$this->booted = true;
 
 		add_action( 'after_setup_theme', array( $this, 'setup' ) );
+		add_action( 'after_setup_theme', array( new HeadCleanup(), 'register' ) );
+
+		// Load core block CSS only for blocks present on the page.
+		add_filter( 'should_load_separate_core_block_assets', '__return_true' );
+
+		$this->assets()->register();
+	}
+
+	/**
+	 * Shared asset manager.
+	 */
+	public function assets(): AssetManager {
+		return $this->assets ??= new AssetManager(
+			new Manifest( WUB_SHOP_DIR . '/assets/build', WUB_SHOP_VERSION ),
+			get_theme_file_uri( 'assets/build' )
+		);
 	}
 
 	/**
