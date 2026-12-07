@@ -44,7 +44,7 @@ Each phase ends with: budgets passing in Lighthouse CI, Playwright + axe green, 
 - [x] Cart/Checkout block styling; sticky order summary
 - [x] Mobile bottom navigation
 - [x] Search overlay (native WC search)
-- [ ] Engine plugin scaffold + module manager + swatches + instant search
+- [x] Engine plugin scaffold + module manager + swatches + instant search (browser verification still open)
 - [x] Theme options: Shop, Product page, Cart & checkout groups
 - [x] Checkout layout presets: two-column, one-column, express-first; minimal header and footer
 - [x] My Account orders, single order, addresses, account details styling (dashboard recent-order cards, reorder and status timeline still open)
