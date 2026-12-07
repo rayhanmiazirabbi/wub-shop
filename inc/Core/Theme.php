@@ -9,6 +9,7 @@ declare( strict_types=1 );
 
 namespace WubShop\Core;
 
+use WubShop\Admin\OptionsPage;
 use WubShop\Assets\AssetManager;
 use WubShop\Assets\BlockStyles;
 use WubShop\Assets\Manifest;
@@ -71,6 +72,9 @@ final class Theme {
 		}
 		$this->booted = true;
 
+		// Options first: its filters feed the feature services registered below.
+		( new Options() )->register();
+
 		add_action( 'after_setup_theme', array( $this, 'setup' ) );
 		add_action( 'after_setup_theme', array( new HeadCleanup(), 'register' ) );
 		( new FontPreload() )->register();
@@ -82,6 +86,8 @@ final class Theme {
 
 		// Load core block CSS only for blocks present on the page.
 		add_filter( 'should_load_separate_core_block_assets', '__return_true' );
+
+		( new OptionsPage( new Manifest( WUB_SHOP_DIR . '/assets/build', WUB_SHOP_VERSION ), get_theme_file_uri( 'assets/build' ) ) )->register();
 
 		$this->assets()->register();
 		$this->icons()->register();

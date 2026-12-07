@@ -1,0 +1,10 @@
+.wub-options {
+	max-width: 720px;
+	margin-block-start: 1rem;
+}
+
+.wub-options__group {
+	display: grid;
+	gap: 1.25rem;
+	padding-block: 1.5rem;
+}

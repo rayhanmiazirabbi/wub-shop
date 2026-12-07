@@ -9,6 +9,8 @@ declare( strict_types=1 );
 
 namespace WubShop\Performance;
 
+use WubShop\Core\Options;
+
 /**
  * Prints `assets/css/base.css` as an inline `<style>` early in `<head>`, so
  * first paint never waits for a stylesheet request. Everything else loads per
@@ -23,6 +25,11 @@ final class BaseCss {
 	public const FILE = 'assets/css/base.css';
 
 	/**
+	 * Optional stylesheet inlined when the `performance.view_transitions` option is on.
+	 */
+	public const TRANSITIONS_FILE = 'assets/css/view-transitions.css';
+
+	/**
 	 * Hook into WordPress.
 	 */
 	public function register(): void {
@@ -33,7 +40,7 @@ final class BaseCss {
 	 * Print the inline style tag.
 	 */
 	public function print_style(): void {
-		$css = apply_filters( 'wub_shop_base_css', self::load( WUB_SHOP_DIR . '/' . self::FILE ) );
+		$css = apply_filters( 'wub_shop_base_css', $this->source() );
 		$css = is_string( $css ) ? self::minify( $css ) : '';
 
 		if ( '' === $css ) {
@@ -42,6 +49,24 @@ final class BaseCss {
 
 		// CSS cannot be HTML-escaped without corrupting selectors; only a closing style tag is neutralised.
 		printf( "<style id=\"wub-shop-base\">%s</style>\n", str_ireplace( '</style', '<\/style', $css ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	}
+
+	/**
+	 * Base CSS plus the parts enabled in theme options.
+	 */
+	private function source(): string {
+		$css = self::load( WUB_SHOP_DIR . '/' . self::FILE );
+
+		if ( Options::get( 'performance.view_transitions' ) ) {
+			$css .= self::load( WUB_SHOP_DIR . '/' . self::TRANSITIONS_FILE );
+		}
+
+		$width = (int) Options::get( 'general.content_width' );
+		if ( $width > 0 ) {
+			$css .= sprintf( ':root{--wp--style--global--content-size:%dpx}', $width );
+		}
+
+		return $css;
 	}
 
 	/**

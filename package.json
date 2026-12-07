@@ -22,6 +22,10 @@
 	},
 	"devDependencies": {
 		"@fontsource-variable/inter": "5.3.1",
+		"@wordpress/api-fetch": "^8.3.0",
+		"@wordpress/components": "^45.1.0",
+		"@wordpress/element": "^10.3.0",
+		"@wordpress/i18n": "^7.3.0",
 		"@wordpress/interactivity": "^8.3.0",
 		"@wordpress/scripts": "^37.3.0"
 	}
