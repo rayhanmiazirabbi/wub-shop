@@ -37,9 +37,9 @@ Each phase ends with: budgets passing in Lighthouse CI, Playwright + axe green, 
 - [x] Templates: single-product, archive-product (also used for taxonomies), product-search-results, cart, checkout, order-confirmation, my-account
 - [x] Product cards with container queries, subgrid, a gallery hover image when available, and WooCommerce sale and stock information
 - [x] Product Collection and Product Filters styling, mobile filter sheet, grid/list switch and numbered pagination
-- [ ] Load more for the product catalogue
+- [x] Load more for the product catalogue (theme option, progressive enhancement over crawlable page links)
 - [x] Native product gallery with thumbnails, zoom, and lightbox
-- [ ] Additional product gallery layouts and video facade
+- [x] Additional product gallery layouts (thumbnails below or beside) and YouTube/Vimeo video facade (carousel and grid layouts still open)
 - [x] Mini-Cart drawer styling; cart indicator; Store API-driven counts
 - [x] Cart/Checkout block styling; sticky order summary
 - [x] Mobile bottom navigation

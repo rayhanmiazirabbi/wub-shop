@@ -77,7 +77,19 @@ final class OptionsTest extends TestCase {
 		$result = Options::sanitize( array( 'header' => array( 'sticky' => 'off' ) ) );
 		$this->assertSame( 'off', $result['header']['sticky'] );
 		$this->assertSame( 'grid', $result['shop']['view'] );
+		$this->assertSame( 'numbered', $result['shop']['pagination'] );
 		$this->assertTrue( $result['product']['gallery_zoom'] );
 		$this->assertSame( 'two-column', $result['checkout']['layout'] );
+	}
+
+	public function test_gallery_layout_accepts_only_known_layouts(): void {
+		$this->assertSame( 'thumbs-below', Options::defaults()['product']['gallery_layout'] );
+		$this->assertSame( 'thumbs-side', Options::sanitize( array( 'product' => array( 'gallery_layout' => 'thumbs-side' ) ) )['product']['gallery_layout'] );
+		$this->assertSame( 'thumbs-below', Options::sanitize( array( 'product' => array( 'gallery_layout' => 'masonry' ) ) )['product']['gallery_layout'] );
+	}
+
+	public function test_pagination_accepts_only_known_modes(): void {
+		$this->assertSame( 'load_more', Options::sanitize( array( 'shop' => array( 'pagination' => 'load_more' ) ) )['shop']['pagination'] );
+		$this->assertSame( 'numbered', Options::sanitize( array( 'shop' => array( 'pagination' => 'infinite' ) ) )['shop']['pagination'] );
 	}
 }

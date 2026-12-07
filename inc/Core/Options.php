@@ -55,16 +55,26 @@ final class Options {
 				),
 			),
 			'shop'        => array(
-				'view' => array(
+				'view'       => array(
 					'type'    => 'string',
 					'default' => 'grid',
 					'enum'    => array( 'grid', 'list' ),
 				),
+				'pagination' => array(
+					'type'    => 'string',
+					'default' => 'numbered',
+					'enum'    => array( 'numbered', 'load_more' ),
+				),
 			),
 			'product'     => array(
-				'gallery_zoom' => array(
+				'gallery_zoom'   => array(
 					'type'    => 'boolean',
 					'default' => true,
+				),
+				'gallery_layout' => array(
+					'type'    => 'string',
+					'default' => 'thumbs-below',
+					'enum'    => array( 'thumbs-below', 'thumbs-side' ),
 				),
 			),
 			'checkout'    => array(

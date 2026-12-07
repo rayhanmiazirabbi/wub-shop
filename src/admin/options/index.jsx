@@ -68,6 +68,25 @@ const GROUPS = [
 					{ value: 'list', label: __( 'List', 'wub-shop' ) },
 				],
 			},
+			{
+				key: 'pagination',
+				type: 'select',
+				label: __( 'Catalogue pagination', 'wub-shop' ),
+				help: __(
+					'Load more keeps numbered page links in the page for search engines and visitors without JavaScript.',
+					'wub-shop'
+				),
+				options: [
+					{
+						value: 'numbered',
+						label: __( 'Numbered pages', 'wub-shop' ),
+					},
+					{
+						value: 'load_more',
+						label: __( 'Load more button', 'wub-shop' ),
+					},
+				],
+			},
 		],
 	},
 	{
@@ -78,6 +97,21 @@ const GROUPS = [
 				key: 'gallery_zoom',
 				type: 'toggle',
 				label: __( 'Enable gallery zoom', 'wub-shop' ),
+			},
+			{
+				key: 'gallery_layout',
+				type: 'select',
+				label: __( 'Gallery thumbnails', 'wub-shop' ),
+				options: [
+					{
+						value: 'thumbs-below',
+						label: __( 'Below the main image', 'wub-shop' ),
+					},
+					{
+						value: 'thumbs-side',
+						label: __( 'Beside the main image', 'wub-shop' ),
+					},
+				],
 			},
 		],
 	},

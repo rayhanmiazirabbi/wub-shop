@@ -147,3 +147,24 @@
 		align-self: end;
 	}
 }
+
+/* Load more: the numbered links stay in the markup and return if the script fails. */
+.wub-load-more-active .wp-block-query-pagination {
+	display: none;
+}
+
+.wub-load-more {
+	display: flex;
+	justify-content: center;
+	margin-block-start: var(--wp--preset--spacing--50);
+}
+
+.wub-load-more__button {
+	min-block-size: 44px;
+	padding-inline: var(--wp--preset--spacing--50);
+}
+
+.wub-load-more__button[aria-disabled="true"] {
+	opacity: 0.6;
+	cursor: progress;
+}

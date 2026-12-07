@@ -10,6 +10,7 @@ declare( strict_types=1 );
 namespace WubShop\WooCommerce;
 
 use WubShop\Core\Options;
+use WubShop\Core\Theme;
 
 /** Registers the theme's WooCommerce templates, options, and assets. */
 final class Storefront {
@@ -26,7 +27,36 @@ final class Storefront {
 		add_filter( 'pre_render_block', array( $this, 'cart_link' ), 10, 2 );
 		add_filter( 'query_vars', array( $this, 'query_vars' ) );
 		add_filter( 'render_block_woocommerce/product-image', array( $this, 'card_image' ), 10, 3 );
+		add_filter( 'script_module_data_@wub-shop/load-more', array( $this, 'load_more_strings' ) );
 		add_filter( 'woocommerce_email_styles', array( $this, 'email_styles' ) );
+		add_filter( 'render_block_woocommerce/product-image-gallery', array( $this, 'gallery_video' ) );
+		add_action( 'woocommerce_product_options_general_product_data', array( $this, 'video_field' ) );
+		add_action( 'woocommerce_admin_process_product_object', array( $this, 'save_video' ) );
+
+		Theme::instance()->assets()->add_module( '@wub-shop/video-facade', 'video-facade', static fn(): bool => is_product() && null !== self::product_video( get_queried_object_id() ) );
+
+		// The module loads only on catalogue pages when the store opts in.
+		Theme::instance()->assets()->add_module( '@wub-shop/load-more', 'load-more', static fn(): bool => self::is_catalogue() && 'load_more' === Options::get( 'shop.pagination' ) );
+	}
+
+	/**
+	 * Translated labels for the load-more module.
+	 *
+	 * @return array<string, array<string, string>>
+	 */
+	public function load_more_strings(): array {
+		return array(
+			'i18n' => array(
+				'more'    => __( 'Load more products', 'wub-shop' ),
+				'loading' => __( 'Loading…', 'wub-shop' ),
+				'loaded'  => __( 'More products loaded.', 'wub-shop' ),
+			),
+		);
+	}
+
+	/** Whether the request shows the product catalogue (shop, taxonomies, product search). */
+	public static function is_catalogue(): bool {
+		return is_shop() || is_product_taxonomy() || ( is_search() && 'product' === get_query_var( 'post_type' ) );
 	}
 
 	/** Enable WooCommerce and its native product-gallery features. */
@@ -73,8 +103,11 @@ final class Storefront {
 	 * @return string[]
 	 */
 	public function body_class( array $classes ): array {
-		if ( is_shop() || is_product_taxonomy() || ( is_search() && 'product' === get_query_var( 'post_type' ) ) ) {
+		if ( self::is_catalogue() ) {
 			$classes[] = 'wub-catalogue--' . self::catalogue_view();
+		}
+		if ( is_product() ) {
+			$classes[] = 'wub-gallery--' . Options::get( 'product.gallery_layout' );
 		}
 		if ( is_checkout() && ! is_order_received_page() ) {
 			$classes[] = 'wub-checkout--' . Options::get( 'checkout.layout' );
@@ -130,6 +163,58 @@ final class Storefront {
 			$source[2]
 		);
 		return substr_replace( $content, $picture, $end, 0 );
+	}
+
+	/**
+	 * Parsed video for a product, or null when none is set or the URL is unsupported.
+	 *
+	 * @param int $product_id Product ID.
+	 * @return array{provider: string, id: string}|null
+	 */
+	public static function product_video( int $product_id ): ?array {
+		$product = wc_get_product( $product_id );
+		return $product ? ProductVideo::parse( (string) $product->get_meta( ProductVideo::META_KEY ) ) : null;
+	}
+
+	/**
+	 * Append the video facade after the product gallery.
+	 *
+	 * @param string $content Gallery block markup.
+	 */
+	public function gallery_video( string $content ): string {
+		$video = self::product_video( get_queried_object_id() );
+		if ( null === $video ) {
+			return $content;
+		}
+		return $content . ProductVideo::facade( $video, __( 'Play product video', 'wub-shop' ) );
+	}
+
+	/** Product video field in the General tab of the product editor. */
+	public function video_field(): void {
+		woocommerce_wp_text_input(
+			array(
+				'id'          => ProductVideo::META_KEY,
+				'label'       => __( 'Product video URL', 'wub-shop' ),
+				'description' => __( 'YouTube or Vimeo link. Shown under the gallery; the player loads only when clicked.', 'wub-shop' ),
+				'desc_tip'    => true,
+				'type'        => 'url',
+			)
+		);
+	}
+
+	/**
+	 * Save the video URL through the product CRUD object.
+	 *
+	 * @param \WC_Product $product Product being saved.
+	 */
+	public function save_video( \WC_Product $product ): void {
+		// Nonce and capability checks run in WooCommerce before this hook.
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$url = isset( $_POST[ ProductVideo::META_KEY ] ) ? esc_url_raw( wp_unslash( $_POST[ ProductVideo::META_KEY ] ) ) : '';
+		if ( '' !== $url && null === ProductVideo::parse( $url ) ) {
+			$url = '';
+		}
+		$product->update_meta_data( ProductVideo::META_KEY, $url );
 	}
 
 	/**
