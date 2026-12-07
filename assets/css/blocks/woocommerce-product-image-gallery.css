@@ -20,6 +20,37 @@
 	padding-inline: var(--wp--preset--spacing--50);
 }
 
+/* Stock states. Messages come from WooCommerce stock data. */
+.wub-product-summary .stock {
+	margin-block: var(--wp--preset--spacing--30);
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 600;
+}
+
+.wub-product-summary .stock.in-stock {
+	color: var(--wp--preset--color--success);
+}
+
 .wub-product-summary .stock.out-of-stock {
 	color: var(--wp--preset--color--sale);
+}
+
+.wub-product-summary .stock.available-on-backorder {
+	color: var(--wp--preset--color--warning);
+}
+
+.wub-product-summary .single_add_to_cart_button:is(.disabled, :disabled) {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.wub-product-summary .woocommerce-variation-availability p,
+.wub-product-summary .woocommerce-variation .woocommerce-info {
+	margin-block: var(--wp--preset--spacing--30);
+	color: var(--wp--preset--color--sale);
+	font-weight: 600;
+}
+
+.wub-product-notices:empty {
+	display: none;
 }

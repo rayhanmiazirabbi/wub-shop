@@ -49,8 +49,8 @@ Each phase ends with: budgets passing in Lighthouse CI, Playwright + axe green, 
 - [x] Checkout layout presets: two-column, one-column, express-first; minimal header and footer
 - [ ] My Account dashboard, orders, single order, addresses, account details
 - [ ] Login / register / lost-password screens
-- [ ] Empty states: cart (page + drawer), search, filters, category, no orders
-- [ ] Stock/error states: out of stock, variation unavailable, backorder, low stock, add-to-cart failure, checkout errors
+- [x] Empty states: cart (page + drawer), search, filters, category, no orders
+- [x] Stock/error states: out of stock, variation unavailable, backorder, low stock, add-to-cart failure, checkout errors (styling of WooCommerce data)
 - [ ] WooCommerce email styling (legacy + block email editor)
 
 ## Phase 3 — Premium functionality (engine)

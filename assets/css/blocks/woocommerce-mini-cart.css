@@ -10,3 +10,12 @@
 .wc-block-mini-cart__drawer[aria-hidden="true"] {
 	visibility: hidden;
 }
+
+.wc-block-mini-cart__empty-cart-wrapper {
+	display: grid;
+	align-content: center;
+	justify-items: center;
+	gap: var(--wp--preset--spacing--40);
+	padding: var(--wp--preset--spacing--60) var(--wp--preset--spacing--40);
+	text-align: center;
+}

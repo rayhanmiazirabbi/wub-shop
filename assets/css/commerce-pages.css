@@ -117,3 +117,37 @@
 		flex-direction: column;
 	}
 }
+
+/* Empty states: cart page, account with no orders, no products. */
+.wub-commerce-page .wp-block-woocommerce-empty-cart-block {
+	display: grid;
+	justify-items: center;
+	gap: var(--wp--preset--spacing--40);
+	padding-block: var(--wp--preset--spacing--70);
+	text-align: center;
+}
+
+.woocommerce-account .woocommerce-MyAccount-content :is(.woocommerce-info, .woocommerce-message) .woocommerce-Button {
+	min-block-size: 44px;
+}
+
+.wub-empty-state {
+	padding-block: var(--wp--preset--spacing--60);
+}
+
+.wub-empty-state :is(.wc-block-product-categories-list, .wc-block-product-categories) {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--preset--spacing--20);
+	justify-content: center;
+	padding: 0;
+	list-style: none;
+}
+
+.wub-empty-state .wc-block-product-categories-list .wc-block-product-categories-list-item a {
+	display: inline-block;
+	padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--40);
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: var(--wp--custom--radius--pill);
+	text-decoration: none;
+}

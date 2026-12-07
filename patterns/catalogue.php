@@ -87,7 +87,7 @@ $wub_shop_view = \WubShop\WooCommerce\Storefront::catalogue_view();
 			<!-- wp:query-pagination-next /-->
 			<!-- /wp:query-pagination -->
 			<!-- wp:woocommerce/product-collection-no-results -->
-			<!-- wp:pattern {"slug":"woocommerce/no-products-found-clear-filters"} /-->
+			<!-- wp:pattern {"slug":"wub-shop/no-products"} /-->
 			<!-- /wp:woocommerce/product-collection-no-results -->
 		</div>
 		<!-- /wp:woocommerce/product-collection -->
