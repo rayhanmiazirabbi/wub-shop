@@ -11,6 +11,7 @@ namespace WubShop\Core;
 
 use WubShop\Assets\AssetManager;
 use WubShop\Assets\Manifest;
+use WubShop\Icons\IconRegistry;
 use WubShop\Performance\FontPreload;
 use WubShop\Performance\HeadCleanup;
 
@@ -43,6 +44,13 @@ final class Theme {
 	private ?AssetManager $assets = null;
 
 	/**
+	 * Icon registry.
+	 *
+	 * @var IconRegistry|null
+	 */
+	private ?IconRegistry $icons = null;
+
+	/**
 	 * Get the shared instance.
 	 */
 	public static function instance(): Theme {
@@ -66,6 +74,23 @@ final class Theme {
 		add_filter( 'should_load_separate_core_block_assets', '__return_true' );
 
 		$this->assets()->register();
+		$this->icons()->register();
+	}
+
+	/**
+	 * Shared icon registry. Child theme icons take priority.
+	 */
+	public function icons(): IconRegistry {
+		return $this->icons ??= new IconRegistry(
+			array_values(
+				array_unique(
+					array(
+						get_stylesheet_directory() . '/assets/icons',
+						get_template_directory() . '/assets/icons',
+					)
+				)
+			)
+		);
 	}
 
 	/**
