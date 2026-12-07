@@ -24,7 +24,7 @@ Each phase ends with: budgets passing in Lighthouse CI, Playwright + axe green, 
 - [x] LCP image preload / `fetchpriority`; lazy-load rules
 - [x] Speculation Rules with WooCommerce exclusions
 - [x] Cross-document View Transitions (progressive)
-- [ ] Base templates: index, home, page, single, archive, search, 404
+- [x] Base templates: index, home, page, single, archive, search, 404
 - [ ] Theme options page foundation: `Options` class, `register_setting` schema, React admin shell, General/Header/Performance groups
 - [ ] 404 page, store notice styling
 - [ ] Blog templates: home, single, archive, category/tag/author, search
