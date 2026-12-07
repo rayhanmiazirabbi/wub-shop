@@ -16,6 +16,7 @@ use WubShop\Icons\IconRegistry;
 use WubShop\Performance\BaseCss;
 use WubShop\Performance\FontPreload;
 use WubShop\Performance\HeadCleanup;
+use WubShop\Performance\LcpImage;
 
 /**
  * Central entry point. Registers core theme supports; feature services are
@@ -72,6 +73,7 @@ final class Theme {
 		add_action( 'after_setup_theme', array( new HeadCleanup(), 'register' ) );
 		( new FontPreload() )->register();
 		( new BaseCss() )->register();
+		( new LcpImage() )->register();
 		( new BlockStyles() )->register();
 
 		// Load core block CSS only for blocks present on the page.
