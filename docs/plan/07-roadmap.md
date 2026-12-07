@@ -56,7 +56,7 @@ Each phase ends with: budgets passing in Lighthouse CI, Playwright + axe green, 
 ## Phase 3 — Premium functionality (engine)
 
 - [x] Wishlist, comparison, recently viewed (engine modules; theme template placement and browser verification still open)
-- [ ] Quick view, quick add, sticky add to cart, buy now
+- [x] Quick view, quick add, sticky add to cart, buy now (engine module; theme template placement and browser verification still open)
 - [ ] Promotions: countdown, flash sale, announcement ticker, popups
 - [ ] Free shipping progress, cart recommendations, undo removal
 - [ ] Size guide, specifications, accordion, Q&A, advanced reviews, back-in-stock
