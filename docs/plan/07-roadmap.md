@@ -28,7 +28,7 @@ Each phase ends with: budgets passing in Lighthouse CI, Playwright + axe green, 
 - [ ] Theme options page foundation: `Options` class, `register_setting` schema, React admin shell, General/Header/Performance groups
 - [ ] 404 page, store notice styling
 - [ ] Blog templates: home, single, archive, category/tag/author, search
-- [ ] Header/footer parts; mobile drawer; sticky header; announcement bar
+- [x] Header/footer parts; mobile drawer; sticky header; announcement bar
 - [ ] Lighthouse CI budgets wired and passing
 
 ## Phase 2 — Commerce essentials

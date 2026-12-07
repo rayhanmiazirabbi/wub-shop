@@ -13,6 +13,7 @@ use WubShop\Assets\AssetManager;
 use WubShop\Assets\BlockStyles;
 use WubShop\Assets\Manifest;
 use WubShop\Icons\IconRegistry;
+use WubShop\Layout\Header;
 use WubShop\Performance\BaseCss;
 use WubShop\Performance\FontPreload;
 use WubShop\Performance\HeadCleanup;
@@ -76,6 +77,7 @@ final class Theme {
 		( new BaseCss() )->register();
 		( new LcpImage() )->register();
 		( new SpeculationRules() )->register();
+		( new Header() )->register();
 		( new BlockStyles() )->register();
 
 		// Load core block CSS only for blocks present on the page.
