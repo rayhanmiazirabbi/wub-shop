@@ -1,0 +1,32 @@
+# Dependencies
+/node_modules/
+/vendor/
+
+# Build artefacts (keep assets/ source files; ignore generated)
+/build/
+*.map
+
+# Tests / tooling
+/coverage/
+/.lighthouseci/
+/test-results/
+/playwright-report/
+.phpunit.result.cache
+.phpcs-cache
+.eslintcache
+.stylelintcache
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+
+# Claude local settings
+.claude/settings.local.json
