@@ -1,0 +1,29 @@
+/* WooCommerce demo store notice. Loaded only while the notice is showing. */
+.woocommerce-store-notice {
+	position: fixed;
+	inset-inline: 0;
+	inset-block-end: 0;
+	z-index: var(--wp--custom--z-index--toast);
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--preset--spacing--20) var(--wp--preset--spacing--40);
+	align-items: center;
+	justify-content: center;
+	margin: 0;
+	padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40);
+	background: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
+	font-size: var(--wp--preset--font-size--small);
+	text-align: center;
+}
+
+.woocommerce-store-notice a {
+	color: inherit;
+}
+
+.woocommerce-store-notice__dismiss-link {
+	min-block-size: 44px;
+	display: inline-flex;
+	align-items: center;
+	font-weight: 600;
+}

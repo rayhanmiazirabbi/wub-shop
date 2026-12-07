@@ -20,6 +20,7 @@ use WubShop\Performance\FontPreload;
 use WubShop\Performance\HeadCleanup;
 use WubShop\Performance\LcpImage;
 use WubShop\Performance\SpeculationRules;
+use WubShop\WooCommerce\StoreNotice;
 
 /**
  * Central entry point. Registers core theme supports; feature services are
@@ -83,6 +84,7 @@ final class Theme {
 		( new SpeculationRules() )->register();
 		( new Header() )->register();
 		( new BlockStyles() )->register();
+		( new StoreNotice() )->register();
 
 		// Load core block CSS only for blocks present on the page.
 		add_filter( 'should_load_separate_core_block_assets', '__return_true' );

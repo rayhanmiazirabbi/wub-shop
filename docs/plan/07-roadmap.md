@@ -25,9 +25,9 @@ Each phase ends with: budgets passing in Lighthouse CI, Playwright + axe green, 
 - [x] Speculation Rules with WooCommerce exclusions
 - [x] Cross-document View Transitions (progressive)
 - [x] Base templates: index, home, page, single, archive, search, 404
-- [ ] Theme options page foundation: `Options` class, `register_setting` schema, React admin shell, General/Header/Performance groups
-- [ ] 404 page, store notice styling
-- [ ] Blog templates: home, single, archive, category/tag/author, search
+- [x] Theme options page foundation: `Options` class, `register_setting` schema, React admin shell, General/Header/Performance groups
+- [x] 404 page, store notice styling
+- [x] Blog templates: home, single, archive, category/tag/author, search
 - [x] Header/footer parts; mobile drawer; sticky header; announcement bar
 - [ ] Lighthouse CI budgets wired and passing
 
