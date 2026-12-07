@@ -1,0 +1,50 @@
+/* Accordion: core Details blocks sharing a "name" open one at a time and need no JavaScript. */
+.wp-block-details {
+	border-block-end: 1px solid color-mix(in srgb, currentcolor 15%, transparent);
+}
+
+.wp-block-details summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding-block: 0.875rem;
+	font-weight: 600;
+	cursor: pointer;
+	list-style: none;
+}
+
+.wp-block-details summary::-webkit-details-marker {
+	display: none;
+}
+
+.wp-block-details summary::after {
+	content: "";
+	flex: none;
+	inline-size: 0.5em;
+	block-size: 0.5em;
+	border-inline-end: 2px solid currentcolor;
+	border-block-end: 2px solid currentcolor;
+	transform: rotate(45deg);
+	transition: transform var(--wp--custom--duration--fast) var(--wp--custom--easing--standard);
+}
+
+.wp-block-details[open] > summary::after {
+	transform: rotate(-135deg);
+}
+
+.wp-block-details summary:focus-visible {
+	outline: 2px solid currentcolor;
+	outline-offset: 2px;
+}
+
+.wp-block-details > :not(summary) {
+	padding-block-end: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.wp-block-details summary::after {
+		transition: none;
+	}
+}
