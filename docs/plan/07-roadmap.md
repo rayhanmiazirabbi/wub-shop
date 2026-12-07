@@ -47,8 +47,8 @@ Each phase ends with: budgets passing in Lighthouse CI, Playwright + axe green, 
 - [ ] Engine plugin scaffold + module manager + swatches + instant search
 - [x] Theme options: Shop, Product page, Cart & checkout groups
 - [x] Checkout layout presets: two-column, one-column, express-first; minimal header and footer
-- [ ] My Account dashboard, orders, single order, addresses, account details
-- [ ] Login / register / lost-password screens
+- [x] My Account orders, single order, addresses, account details styling (dashboard recent-order cards, reorder and status timeline still open)
+- [x] Login / register / lost-password screens (side by side on desktop; tabbed mobile variant and header login modal still open)
 - [x] Empty states: cart (page + drawer), search, filters, category, no orders
 - [x] Stock/error states: out of stock, variation unavailable, backorder, low stock, add-to-cart failure, checkout errors (styling of WooCommerce data)
 - [ ] WooCommerce email styling (legacy + block email editor)

@@ -45,6 +45,11 @@ final class Storefront {
 			$file = 'assets/css/commerce-pages.css';
 			wp_enqueue_style( 'wub-shop-commerce-pages', get_theme_file_uri( $file ), array(), (string) filemtime( get_theme_file_path( $file ) ) );
 		}
+
+		if ( is_account_page() ) {
+			$file = 'assets/css/account.css';
+			wp_enqueue_style( 'wub-shop-account', get_theme_file_uri( $file ), array( 'wub-shop-commerce-pages' ), (string) filemtime( get_theme_file_path( $file ) ) );
+		}
 	}
 
 	/**
