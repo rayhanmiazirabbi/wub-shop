@@ -22,7 +22,7 @@ Each phase ends with: budgets passing in Lighthouse CI, Playwright + axe green, 
 - [x] SVG icon system (sprite + `wub_shop_icon()` helper)
 - [x] Critical/base CSS strategy; per-block CSS
 - [x] LCP image preload / `fetchpriority`; lazy-load rules
-- [ ] Speculation Rules with WooCommerce exclusions
+- [x] Speculation Rules with WooCommerce exclusions
 - [ ] Cross-document View Transitions (progressive)
 - [ ] Base templates: index, home, page, single, archive, search, 404
 - [ ] Theme options page foundation: `Options` class, `register_setting` schema, React admin shell, General/Header/Performance groups

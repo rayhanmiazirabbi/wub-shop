@@ -17,6 +17,7 @@ use WubShop\Performance\BaseCss;
 use WubShop\Performance\FontPreload;
 use WubShop\Performance\HeadCleanup;
 use WubShop\Performance\LcpImage;
+use WubShop\Performance\SpeculationRules;
 
 /**
  * Central entry point. Registers core theme supports; feature services are
@@ -74,6 +75,7 @@ final class Theme {
 		( new FontPreload() )->register();
 		( new BaseCss() )->register();
 		( new LcpImage() )->register();
+		( new SpeculationRules() )->register();
 		( new BlockStyles() )->register();
 
 		// Load core block CSS only for blocks present on the page.
