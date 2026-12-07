@@ -6,12 +6,12 @@ Each phase ends with: budgets passing in Lighthouse CI, Playwright + axe green, 
 
 - [x] Initialise git repo
 - [x] Write plan documents
-- [ ] `style.css` header, `functions.php` bootstrap, minimal `theme.json`, `templates/index.html`
-- [ ] `composer.json` (PSR-4 `WubShop\`, PHPCS WPCS, PHPStan, PHPUnit)
-- [ ] `package.json` (build, lint, test scripts); ADR 0001: build tool choice
-- [ ] `.editorconfig`, ESLint, Stylelint, PHPCS configs
-- [ ] GitHub Actions: lint + test + size budget
-- [ ] Fixture store: demo products import script
+- [x] `style.css` header, `functions.php` bootstrap, minimal `theme.json`, `templates/index.html`
+- [x] `composer.json` (PSR-4 `WubShop\`, PHPCS WPCS, PHPStan, PHPUnit)
+- [x] `package.json` (build, lint, test scripts); ADR 0001: build tool choice
+- [x] `.editorconfig`, ESLint, Stylelint, PHPCS configs
+- [x] GitHub Actions: lint + test + size budget
+- [x] Fixture store: demo products import script
 
 ## Phase 1 — Core performance engine
 

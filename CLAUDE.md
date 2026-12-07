@@ -1,0 +1,5 @@
+- Read and write orders only through WooCommerce CRUD APIs, never direct `wp_posts` order queries.
+- Keep PHP code compatible with 8.2, since CI also tests on 8.4.
+- Show stock indicators, countdowns and social proof only from genuine data, never invented or reset.
+- Never add fake viewer counts, resetting timers or invented scarcity to conversion features.
+- Use `loading="lazy"` for off-screen images and iframes, but never on the LCP image.
