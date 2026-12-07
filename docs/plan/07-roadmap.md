@@ -51,7 +51,7 @@ Each phase ends with: budgets passing in Lighthouse CI, Playwright + axe green, 
 - [x] Login / register / lost-password screens (side by side on desktop; tabbed mobile variant and header login modal still open)
 - [x] Empty states: cart (page + drawer), search, filters, category, no orders
 - [x] Stock/error states: out of stock, variation unavailable, backorder, low stock, add-to-cart failure, checkout errors (styling of WooCommerce data)
-- [ ] WooCommerce email styling (legacy + block email editor)
+- [x] WooCommerce email styling (legacy + block email editor; client render matrix tracked in Phase 5)
 
 ## Phase 3 — Premium functionality (engine)
 

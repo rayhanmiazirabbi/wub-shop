@@ -223,7 +223,35 @@ final class Storefront {
 	 * @param string $css WooCommerce's email stylesheet.
 	 */
 	public function email_styles( string $css ): string {
-		return $css . "\n#body_content_inner { font-family: Arial, Helvetica, sans-serif; line-height: 1.6; }\n#body_content_inner th, #body_content_inner td { line-height: 1.4; }";
+		$accent = self::palette_color( 'accent', '#1a56db' );
+		$border = self::palette_color( 'border', '#e4e2dd' );
+
+		$extra  = "\n#body_content_inner { font-family: Arial, Helvetica, sans-serif; line-height: 1.6; }";
+		$extra .= "\n#body_content_inner th, #body_content_inner td { line-height: 1.4; }";
+		$extra .= "\n#template_container, #template_body, #template_footer { max-width: 600px; }";
+		$extra .= "\n#body_content table.td { border-color: {$border}; }";
+		$extra .= "\n#body_content_inner a.button, #body_content_inner .button { display: inline-block; padding: 12px 24px; background-color: {$accent}; color: #ffffff; font-weight: bold; text-decoration: none; border-radius: 4px; }";
+		$extra .= "\nbody.rtl #body_content_inner, [dir=rtl] #body_content_inner { text-align: right; }";
+		// Clients that support it follow the reader's dark scheme; others ignore the block.
+		$extra .= "\n@media (prefers-color-scheme: dark) { #body_content_inner, #body_content_inner td, #body_content_inner th { color: #e8e8e8 !important; } #body_content_inner a:not(.button) { color: #8ab4ff; } }";
+
+		return $css . $extra;
+	}
+
+	/**
+	 * Look up a theme.json palette colour by slug.
+	 *
+	 * @param string $slug     Palette slug.
+	 * @param string $fallback Hex colour when the slug is missing.
+	 */
+	private static function palette_color( string $slug, string $fallback ): string {
+		$palette = wp_get_global_settings( array( 'color', 'palette', 'theme' ) );
+		foreach ( is_array( $palette ) ? $palette : array() as $entry ) {
+			if ( ( $entry['slug'] ?? '' ) === $slug && is_string( $entry['color'] ?? null ) && sanitize_hex_color( $entry['color'] ) ) {
+				return $entry['color'];
+			}
+		}
+		return $fallback;
 	}
 
 	/**
