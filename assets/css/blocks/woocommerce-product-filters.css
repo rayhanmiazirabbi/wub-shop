@@ -1,0 +1,25 @@
+.wub-catalogue-layout .wc-block-product-filters {
+	--wc-product-filters-overlay-background-color: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+}
+
+.wub-catalogue-layout .wc-block-product-filters__open-overlay {
+	min-block-size: 44px;
+	padding-inline: var(--wp--preset--spacing--40);
+	border: 1px solid var(--wp--preset--color--border-strong);
+	border-radius: var(--wp--custom--radius--md);
+}
+
+@media (max-width: 782px) {
+
+	.wub-catalogue-layout .wc-block-product-filters__overlay-dialog {
+		inset-block-start: auto;
+		max-block-size: min(85dvh, 42rem);
+		border-start-start-radius: var(--wp--custom--radius--lg);
+		border-start-end-radius: var(--wp--custom--radius--lg);
+	}
+
+	.wub-catalogue-layout .wc-block-product-filters__overlay-footer {
+		padding-block-end: max(var(--wp--preset--spacing--30), env(safe-area-inset-bottom));
+	}
+}

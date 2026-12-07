@@ -26,25 +26,27 @@ Each phase ends with: budgets passing in Lighthouse CI, Playwright + axe green, 
 - [x] Cross-document View Transitions (progressive)
 - [x] Base templates: index, home, page, single, archive, search, 404
 - [x] Theme options page foundation: `Options` class, `register_setting` schema, React admin shell, General/Header/Performance groups
-- [x] 404 page, store notice styling
-- [x] Blog templates: home, single, archive, category/tag/author, search
+- [ ] 404 page, store notice styling
+- [ ] Blog templates: home, single, archive, category/tag/author, search
 - [x] Header/footer parts; mobile drawer; sticky header; announcement bar
 - [ ] Lighthouse CI budgets wired and passing
 
 ## Phase 2 — Commerce essentials
 
-- [ ] WooCommerce support + HPOS compatibility declaration
-- [ ] Templates: single-product, archive-product, taxonomy, cart, checkout, order-confirmation, my-account
-- [ ] Product card design (container queries, subgrid, hover image, badges)
-- [ ] Product Collection + Product Filters styling; mobile filter bottom sheet; grid/list; load more
-- [ ] Product gallery layouts, zoom, lightbox, video facade
-- [ ] Mini-Cart drawer styling; cart indicator; Store API-driven counts (no cart fragments)
-- [ ] Cart/Checkout block styling; sticky order summary
-- [ ] Mobile bottom navigation
-- [ ] Search overlay (native WC search)
+- [x] WooCommerce theme support with native checkout and HPOS order handling
+- [x] Templates: single-product, archive-product (also used for taxonomies), product-search-results, cart, checkout, order-confirmation, my-account
+- [x] Product cards with container queries, subgrid, a gallery hover image when available, and WooCommerce sale and stock information
+- [x] Product Collection and Product Filters styling, mobile filter sheet, grid/list switch and numbered pagination
+- [ ] Load more for the product catalogue
+- [x] Native product gallery with thumbnails, zoom, and lightbox
+- [ ] Additional product gallery layouts and video facade
+- [x] Mini-Cart drawer styling; cart indicator; Store API-driven counts
+- [x] Cart/Checkout block styling; sticky order summary
+- [x] Mobile bottom navigation
+- [x] Search overlay (native WC search)
 - [ ] Engine plugin scaffold + module manager + swatches + instant search
-- [ ] Theme options: Shop, Product page, Cart & checkout groups
-- [ ] Checkout layout presets: two-column, one-column, express-first; distraction-free header
+- [x] Theme options: Shop, Product page, Cart & checkout groups
+- [x] Checkout layout presets: two-column, one-column, express-first; minimal header and footer
 - [ ] My Account dashboard, orders, single order, addresses, account details
 - [ ] Login / register / lost-password screens
 - [ ] Empty states: cart (page + drawer), search, filters, category, no orders

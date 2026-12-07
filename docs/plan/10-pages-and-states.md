@@ -4,7 +4,7 @@ Every page and state a shopper can reach must be designed — not left as WooCom
 
 ## 1. WooCommerce transactional emails
 
-Support both WooCommerce email systems:
+The theme adds email-safe type and line spacing to legacy WooCommerce emails. The block email editor uses WooCommerce's site style sync for the theme palette and styles. The mail-client rendering matrix remains a separate roadmap item.
 
 | System | Approach |
 | --- | --- |

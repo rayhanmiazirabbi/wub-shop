@@ -12,7 +12,7 @@ Visual control over checkout **fields and layout**, built on the native WooComme
 
 ## Layout presets (theme)
 
-Each preset = a checkout template variant + CSS; selected in theme options or by editing the Checkout template in the Site Editor.
+Select a preset in **Appearance → WUB Shop → Cart & checkout**. The theme applies the preset to the Checkout block on the assigned page. The Express first preset emphasizes the express payment area when an active gateway supplies it. The minimal header and footer have a separate toggle and are editable template parts.
 
 | Preset | Description |
 | --- | --- |

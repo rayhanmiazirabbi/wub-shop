@@ -13,10 +13,7 @@ const root = fileURLToPath( new URL( '..', import.meta.url ) );
 const budgets = JSON.parse(
 	readFileSync( join( root, 'benchmarks/budgets.json' ), 'utf8' )
 );
-const buildDirs = [
-	join( root, 'assets/build' ),
-	join( root, 'assets/css' ),
-];
+const buildDirs = [ join( root, 'assets/build' ), join( root, 'assets/css' ) ];
 
 const walk = ( dir ) =>
 	existsSync( dir )

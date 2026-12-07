@@ -2,6 +2,13 @@
 
 Column **Owner** = where it is built: **T** theme, **E** engine plugin, **WC** native WooCommerce block/feature (theme styles it).
 
+## Commerce theme foundation
+
+- WooCommerce serves the catalogue, product search, product detail, cart, checkout, account and order confirmation through editable block templates. Product taxonomies share the catalogue template. The Cart, Checkout and My Account templates render the page content assigned in WooCommerce settings, including existing shortcode content.
+- Product Collection supplies pagination and product results. Native Product Filters handles price, category, availability and active filters. The Grid and List links update the layout and preserve the current URL's search and filter parameters.
+- The header uses WooCommerce's Mini-Cart and a product-only search form. The mobile shortcuts link to the store's configured Shop, My Account and Cart pages. The theme hides commerce controls when WooCommerce is inactive.
+- WooCommerce processes all orders, including with HPOS enabled. The theme has no order persistence code. The HPOS compatibility API accepts plugins and belongs in the companion plugin when it is implemented.
+
 ## 1. Header
 
 | Feature | Capability | Owner |

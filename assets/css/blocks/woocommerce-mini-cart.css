@@ -1,0 +1,12 @@
+.wub-header-cart .wc-block-mini-cart__button {
+	min-inline-size: 44px;
+	min-block-size: 44px;
+}
+
+.wc-block-mini-cart__drawer .wc-block-mini-cart__title {
+	font-size: var(--wp--preset--font-size--x-large);
+}
+
+.wc-block-mini-cart__drawer[aria-hidden="true"] {
+	visibility: hidden;
+}

@@ -14,6 +14,8 @@ The Site Editor handles **visual design** (colours, typography, spacing, templat
 
 No Customizer usage (classic-theme pattern, heavy, duplicates Site Editor).
 
+With WooCommerce active, the Shop tab controls the starting grid or list layout. The Product page tab toggles native gallery zoom. Cart & checkout controls the header cart drawer, checkout layout and minimal checkout header/footer. Shoppers can change the catalogue view for their current URL.
+
 ## Technical design
 
 - Menu: `Appearance → WUB Shop` (`add_theme_page`, capability `edit_theme_options`).

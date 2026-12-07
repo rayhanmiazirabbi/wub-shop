@@ -20,6 +20,7 @@ use WubShop\Performance\FontPreload;
 use WubShop\Performance\HeadCleanup;
 use WubShop\Performance\LcpImage;
 use WubShop\Performance\SpeculationRules;
+use WubShop\WooCommerce\Storefront;
 use WubShop\WooCommerce\StoreNotice;
 
 /**
@@ -84,6 +85,7 @@ final class Theme {
 		( new SpeculationRules() )->register();
 		( new Header() )->register();
 		( new BlockStyles() )->register();
+		( new Storefront() )->register();
 		( new StoreNotice() )->register();
 
 		// Load core block CSS only for blocks present on the page.

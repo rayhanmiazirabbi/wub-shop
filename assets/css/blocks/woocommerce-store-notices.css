@@ -1,0 +1,14 @@
+.woocommerce-message,
+.woocommerce-info,
+.woocommerce-error {
+	margin-block: var(--wp--preset--spacing--40);
+	border-radius: var(--wp--custom--radius--md);
+}
+
+.woocommerce-message {
+	border-color: var(--wp--preset--color--success);
+}
+
+.woocommerce-error {
+	border-color: var(--wp--preset--color--sale);
+}
