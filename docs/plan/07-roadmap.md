@@ -59,7 +59,7 @@ Each phase ends with: budgets passing in Lighthouse CI, Playwright + axe green, 
 - [x] Quick view, quick add, sticky add to cart, buy now (engine module; theme template placement and browser verification still open)
 - [x] Promotions: countdown, announcement ticker, coupon popup (engine module; flash sale listing, theme template placement and browser verification still open)
 - [x] Free shipping progress, cart recommendations, undo removal (engine module; theme template placement and browser verification still open)
-- [ ] Size guide, specifications, accordion (done: engine module + core Details styling; theme placement and browser verification open), Q&A, advanced reviews, back-in-stock (open)
+- [ ] Size guide, specifications, accordion, back-in-stock (done: engine modules + core Details styling; theme placement and browser verification open), Q&A, advanced reviews (open)
 - [ ] Checkout editor: core field controls, custom fields (Additional Checkout Fields API), phone-first preset
 - [ ] Multistep checkout module
 - [ ] Empty wishlist/compare states; engine emails (back-in-stock, wishlist, abandoned cart) + email preview/test tool
