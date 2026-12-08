@@ -63,7 +63,7 @@ Each phase ends with: budgets passing in Lighthouse CI, Playwright + axe green, 
 - [x] Checkout editor: core field controls, custom fields (Additional Checkout Fields API), phone-first preset (engine module; per-field ordering, conditional rules and browser verification still open)
 - [x] Multistep checkout module (engine module, opt-in; Playwright COD/bank/card flows and axe still open)
 - [x] Empty wishlist/compare states with shop link; engine email templates + preview/test-send tool, back-in-stock on it (wishlist and abandoned-cart emails still open; they need consent and genuine cart/wishlist data)
-- [ ] My Account engine tabs (wishlist, recently viewed, stock subscriptions)
+- [x] My Account engine tabs: wishlist, recently viewed, stock alerts (engine modules; account-menu icons and browser verification still open)
 
 ## Phase 4 — Store customisation
 
