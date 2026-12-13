@@ -18,6 +18,7 @@
 		"format": "wp-scripts format src",
 		"test:php": "composer test",
 		"size": "node bin/check-size.mjs",
+		"lint:email": "node bin/lint-email.mjs",
 		"fonts": "node bin/copy-fonts.mjs",
 		"typecheck:e2e": "tsc -p tests/e2e/tsconfig.json",
 		"test:e2e": "playwright test"

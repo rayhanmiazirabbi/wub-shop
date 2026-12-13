@@ -261,3 +261,50 @@
 .woocommerce-account .woocommerce .form-row label {
 	font-size: 0.9rem;
 }
+
+/* Login/register tabs, added by the account-tabs module on small screens. */
+.wub-account-tabs {
+	display: flex;
+	gap: var(--wp--preset--spacing--20);
+	max-inline-size: 30rem;
+	margin: 0 auto var(--wp--preset--spacing--40);
+	border-block-end: 1px solid var(--wp--preset--color--border, currentcolor);
+}
+
+.wub-account-tabs__tab {
+	flex: 1;
+	min-block-size: 44px;
+	padding: 0 var(--wp--preset--spacing--30);
+	border: 0;
+	border-block-end: 3px solid transparent;
+	background: none;
+	color: inherit;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.wub-account-tabs__tab[aria-selected="true"] {
+	border-block-end-color: var(--wp--preset--color--accent);
+}
+
+.wub-account-tabs__tab:focus-visible {
+	outline: 2px solid var(--wp--preset--color--accent);
+	outline-offset: -2px;
+}
+
+.woocommerce-account .woocommerce .u-columns > [role="tabpanel"] > h2 {
+	display: none;
+}
+
+@media (min-width: 783px) {
+
+	.wub-account-tabs {
+		display: none;
+	}
+
+	.woocommerce-account .woocommerce .u-columns > [role="tabpanel"] > h2 {
+		display: block;
+	}
+}
+

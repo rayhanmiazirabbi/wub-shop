@@ -36,6 +36,7 @@ final class Storefront {
 		add_action( 'woocommerce_admin_process_product_object', array( $this, 'save_video' ) );
 
 		Theme::instance()->assets()->add_module( '@wub-shop/video-facade', 'video-facade' );
+		Theme::instance()->assets()->add_module( '@wub-shop/account-tabs', 'account-tabs', static fn(): bool => is_account_page() && ! is_user_logged_in() && 'yes' === get_option( 'woocommerce_enable_myaccount_registration' ) );
 		Theme::instance()->assets()->add_module( '@wub-shop/product-qty', 'product-qty', static fn(): bool => is_product() );
 
 		// The module loads only on catalogue pages when the store opts in.
