@@ -72,10 +72,15 @@ final class CommerceBlocks {
 		add_filter( 'render_block_woocommerce/product-sale-badge', array( $this, 'sale_badge' ), 10, 3 );
 		add_filter( 'render_block_woocommerce/product-collection', array( $this, 'carousel' ), 10, 2 );
 		add_filter( 'render_block_core/group', array( self::class, 'hide_empty_section' ), 10, 2 );
+		add_filter( 'render_block_woocommerce/product-image', array( $this, 'card_wishlist' ), 20, 3 );
+		add_filter( 'render_block_woocommerce/product-button', array( $this, 'card_button_label' ), 10, 3 );
+		add_filter( 'render_block_woocommerce/product-rating', array( $this, 'rating_or_none' ), 10, 3 );
+		add_filter( 'render_block_woocommerce/product-filter-taxonomy', array( $this, 'skip_category_filter' ), 10, 2 );
 		add_action( 'wp_update_comment_count', array( self::class, 'flush_summary' ) );
 		add_action( 'edit_comment', array( self::class, 'flush_summary' ) );
 
 		Theme::instance()->assets()->add_module( self::TABS_MODULE, 'product-tabs' );
+		Theme::instance()->assets()->add_module( '@wub-shop/catalogue-busy', 'catalogue-busy', static fn(): bool => Storefront::is_catalogue() );
 	}
 
 	/**
@@ -468,6 +473,101 @@ final class CommerceBlocks {
 			$content,
 			1
 		);
+	}
+
+	/**
+	 * Wishlist heart on every product card image (shop, category and carousel cards).
+	 *
+	 * @param string               $content  Image block markup.
+	 * @param array<string, mixed> $block    Parsed block.
+	 * @param \WP_Block            $instance Block with product context.
+	 */
+	public function card_wishlist( string $content, array $block, \WP_Block $instance ): string {
+		$is_loop = 'wub-catalogue-image' === ( $block['attrs']['className'] ?? '' ) || ! empty( $block['attrs']['isDescendentOfQueryLoop'] );
+		$id      = (int) ( $instance->context['postId'] ?? 0 );
+		$end     = strrpos( $content, '</div>' );
+		if ( ! $is_loop || $id < 1 || false === $end || ! \WP_Block_Type_Registry::get_instance()->is_registered( 'wub-engine/wishlist-button' ) ) {
+			return $content;
+		}
+		$heart = ( new \WP_Block(
+			array(
+				'blockName'    => 'wub-engine/wishlist-button',
+				'attrs'        => array(),
+				'innerBlocks'  => array(),
+				'innerHTML'    => '',
+				'innerContent' => array(),
+			),
+			array( 'postId' => $id )
+		) )->render();
+		if ( '' === trim( $heart ) ) {
+			return $content;
+		}
+		return substr_replace( $content, '<span class="wub-card-heart">' . $heart . '</span>', $end, 0 );
+	}
+
+	/**
+	 * Give the icon-only card button a tooltip and a state hook. Variable
+	 * products keep WooCommerce's "Select options" label, so CSS can show a
+	 * different icon from the plain add-to-cart "+".
+	 *
+	 * @param string               $content  Button block markup.
+	 * @param array<string, mixed> $block    Parsed block.
+	 * @param \WP_Block            $instance Block with product context.
+	 */
+	public function card_button_label( string $content, array $block, \WP_Block $instance ): string {
+		unset( $block );
+		$product = wc_get_product( $instance->context['postId'] ?? 0 );
+		if ( ! $product || '' === trim( $content ) ) {
+			return $content;
+		}
+		$label = wp_strip_all_tags( $product->add_to_cart_text() );
+		$tags  = new \WP_HTML_Tag_Processor( $content );
+		if ( ! $tags->next_tag( array( 'class_name' => 'add_to_cart_button' ) ) ) {
+			return $content;
+		}
+		$tags->set_attribute( 'title', $label );
+		if ( ! $product->is_type( 'simple' ) || ! $product->is_purchasable() ) {
+			$tags->add_class( 'wub-card-options' );
+			$tags->set_attribute(
+				'aria-label',
+				/* translators: 1: button label such as "Select options", 2: product name. */
+				sprintf( __( '%1$s: %2$s', 'wub-shop' ), $label, wp_strip_all_tags( $product->get_name() ) )
+			);
+		}
+		return $tags->get_updated_html();
+	}
+
+	/**
+	 * Never render an empty star row. On the product page with no reviews, say so.
+	 *
+	 * @param string               $content  Rating block markup.
+	 * @param array<string, mixed> $block    Parsed block.
+	 * @param \WP_Block            $instance Block with product context.
+	 */
+	public function rating_or_none( string $content, array $block, \WP_Block $instance ): string {
+		$single  = ! empty( $block['attrs']['isDescendentOfSingleProductTemplate'] );
+		$id      = (int) ( $instance->context['postId'] ?? ( $single ? get_queried_object_id() : 0 ) );
+		$product = wc_get_product( $id );
+		if ( ! $product || $product->get_review_count() > 0 ) {
+			return $content;
+		}
+		if ( ! $single ) {
+			return '';
+		}
+		return '<p class="wub-no-reviews">' . esc_html__( 'No reviews yet', 'wub-shop' ) . '</p>';
+	}
+
+	/**
+	 * Drop the category filter on a category archive: the page already is the category.
+	 *
+	 * @param string               $content Filter block markup.
+	 * @param array<string, mixed> $block   Parsed block.
+	 */
+	public function skip_category_filter( string $content, array $block ): string {
+		if ( 'product_cat' === ( $block['attrs']['taxonomy'] ?? '' ) && function_exists( 'is_product_category' ) && is_product_category() ) {
+			return '';
+		}
+		return $content;
 	}
 
 	/**

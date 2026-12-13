@@ -133,4 +133,24 @@ final class AssetManager {
 		}
 		return $keys;
 	}
+
+	/**
+	 * Enqueue a plain stylesheet shipped in the theme (not built by webpack)
+	 * on every front-end request. Versioned by file modification time.
+	 *
+	 * @param string $handle   Style handle.
+	 * @param string $relative Theme-relative path, e.g. `assets/css/a11y.css`.
+	 */
+	public function enqueue_theme_file( string $handle, string $relative ): void {
+		add_action(
+			'wp_enqueue_scripts',
+			static function () use ( $handle, $relative ): void {
+				$path = WUB_SHOP_DIR . '/' . $relative;
+				if ( is_readable( $path ) ) {
+					wp_enqueue_style( $handle, get_theme_file_uri( $relative ), array(), (string) filemtime( $path ) );
+				}
+			},
+			20
+		);
+	}
 }

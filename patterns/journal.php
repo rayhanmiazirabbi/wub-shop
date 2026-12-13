@@ -26,8 +26,9 @@ if ( ! get_posts(
 	<div class="wp-block-query wub-journal-cards">
 		<!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
 			<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"4/3","sizeSlug":"medium_large"} /-->
-			<!-- wp:post-date {"fontSize":"small"} /-->
+			<!-- wp:post-date {"format":"j F Y","fontSize":"small"} /-->
 			<!-- wp:post-title {"level":3,"isLink":true,"fontSize":"large"} /-->
+			<!-- wp:post-excerpt {"excerptLength":18,"showMoreOnNewLine":false,"fontSize":"small"} /-->
 		<!-- /wp:post-template -->
 	</div>
 	<!-- /wp:query -->

@@ -100,3 +100,30 @@ document.addEventListener( 'click', ( event ) => {
 		}
 	} );
 } );
+
+/*
+ * Compact sticky header: flag the scrolled state so CSS can fold away the
+ * announcement bar and the navigation row.
+ */
+const header = document.querySelector( '.wp-site-blocks > header' );
+if ( header ) {
+	let ticking = false;
+	const update = () => {
+		ticking = false;
+		const scrolled = window.scrollY > 120;
+		if ( header.classList.contains( 'is-compact' ) !== scrolled ) {
+			header.classList.toggle( 'is-compact', scrolled );
+		}
+	};
+	window.addEventListener(
+		'scroll',
+		() => {
+			if ( ! ticking ) {
+				ticking = true;
+				window.requestAnimationFrame( update );
+			}
+		},
+		{ passive: true }
+	);
+	update();
+}

@@ -25,6 +25,6 @@ if ( ! function_exists( 'wc_get_page_permalink' ) ) {
 	);
 	echo $wub_shop_section_header; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in SectionHeader::markup().
 	?>
-	<!-- wp:wub-shop/category-cards {"columns":4,"limit":5,"className":"wub-collection-grid"} /-->
+	<!-- wp:wub-shop/category-cards {"columns":4,"limit":12,"className":"wub-collection-grid"} /-->
 </div>
 <!-- /wp:group -->

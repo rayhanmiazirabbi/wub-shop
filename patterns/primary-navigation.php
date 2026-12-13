@@ -60,13 +60,7 @@ if ( function_exists( 'wc_get_page_permalink' ) ) {
 			);
 		}
 	}
-	$wub_shop_navigation[] = array(
-		'blockName' => 'core/navigation-link',
-		'attrs'     => array(
-			'label' => __( 'Account', 'wub-shop' ),
-			'url'   => wc_get_page_permalink( 'myaccount' ),
-		),
-	);
+	// No Account entry here: the header tools already carry the single Sign in / My account link.
 }
 ?>
 <!-- wp:navigation {"overlayMenu":"mobile","icon":"menu","layout":{"type":"flex","justifyContent":"left"}} -->

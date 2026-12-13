@@ -39,20 +39,21 @@
 
 @media (min-width: 783px) {
 
+	/* One flat panel: sections are separated by rules, not nested cards. */
 	.wub-catalogue-layout .wc-block-product-filters {
 		align-self: start;
-		background: var(--wp--preset--color--base-2);
-		border: 1px solid var(--wp--preset--color--border);
-		border-radius: 1rem;
-		padding: 1rem;
+		padding: 0;
+		background: none;
+		border: 0;
 	}
 
-	.wub-catalogue-layout .wc-block-product-filters :is(.wp-block-woocommerce-product-filter-price, .wp-block-woocommerce-product-filter-taxonomy, .wp-block-woocommerce-product-filter-status) {
-		padding: 0.9rem 1rem;
-		background: var(--wp--preset--color--base);
-		border: 1px solid var(--wp--preset--color--border);
-		border-radius: 0.85rem;
-		margin-block-start: 0.75rem;
+	.wub-catalogue-layout .wc-block-product-filters :is(.wp-block-woocommerce-product-filter-price, .wp-block-woocommerce-product-filter-taxonomy, .wp-block-woocommerce-product-filter-status, .wp-block-woocommerce-product-filter-rating, .wp-block-woocommerce-product-filter-attribute) {
+		margin-block: 0;
+		padding: 1rem 0;
+		background: none;
+		border: 0;
+		border-block-start: 1px solid var(--wp--preset--color--border);
+		border-radius: 0;
 	}
 
 	.wub-catalogue-layout .wc-block-product-filters h3 {
@@ -61,4 +62,51 @@
 		letter-spacing: 0.08em;
 		color: var(--wp--preset--color--contrast-2);
 	}
+}
+
+/* Checkboxes: 24px, clearly visible border, accent when checked. */
+.wub-catalogue-layout .wc-block-product-filter-checkbox-list__input-wrapper::before {
+	display: none;
+}
+
+.wub-catalogue-layout .wc-block-product-filter-checkbox-list__input-wrapper {
+	min-inline-size: 1.5rem;
+	min-block-size: 1.5rem;
+}
+
+.wub-catalogue-layout input[type="checkbox"].wc-block-product-filter-checkbox-list__input {
+	inline-size: 1.5rem;
+	block-size: 1.5rem;
+	margin: 0;
+	border: 2px solid var(--wp--preset--color--border-strong);
+	border-radius: 0.3rem;
+	background: var(--wp--preset--color--base);
+	opacity: 1;
+	cursor: pointer;
+}
+
+.wub-catalogue-layout input[type="checkbox"].wc-block-product-filter-checkbox-list__input:hover {
+	border-color: var(--wp--preset--color--accent);
+}
+
+.wub-catalogue-layout input[type="checkbox"].wc-block-product-filter-checkbox-list__input:checked {
+	border-color: var(--wp--preset--color--accent);
+	background: var(--wp--preset--color--accent);
+}
+
+.wub-catalogue-layout input[type="checkbox"].wc-block-product-filter-checkbox-list__input:focus-visible {
+	outline: 2px solid var(--wp--preset--color--accent);
+	outline-offset: 2px;
+}
+
+.wub-catalogue-layout .wc-block-product-filter-checkbox-list__mark {
+	color: var(--wp--preset--color--on-accent);
+	inline-size: 0.9rem;
+	block-size: 0.9rem;
+}
+
+.wub-catalogue-layout .wc-block-product-filter-checkbox-list__label {
+	min-block-size: 44px;
+	align-items: center;
+	cursor: pointer;
 }

@@ -31,6 +31,7 @@ use WubShop\Layout\Visibility;
 use WubShop\Performance\BaseCss;
 use WubShop\Performance\FontPreload;
 use WubShop\Performance\HeadCleanup;
+use WubShop\Performance\ImageSizes;
 use WubShop\Performance\LcpImage;
 use WubShop\Performance\LegacyWooStyles;
 use WubShop\Performance\MiniCartStyles;
@@ -101,6 +102,7 @@ final class Theme {
 		( new FontPreload() )->register();
 		( new BaseCss() )->register();
 		( new LcpImage() )->register();
+		( new ImageSizes() )->register();
 		( new LegacyWooStyles() )->register();
 		( new StorefrontScripts() )->register();
 		( new MiniCartStyles() )->register();
@@ -132,6 +134,8 @@ final class Theme {
 		( new OptionsPage( new Manifest( WUB_SHOP_DIR . '/assets/build', WUB_SHOP_VERSION ), get_theme_file_uri( 'assets/build' ) ) )->register();
 
 		$this->assets()->register();
+		$this->assets()->enqueue_theme_file( 'wub-shop-design-system', 'assets/css/design-system.css' );
+		$this->assets()->enqueue_theme_file( 'wub-shop-a11y', 'assets/css/a11y.css' );
 		$this->icons()->register();
 	}
 

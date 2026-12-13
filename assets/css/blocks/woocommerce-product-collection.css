@@ -57,15 +57,20 @@
 	}
 }
 
+/* List view: image column, then title, price, save line and actions stacked in one column. */
 .wub-catalogue--list .wub-catalogue-layout .wc-block-product-template {
 	grid-template-columns: minmax(0, 1fr);
 }
 
 .wub-catalogue--list .wub-catalogue-layout .wc-block-product {
 	display: grid;
-	grid-template-columns: minmax(5rem, 22%) minmax(0, 1fr);
-	align-content: center;
-	gap: var(--wp--preset--spacing--20) var(--wp--preset--spacing--40);
+	grid-template-columns: minmax(6rem, 22%) minmax(0, 1fr);
+	grid-auto-rows: min-content;
+	align-content: start;
+	align-items: start;
+	gap: 0.35rem var(--wp--preset--spacing--40);
+	padding-block-end: var(--wp--preset--spacing--40);
+	border-block-end: 1px solid var(--wp--preset--color--border);
 }
 
 .wub-catalogue--list .wub-catalogue-layout .wc-block-product > * {
@@ -74,8 +79,17 @@
 }
 
 .wub-catalogue--list .wub-catalogue-layout .wc-block-product > .wc-block-components-product-image {
-	grid-area: 1 / 1 / span 5 / 2;
+	grid-area: 1 / 1 / span 8 / 2;
 	align-self: start;
+}
+
+.wub-catalogue--list .wub-catalogue-layout .wc-block-product .wp-block-post-title {
+	min-block-size: 0;
+}
+
+.wub-catalogue--list .wub-catalogue-layout .wc-block-product .wp-block-woocommerce-product-price {
+	margin-block-start: 0;
+	margin-block-end: 0;
 }
 
 @media (min-width: 783px) {
@@ -415,17 +429,234 @@
 .wub-catalogue--list .wc-block-product .wub-qb {
 	position: static;
 	display: flex;
+	flex-wrap: wrap;
 	gap: 0.5rem;
-	margin-block-start: 0.45rem;
+	margin-block: 0.5rem 0;
 }
 
 .wub-catalogue--list .wc-block-product .wub-qa-btn {
 	display: inline-flex;
+	align-items: center;
+	min-block-size: 44px;
+	border-radius: 99px;
 }
 
 .wub-catalogue--list .wc-block-product .wub-qv-btn {
+	min-block-size: 44px;
 	opacity: 1;
 	transform: none;
+}
+
+/* List view keeps the normal text add-to-cart button below the quick actions. */
+.wub-catalogue--list .wc-block-product .wp-block-button:has(.add_to_cart_button) {
+	position: static;
+	justify-self: start;
+	margin-block-start: 0.25rem;
+}
+
+.wub-catalogue--list .wc-block-product .add_to_cart_button {
+	min-block-size: 44px;
+}
+
+/* Card rows line up: two-line title slot, price pinned to the bottom, save line slot reserved. */
+.wc-block-product-template .wc-block-product {
+	display: flex;
+	flex-direction: column;
+}
+
+.wc-block-product-template .wc-block-product > * {
+	margin-block-end: 0;
+}
+
+.wub-catalogue--grid .wc-block-product-template .wc-block-product .wp-block-post-title,
+.wp-block-woocommerce-product-collection:not(.wub-catalogue--list *) .wc-block-product .wp-block-post-title {
+	min-block-size: 2.8em;
+}
+
+.wp-block-woocommerce-product-collection:not(.wub-catalogue--list *) .wc-block-product .wp-block-woocommerce-product-price {
+	margin-block-start: auto;
+}
+
+.wc-block-product-template .wc-block-product .wub-price-save {
+	min-block-size: 1.25rem;
+	line-height: 1.25rem;
+}
+
+/* No sale, no save line: keep the same space so prices in a row share a baseline. */
+.wp-block-woocommerce-product-collection:not(.wub-catalogue--list *) .wc-block-product:not(:has(.wub-price-save)) .wp-block-woocommerce-product-price {
+	margin-block-end: calc(1.25rem + 0.15rem);
+}
+
+/* Wishlist heart sits on the image corner in every card layout. */
+.wc-block-product-template .wc-block-product .wub-card-heart {
+	position: absolute;
+	inset-block-start: 0.25rem;
+	inset-inline-end: 0.25rem;
+	z-index: 3;
+}
+
+/* Variable products: "Select options" gets its own icon instead of "+". */
+.wp-block-woocommerce-product-collection:not(.wub-catalogue--list *) .wc-block-product .add_to_cart_button.wub-card-options::before {
+	content: "";
+	inline-size: 1.25rem;
+	block-size: 1.25rem;
+	background: currentcolor;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h8M20 7h-2M4 17h2M20 17h-8'/%3E%3Ccircle cx='15' cy='7' r='3'/%3E%3Ccircle cx='9' cy='17' r='3'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* In-cart feedback: quick-buy.js adds .wub-in-cart once the button text shows the item is in the cart. */
+.wp-block-woocommerce-product-collection:not(.wub-catalogue--list *) .wc-block-product .add_to_cart_button.wub-in-cart {
+	background: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--on-accent);
+}
+
+.wp-block-woocommerce-product-collection:not(.wub-catalogue--list *) .wc-block-product .add_to_cart_button.wub-in-cart::before {
+	content: "\2713";
+	font-size: 1.25rem;
+	font-weight: 700;
+}
+
+.wp-block-woocommerce-product-collection:not(.wub-catalogue--list *) .wc-block-product .add_to_cart_button:focus-visible {
+	outline: 2px solid var(--wp--preset--color--accent);
+	outline-offset: 2px;
+}
+
+/* Touch and keyboard: card actions never depend on hover. */
+@media (hover: none), (pointer: coarse) {
+
+	.wc-block-product-template .wc-block-product .wub-qv-btn {
+		opacity: 1;
+		transform: none;
+		min-block-size: 44px;
+		padding-inline: 0.9rem;
+	}
+
+	.wc-block-product-template .wc-block-product .wub-qb {
+		inset-block-start: calc(100cqi - 3.4rem);
+	}
+}
+
+.wc-block-product-template .wc-block-product .wub-qv-btn:focus-visible {
+	opacity: 1;
+	transform: none;
+	outline: 2px solid var(--wp--preset--color--accent);
+	outline-offset: 2px;
+}
+
+/* Empty rating rows leave no gap. */
+.wc-block-product-template :is(.wp-block-woocommerce-product-rating, .wc-block-components-product-rating):not(:has(*)) {
+	display: none;
+}
+
+.wub-no-reviews {
+	margin-block: 0;
+	color: var(--wp--preset--color--contrast-2);
+	font-size: 0.875rem;
+}
+
+/* Pagination: 44px targets, a clear current page, labelled previous/next. */
+.wp-block-query-pagination {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	margin-block-start: var(--wp--preset--spacing--50);
+}
+
+.wp-block-query-pagination-numbers {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.wp-block-query-pagination :is(.page-numbers, .wp-block-query-pagination-previous, .wp-block-query-pagination-next) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-inline-size: 44px;
+	min-block-size: 44px;
+	padding-inline: 0.85rem;
+	border: 1px solid var(--wp--preset--color--border-strong);
+	border-radius: 99px;
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	font-size: 0.9rem;
+	font-weight: 500;
+	text-decoration: none;
+	transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.wp-block-query-pagination :is(a.page-numbers, .wp-block-query-pagination-previous, .wp-block-query-pagination-next):hover {
+	border-color: var(--wp--preset--color--accent);
+	background: var(--wp--preset--color--base-2);
+}
+
+.wp-block-query-pagination :is(a, span):focus-visible {
+	outline: 2px solid var(--wp--preset--color--accent);
+	outline-offset: 2px;
+}
+
+.wp-block-query-pagination .page-numbers.current {
+	border-color: var(--wp--preset--color--accent);
+	background: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--on-accent);
+	font-weight: 700;
+	cursor: default;
+}
+
+.wp-block-query-pagination .page-numbers.dots {
+	border-color: transparent;
+	background: transparent;
+}
+
+.wp-block-query-pagination-previous::before {
+	content: "\2190" / "";
+	margin-inline-end: 0.4em;
+}
+
+.wp-block-query-pagination-next::after {
+	content: "\2192" / "";
+	margin-inline-start: 0.4em;
+}
+
+/* Filter and sort feedback: dim the results while they refresh. */
+.wub-catalogue-results {
+	position: relative;
+	scroll-margin-block-start: 6rem;
+}
+
+.wub-catalogue-results[aria-busy="true"] .wp-block-woocommerce-product-collection {
+	opacity: 0.45;
+	pointer-events: none;
+	transition: opacity 150ms ease;
+}
+
+.wub-catalogue-results[aria-busy="true"]::after {
+	content: "";
+	position: absolute;
+	inset-block-start: 8rem;
+	inset-inline-start: calc(50% - 1.25rem);
+	inline-size: 2.5rem;
+	block-size: 2.5rem;
+	border: 3px solid var(--wp--preset--color--border-strong);
+	border-block-start-color: var(--wp--preset--color--accent);
+	border-radius: 50%;
+	animation: wub-spin 700ms linear infinite;
+}
+
+@keyframes wub-spin {
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.wub-catalogue-results[aria-busy="true"]::after {
+		animation: none;
+	}
 }
 
 @media (max-width: 1100px) {

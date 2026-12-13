@@ -442,3 +442,62 @@
 		border-radius: 1.5rem;
 	}
 }
+
+/* ==== Header audit: compact sticky state + current-page nav (wub-header-audit) ==== */
+.wub-masthead .wp-block-navigation-item.current-menu-item > a::after,
+.wub-masthead .wp-block-navigation-item > a[aria-current="page"]::after {
+	transform: scaleX(1);
+}
+
+.wub-masthead .wub-nav-chip.current-menu-item,
+.wub-masthead .wub-nav-chip:has(> a[aria-current="page"]) {
+	background: var(--wp--preset--color--base-2);
+	border-color: var(--wp--preset--color--contrast);
+	font-weight: 600;
+}
+
+.wub-masthead .wub-mega-menu.current-menu-item > .wub-mega-menu__link {
+	font-weight: 700;
+}
+
+@media (min-width: 600px) {
+
+	.has-sticky-header .wp-site-blocks > header {
+		transition: box-shadow var(--wp--custom--duration--base) ease;
+	}
+
+	/* Scrolled: announcement bar folds away, masthead tightens to one ~72px row. */
+	.has-sticky-header .wp-site-blocks > header.is-compact .wp-block-template-part:has(> .wub-announcement-bar),
+	.has-sticky-header .wp-site-blocks > header.is-compact .wub-announcement-bar {
+		display: none;
+	}
+
+	.has-sticky-header .wp-site-blocks > header.is-compact .wub-masthead {
+		flex-wrap: nowrap;
+		padding-block: 0.4rem;
+		row-gap: 0;
+	}
+
+	.has-sticky-header .wp-site-blocks > header.is-compact .wub-masthead .wp-block-site-logo img {
+		inline-size: auto;
+		max-block-size: 40px;
+	}
+
+	/* The nav row drops out of flow and reappears as a strip on hover/focus. */
+	.has-sticky-header .wp-site-blocks > header.is-compact .wub-masthead > nav {
+		position: absolute;
+		inset-block-start: 100%;
+		inset-inline: 0;
+		padding: 0.5rem var(--wp--style--root--padding-left, var(--wp--preset--spacing--40));
+		background: var(--wp--preset--color--base);
+		border-block-end: 1px solid var(--wp--preset--color--border);
+		visibility: hidden;
+		opacity: 0;
+		transition: opacity var(--wp--custom--duration--fast) ease;
+	}
+
+	.has-sticky-header .wp-site-blocks > header.is-compact:is(:hover, :focus-within) .wub-masthead > nav {
+		visibility: visible;
+		opacity: 1;
+	}
+}

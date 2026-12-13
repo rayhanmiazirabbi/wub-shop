@@ -18,7 +18,7 @@ $wub_shop_label  = $wub_shop_in ? __( 'My account', 'wub-shop' ) : __( 'Sign in'
 $wub_shop_id     = wp_unique_id( 'wub-login-dialog-' );
 ?>
 <div <?php echo get_block_wrapper_attributes( array( 'class' => 'wub-login' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by core. ?>>
-	<a class="wub-login__link" href="<?php echo esc_url( $wub_shop_url ); ?>"<?php echo $wub_shop_dialog ? ' data-wub-login-open="' . esc_attr( $wub_shop_id ) . '" aria-haspopup="dialog"' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attribute escaped above. ?>>
+	<a class="wub-login__link" href="<?php echo esc_url( $wub_shop_url ); ?>" title="<?php echo esc_attr( $wub_shop_label ); ?>" aria-label="<?php echo esc_attr( $wub_shop_label ); ?>"<?php echo $wub_shop_dialog ? ' data-wub-login-open="' . esc_attr( $wub_shop_id ) . '" aria-haspopup="dialog"' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attribute escaped above. ?>>
 		<?php echo wub_shop_icon( 'user', array( 'size' => 20 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in IconRegistry::render(). ?>
 		<span class="screen-reader-text"><?php echo esc_html( $wub_shop_label ); ?></span>
 	</a>

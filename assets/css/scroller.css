@@ -21,11 +21,26 @@
 	scroll-snap-type: x mandatory;
 	scroll-behavior: smooth;
 	scrollbar-width: thin;
+	scrollbar-color: var(--wp--preset--color--border-strong) transparent;
 	list-style: none;
 }
 
+.wub-scroller .wub-scroller__track::-webkit-scrollbar {
+	block-size: 6px;
+}
+
+.wub-scroller .wub-scroller__track::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.wub-scroller .wub-scroller__track::-webkit-scrollbar-thumb {
+	border-radius: 999px;
+	background: var(--wp--preset--color--border-strong);
+}
+
 .wub-scroller .wub-scroller__track > * {
-	flex: 0 0 calc((100% - (var(--wub-columns, 4) - 1) * var(--wub-scroller-gap)) / var(--wub-columns, 4));
+	/* Each item is a little narrower than a full share, so the next one peeks in and shows the row scrolls. */
+	flex: 0 0 calc((100% - var(--wub-columns, 4) * var(--wub-scroller-gap)) / (var(--wub-columns, 4) + var(--wub-peek, 0.25)));
 	min-inline-size: 0;
 	max-inline-size: none;
 	margin: 0;
@@ -36,7 +51,7 @@
 @media (max-width: 781px) {
 
 	.wub-scroller .wub-scroller__track > * {
-		flex-basis: calc((100% - var(--wub-scroller-gap)) / 2.3);
+		flex-basis: calc((100% - 2 * var(--wub-scroller-gap)) / 2.3);
 	}
 }
 
@@ -48,7 +63,8 @@
 .wub-scroller__controls {
 	position: absolute;
 	inset-block-start: 40%;
-	inset-inline: calc(-1 * var(--wp--preset--spacing--30));
+	/* Inside the row's own edges, so the buttons are never clipped by the page or a parent. */
+	inset-inline: var(--wp--preset--spacing--20);
 	display: flex;
 	justify-content: space-between;
 	pointer-events: none;

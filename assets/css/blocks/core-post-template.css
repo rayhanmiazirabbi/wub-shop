@@ -68,3 +68,34 @@
 .wub-journal-cards .wp-block-post-title a:hover {
 	color: var(--wp--preset--color--accent);
 }
+
+/* Blog archive list: each post separated and given breathing room. */
+.wub-blog-list .wp-block-post-template > li + li {
+	margin-block-start: var(--wp--preset--spacing--50);
+	padding-block-start: var(--wp--preset--spacing--50);
+	border-block-start: 1px solid var(--wp--preset--color--border);
+}
+
+.wub-blog-list .wp-block-post-title {
+	margin-block: 0 var(--wp--preset--spacing--20);
+	font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+	line-height: 1.2;
+}
+
+.wub-blog-list .wp-block-post-title a {
+	text-decoration: none;
+}
+
+.wub-blog-list .wp-block-post-title a:hover {
+	text-decoration: underline;
+}
+
+.wub-journal-cards .wp-block-post-excerpt {
+	margin: 0 1.25rem 1.35rem;
+	font-size: 0.9rem;
+	color: var(--wp--preset--color--contrast-2, inherit);
+}
+
+.wub-journal-cards .wp-block-post-excerpt__excerpt {
+	margin: 0;
+}

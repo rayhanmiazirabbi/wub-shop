@@ -1,0 +1,75 @@
+/* Single post layout (templates/single.html). */
+.wub-single {
+	--wub-single-muted: var(--wp--preset--color--contrast-2, currentcolor);
+}
+
+.wub-single > * {
+	margin-block: 0;
+}
+
+.wub-single > * + * {
+	margin-block-start: var(--wp--preset--spacing--40);
+}
+
+.wub-single__category {
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.wub-single__category a {
+	text-decoration: none;
+}
+
+.wub-single__title {
+	font-size: clamp(1.9rem, 4vw, 2.75rem);
+	line-height: 1.15;
+	text-wrap: balance;
+}
+
+.wub-single__meta {
+	gap: 0.25rem 1rem;
+	color: var(--wub-single-muted);
+}
+
+.wub-single__meta > * + *::before {
+	content: "·";
+	margin-inline-end: 1rem;
+}
+
+.wub-single__image {
+	margin-block-start: var(--wp--preset--spacing--50);
+}
+
+.wub-single__image img {
+	border-radius: var(--wp--custom--radius--lg, 1rem);
+}
+
+.wub-single__content {
+	margin-block-start: var(--wp--preset--spacing--50);
+	font-size: 1.0625rem;
+	line-height: 1.7;
+}
+
+.wub-single__content > * + * {
+	margin-block-start: 1.1em;
+}
+
+.wub-single__nav {
+	margin-block-start: var(--wp--preset--spacing--60);
+	padding-block-start: var(--wp--preset--spacing--40);
+	border-block-start: 1px solid var(--wp--preset--color--border);
+}
+
+.wub-single__nav a {
+	text-decoration: none;
+}
+
+.wub-single__nav a:hover {
+	text-decoration: underline;
+}
+
+.wub-single__comments {
+	margin-block-start: var(--wp--preset--spacing--60);
+}

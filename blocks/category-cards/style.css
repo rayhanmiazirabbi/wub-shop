@@ -94,6 +94,13 @@
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
+@media (min-width: 782px) {
+
+	.wub-collection-grid.is-layout-grid .wub-category-cards__list:has(> :nth-child(6):last-child) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
 .wub-collection-grid .wub-category-card:first-child:nth-last-child(5) {
 	grid-area: span 2 / span 2;
 }
