@@ -239,6 +239,7 @@
 	border-radius: 0;
 	min-height: 0;
 	width: 2.5rem;
+	min-block-size: 2.75rem;
 	padding: 0;
 	text-align: center;
 	background: transparent;
@@ -254,8 +255,8 @@
 .wub-qty-btn {
 	display: grid;
 	place-items: center;
-	inline-size: 2.25rem;
-	block-size: 2.25rem;
+	inline-size: 2.75rem;
+	block-size: 2.75rem;
 	padding: 0;
 	border: 0;
 	border-radius: 50%;
@@ -353,4 +354,78 @@
 	.wub-product-summary {
 		padding-block-start: 0.5rem;
 	}
+}
+
+/* Variation selects: full-height text, 44px+ touch target. */
+.wub-product-summary form.variations_form .variations select:not(.wub-swatch-select) {
+	box-sizing: border-box;
+	block-size: auto;
+	min-block-size: 2.75rem;
+	inline-size: 100%;
+	max-inline-size: 22rem;
+	padding-block: 0.6rem;
+	padding-inline: 0.85rem 2rem;
+	line-height: 1.4;
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: 0.5rem;
+	background-color: var(--wp--preset--color--base);
+	color: inherit;
+}
+
+.wub-product-summary form.variations_form .variations :is(th, td) {
+	padding-block: 0.35rem;
+	vertical-align: middle;
+}
+
+/* Missing-option feedback and its inline alert. */
+.wub-var-error {
+	margin: 0.5rem 0 0;
+	padding: 0;
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: var(--wp--preset--color--sale, #b32d2e);
+}
+
+.wub-var-error:empty {
+	display: none;
+}
+
+.wub-var-missing select:not(.wub-swatch-select),
+.wub-var-missing .wub-swatches {
+	outline: 2px solid var(--wp--preset--color--sale, #b32d2e);
+	outline-offset: 2px;
+	border-radius: 0.5rem;
+}
+
+/* Buttons stay clickable-looking while options are missing; the guard handles the click. */
+.wub-product-summary form.cart .single_add_to_cart_button:is(.disabled, .wc-variation-selection-needed, :disabled) {
+	opacity: 1;
+	cursor: pointer;
+	pointer-events: auto;
+}
+
+/* One visible price: the chosen variation's price replaces the summary price. The
+   variation block stays in the accessibility tree as a polite live region. */
+.wub-product-summary form.wub-variation-priced .woocommerce-variation-price {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.wub-product-summary .wc-block-components-product-price .price {
+	display: contents;
+}
+
+.wub-qty-btn[aria-disabled="true"] {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+.wub-qty-btn:focus-visible {
+	outline: 2px solid var(--wp--preset--color--accent);
+	outline-offset: 2px;
 }

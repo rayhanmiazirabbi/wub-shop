@@ -18,6 +18,7 @@ use WubShop\Icons\IconRegistry;
 use WubShop\Integrations\Switchers;
 use WubShop\Layout\Blog;
 use WubShop\Layout\DarkMode;
+use WubShop\Layout\Footer;
 use WubShop\Layout\Header;
 use WubShop\Layout\LoginModal;
 use WubShop\Layout\MegaMenu;
@@ -35,7 +36,9 @@ use WubShop\Performance\LegacyWooStyles;
 use WubShop\Performance\MiniCartStyles;
 use WubShop\Performance\SpeculationRules;
 use WubShop\Performance\StorefrontScripts;
+use WubShop\WooCommerce\CartHeader;
 use WubShop\WooCommerce\CommerceBlocks;
+use WubShop\WooCommerce\PriceFormat;
 use WubShop\WooCommerce\Storefront;
 use WubShop\WooCommerce\StoreNotice;
 
@@ -109,6 +112,7 @@ final class Theme {
 		( new Variants() )->register();
 		( new Visibility() )->register();
 		( new DarkMode() )->register();
+		( new Footer() )->register();
 		( new LoginModal() )->register();
 		( new SearchModal() )->register();
 		( new Blog() )->register();
@@ -118,6 +122,8 @@ final class Theme {
 		( new BlockStyles() )->register();
 		( new Storefront() )->register();
 		( new CommerceBlocks() )->register();
+		( new PriceFormat() )->register();
+		( new CartHeader() )->register();
 		( new StoreNotice() )->register();
 
 		// Load core block CSS only for blocks present on the page.

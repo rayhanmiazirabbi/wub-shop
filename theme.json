@@ -41,7 +41,7 @@
 				{
 					"slug": "inter",
 					"name": "Inter",
-					"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans Bengali\", \"Nirmala UI\", \"Bangla Sangam MN\", sans-serif",
+					"fontFamily": "\"Wub Taka\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans Bengali\", \"Nirmala UI\", \"Bangla Sangam MN\", sans-serif",
 					"fontFace": [
 						{
 							"fontFamily": "Inter",
@@ -72,7 +72,7 @@
 				{
 					"slug": "work-sans",
 					"name": "Work Sans",
-					"fontFamily": "Work Sans, Inter, sans-serif",
+					"fontFamily": "\"Wub Taka\", Work Sans, Inter, sans-serif",
 					"fontFace": [
 						{
 							"fontFamily": "Work Sans",
@@ -86,7 +86,7 @@
 				{
 					"slug": "system",
 					"name": "System",
-					"fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans Bengali\", \"Nirmala UI\", \"Bangla Sangam MN\", sans-serif"
+					"fontFamily": "\"Wub Taka\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans Bengali\", \"Nirmala UI\", \"Bangla Sangam MN\", sans-serif"
 				},
 				{
 					"slug": "mono",

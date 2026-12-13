@@ -300,12 +300,7 @@ final class CommerceBlocks {
 			$divisor    = 10 ** $minor_unit;
 			$diff       = ( (float) ( $product['prices']['regular_price'] ?? 0 ) - (float) ( $product['prices']['sale_price'] ?? 0 ) ) / $divisor;
 			if ( $diff > 0 ) {
-				$saved     = wp_strip_all_tags( wc_price( $diff, array( 'decimals' => 0 ) ) );
-				$save_html = sprintf(
-					'<span class="wub-price-save">%s</span>',
-					/* translators: 1: formatted currency amount saved, 2: percentage saved. */
-					esc_html( sprintf( __( 'Save %1$s (%2$d%%)', 'wub-shop' ), $saved, $percent ) )
-				);
+				$save_html = sprintf( '<span class="wub-price-save">%s</span>', esc_html( Savings::label( $diff, $percent ) ) );
 			}
 		}
 

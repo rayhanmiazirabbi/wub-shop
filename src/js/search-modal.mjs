@@ -19,16 +19,154 @@ if ( dialog instanceof window.HTMLDialogElement ) {
 	const gridEl = dialog.querySelector( '[data-wub-search-grid]' );
 	const footerEl = dialog.querySelector( '[data-wub-search-footer]' );
 	const viewAllLink = dialog.querySelector( '[data-wub-search-all]' );
+	const liveEl = dialog.querySelector( '[data-wub-search-live]' );
+	const recentEl = dialog.querySelector( '[data-wub-search-recent]' );
+	const recentListEl = dialog.querySelector( '[data-wub-search-recent-list]' );
+	const recentClearBtn = dialog.querySelector(
+		'[data-wub-search-recent-clear]'
+	);
+	const form = dialog.querySelector( 'form' );
+
+	const RECENT_KEY = 'wubShopRecentSearches';
+	const RECENT_MAX = 6;
 
 	let initialCache = null;
 	let controller = null;
 	let timer = 0;
+	let seq = 0;
+	let activeIndex = -1;
 
 	const decode = ( value ) =>
 		new window.DOMParser().parseFromString(
 			String( value || '' ),
 			'text/html'
 		).documentElement.textContent || '';
+
+
+	const getRecent = () => {
+		try {
+			const list = JSON.parse(
+				window.localStorage.getItem( RECENT_KEY ) || '[]'
+			);
+			return Array.isArray( list )
+				? list.filter( ( v ) => 'string' === typeof v ).slice( 0, RECENT_MAX )
+				: [];
+		} catch ( e ) {
+			return [];
+		}
+	};
+
+	const setRecent = ( list ) => {
+		try {
+			if ( list.length ) {
+				window.localStorage.setItem( RECENT_KEY, JSON.stringify( list ) );
+			} else {
+				window.localStorage.removeItem( RECENT_KEY );
+			}
+		} catch ( e ) {
+			// Storage unavailable (private mode); recent searches are optional.
+		}
+	};
+
+	const saveRecent = ( rawQuery ) => {
+		const query = String( rawQuery || '' ).trim().slice( 0, 80 );
+		if ( query.length < 2 ) {
+			return;
+		}
+		const list = getRecent().filter(
+			( v ) => v.toLowerCase() !== query.toLowerCase()
+		);
+		list.unshift( query );
+		setRecent( list.slice( 0, RECENT_MAX ) );
+	};
+
+	const renderRecent = () => {
+		const list = input.value.trim() ? [] : getRecent();
+		recentListEl.replaceChildren();
+		recentEl.hidden = 0 === list.length;
+		list.forEach( ( term ) => {
+			const btn = document.createElement( 'button' );
+			btn.type = 'button';
+			btn.className = 'wub-search-modal__chip';
+			btn.textContent = term;
+			btn.addEventListener( 'click', () => {
+				input.value = term;
+				syncClear();
+				fetchProducts( term );
+				input.focus();
+			} );
+			recentListEl.append( btn );
+		} );
+	};
+
+	const getOptions = () =>
+		Array.from( gridEl.querySelectorAll( '[role="option"]' ) );
+
+	const setActive = ( index ) => {
+		const options = getOptions();
+		options.forEach( ( o ) => {
+			o.setAttribute( 'aria-selected', 'false' );
+			o.classList.remove( 'is-active' );
+		} );
+		if ( index < 0 || index >= options.length ) {
+			activeIndex = -1;
+			input.removeAttribute( 'aria-activedescendant' );
+			return;
+		}
+		activeIndex = index;
+		const opt = options[ index ];
+		opt.setAttribute( 'aria-selected', 'true' );
+		opt.classList.add( 'is-active' );
+		input.setAttribute( 'aria-activedescendant', opt.id );
+		opt.scrollIntoView( { block: 'nearest' } );
+	};
+
+	const setExpanded = ( expanded ) => {
+		input.setAttribute( 'aria-expanded', expanded ? 'true' : 'false' );
+	};
+
+	const clearResults = () => {
+		gridEl.replaceChildren();
+		chipsEl.replaceChildren();
+		chipsEl.hidden = true;
+		headingEl.hidden = true;
+		footerEl.hidden = true;
+		setActive( -1 );
+		setExpanded( false );
+		liveEl.textContent = '';
+	};
+
+	// Append text with query terms wrapped in <mark>, using DOM nodes only.
+	const appendHighlighted = ( el, text, query ) => {
+		const terms = String( query || '' )
+			.trim()
+			.split( /\s+/ )
+			.filter( Boolean )
+			.map( ( t ) => t.replace( /[.*+?^${}()|[\]\\]/g, '\\$&' ) );
+		if ( ! terms.length ) {
+			el.textContent = text;
+			return;
+		}
+		const re = new RegExp( '(' + terms.join( '|' ) + ')', 'gi' );
+		let last = 0;
+		let m = re.exec( text );
+		while ( m ) {
+			if ( m.index > last ) {
+				el.append( document.createTextNode( text.slice( last, m.index ) ) );
+			}
+			const mark = document.createElement( 'mark' );
+			mark.textContent = m[ 0 ];
+			el.append( mark );
+			last = m.index + m[ 0 ].length;
+			if ( 0 === m[ 0 ].length ) {
+				re.lastIndex++;
+			}
+			m = re.exec( text );
+		}
+		if ( last < text.length ) {
+			el.append( document.createTextNode( text.slice( last ) ) );
+		}
+	};
 
 	const searchPageUrl = ( query ) => {
 		const url = new URL( data.homeUrl || '/', window.location.href );
@@ -88,12 +226,17 @@ if ( dialog instanceof window.HTMLDialogElement ) {
 
 	const renderProducts = ( products, query ) => {
 		gridEl.replaceChildren();
+		setActive( -1 );
 		renderChips( products, query );
+		renderRecent();
 
 		if ( ! Array.isArray( products ) || 0 === products.length ) {
 			headingEl.hidden = true;
 			footerEl.hidden = true;
-			statusEl.textContent = i18n.noResults || 'No matching products found.';
+			setExpanded( false );
+			statusEl.textContent =
+				i18n.noResults || 'No matching products found.';
+			liveEl.textContent = statusEl.textContent;
 			return;
 		}
 
@@ -101,13 +244,19 @@ if ( dialog instanceof window.HTMLDialogElement ) {
 		headingEl.hidden = false;
 		headingEl.textContent = i18n.products || 'Products';
 
-		products.slice( 0, 8 ).forEach( ( product ) => {
+		const shown = products.slice( 0, 8 );
+		shown.forEach( ( product, i ) => {
 			const li = document.createElement( 'li' );
 			li.className = 'wub-search-modal__card';
+			li.id = 'wub-search-option-' + i;
+			li.setAttribute( 'role', 'option' );
+			li.setAttribute( 'aria-selected', 'false' );
 
 			const link = document.createElement( 'a' );
 			link.className = 'wub-search-modal__card-link';
 			link.href = product.permalink || '#';
+			link.tabIndex = -1;
+			link.addEventListener( 'click', () => saveRecent( query ) );
 
 			const media = document.createElement( 'span' );
 			media.className = 'wub-search-modal__media';
@@ -123,7 +272,7 @@ if ( dialog instanceof window.HTMLDialogElement ) {
 
 			const title = document.createElement( 'span' );
 			title.className = 'wub-search-modal__title';
-			title.textContent = decode( product.name );
+			appendHighlighted( title, decode( product.name ), query );
 
 			const price = document.createElement( 'span' );
 			price.className = 'wub-search-modal__price';
@@ -133,6 +282,15 @@ if ( dialog instanceof window.HTMLDialogElement ) {
 			li.append( link );
 			gridEl.append( li );
 		} );
+
+		setExpanded( true );
+		const count = shown.length;
+		liveEl.textContent = query
+			? ( i18n.resultCount || '%d results available' ).replace(
+					'%d',
+					String( count )
+			  )
+			: '';
 
 		if ( query ) {
 			viewAllLink.href = searchPageUrl( query );
@@ -145,15 +303,23 @@ if ( dialog instanceof window.HTMLDialogElement ) {
 
 	const fetchProducts = async ( rawQuery ) => {
 		const query = String( rawQuery || '' ).trim();
+		const id = ++seq;
+		if ( controller ) {
+			controller.abort();
+			controller = null;
+		}
 		if ( ! query && initialCache ) {
+			statusEl.textContent = '';
 			renderProducts( initialCache, '' );
 			return;
 		}
 
-		if ( controller ) {
-			controller.abort();
-		}
 		controller = new window.AbortController();
+		const signal = controller.signal;
+		// Drop stale results immediately so they are never shown while loading.
+		clearResults();
+		renderRecent();
+		dialog.setAttribute( 'aria-busy', 'true' );
 		statusEl.textContent = i18n.loading || 'Searching…';
 
 		try {
@@ -166,18 +332,23 @@ if ( dialog instanceof window.HTMLDialogElement ) {
 			}
 			const res = await window.fetch( url, {
 				headers: { Accept: 'application/json' },
-				signal: controller.signal,
+				signal,
 			} );
 			if ( ! res.ok ) {
 				throw new Error( String( res.status ) );
 			}
 			const products = await res.json();
+			if ( id !== seq ) {
+				return;
+			}
 			if ( ! query ) {
 				initialCache = products;
 			}
+			dialog.removeAttribute( 'aria-busy' );
 			renderProducts( products, query );
 		} catch ( err ) {
-			if ( 'AbortError' !== err.name ) {
+			if ( 'AbortError' !== err.name && id === seq ) {
+				dialog.removeAttribute( 'aria-busy' );
 				statusEl.textContent = '';
 			}
 		}
@@ -197,11 +368,79 @@ if ( dialog instanceof window.HTMLDialogElement ) {
 		syncClear();
 		dialog.showModal();
 		input.focus();
+		renderRecent();
 		fetchProducts( input.value );
 	};
 
+	const resetModal = () => {
+		seq++;
+		window.clearTimeout( timer );
+		if ( controller ) {
+			controller.abort();
+			controller = null;
+		}
+		dialog.removeAttribute( 'aria-busy' );
+		input.value = '';
+		syncClear();
+		clearResults();
+		statusEl.textContent = '';
+		recentEl.hidden = true;
+	};
+
+	dialog.addEventListener( 'close', resetModal );
+
+	input.addEventListener( 'keydown', ( event ) => {
+		const options = getOptions();
+		const last = options.length - 1;
+		switch ( event.key ) {
+			case 'ArrowDown':
+				if ( options.length ) {
+					event.preventDefault();
+					setActive( activeIndex >= last ? 0 : activeIndex + 1 );
+				}
+				break;
+			case 'ArrowUp':
+				if ( options.length ) {
+					event.preventDefault();
+					setActive( activeIndex <= 0 ? last : activeIndex - 1 );
+				}
+				break;
+			case 'Home':
+			case 'End':
+				if ( options.length && activeIndex >= 0 ) {
+					event.preventDefault();
+					setActive( 'Home' === event.key ? 0 : last );
+				}
+				break;
+			case 'Enter':
+				if ( activeIndex >= 0 && options[ activeIndex ] ) {
+					event.preventDefault();
+					const link = options[ activeIndex ].querySelector( 'a' );
+					if ( link ) {
+						saveRecent( input.value );
+						link.click();
+					}
+				}
+				break;
+			default:
+		}
+	} );
+
+	input.addEventListener( 'focus', renderRecent );
+
+	form.addEventListener( 'submit', () => saveRecent( input.value ) );
+	viewAllLink.addEventListener( 'click', () => saveRecent( input.value ) );
+
+	recentClearBtn.addEventListener( 'click', () => {
+		setRecent( [] );
+		renderRecent();
+		input.focus();
+	} );
+
 	input.addEventListener( 'input', () => {
 		syncClear();
+		setActive( -1 );
+		renderRecent();
 		window.clearTimeout( timer );
 		timer = window.setTimeout( () => fetchProducts( input.value ), 200 );
 	} );

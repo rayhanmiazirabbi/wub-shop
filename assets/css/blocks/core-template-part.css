@@ -223,6 +223,28 @@
 	background: var(--wp--preset--color--contrast);
 	color: var(--wp--preset--color--base);
 	font-weight: 700;
+	inset-block-start: 0;
+	inset-inline: auto 0;
+	margin: 0;
+	transform: none;
+	min-inline-size: 1.15rem;
+	block-size: 1.15rem;
+	padding-inline: 0.25rem;
+	font-size: 0.7rem;
+	line-height: 1;
+}
+
+/*
+ * WooCommerce hangs the count off the icon's right edge, which pushes it past the
+ * button (and off screen when the cart sits at the edge). Anchor it inside the
+ * button's top corner so it can never be clipped.
+ */
+.wub-masthead .wc-block-mini-cart__button {
+	position: relative;
+}
+
+.wub-masthead .wc-block-mini-cart__quantity-badge {
+	position: static;
 }
 
 .wub-masthead > nav {

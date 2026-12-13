@@ -21,6 +21,30 @@ body {
 	overflow-wrap: break-word;
 }
 
+/*
+ * The taka sign has no glyph in Inter or Work Sans, so browsers fall back to a
+ * Bengali font whose sign is drawn small and sits low. This maps only that one
+ * character to an installed Bengali font, scaled up to match the digits.
+ */
+@font-face {
+	font-family: "Wub Taka";
+	src: local("Nirmala UI"), local("Noto Sans Bengali"), local("Bangla Sangam MN"), local("Shonar Bangla");
+	unicode-range: U+09F3;
+	font-weight: 100 900;
+	size-adjust: 112%;
+	ascent-override: 92%;
+}
+
+/* Struck-through regular prices look struck, not underlined; sale prices are not underlined. */
+del {
+	text-decoration: line-through;
+	text-decoration-thickness: 1px;
+}
+
+ins {
+	text-decoration: none;
+}
+
 img,
 video,
 svg {

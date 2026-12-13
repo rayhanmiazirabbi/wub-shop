@@ -133,6 +133,46 @@ const GROUPS = [
 					{ value: 'minimal', label: __( 'Minimal', 'wub-shop' ) },
 				],
 			},
+			{
+				key: 'email',
+				type: 'email',
+				label: __( 'Contact email', 'wub-shop' ),
+			},
+			{
+				key: 'phone',
+				type: 'tel',
+				label: __( 'Contact phone', 'wub-shop' ),
+			},
+			{
+				key: 'address',
+				type: 'text',
+				label: __( 'Address', 'wub-shop' ),
+			},
+			{
+				key: 'facebook',
+				type: 'url',
+				label: __( 'Facebook URL', 'wub-shop' ),
+			},
+			{
+				key: 'instagram',
+				type: 'url',
+				label: __( 'Instagram URL', 'wub-shop' ),
+			},
+			{
+				key: 'youtube',
+				type: 'url',
+				label: __( 'YouTube URL', 'wub-shop' ),
+			},
+			{
+				key: 'tiktok',
+				type: 'url',
+				label: __( 'TikTok URL', 'wub-shop' ),
+			},
+			{
+				key: 'x',
+				type: 'url',
+				label: __( 'X URL', 'wub-shop' ),
+			},
 		],
 	},
 	{
@@ -361,6 +401,8 @@ const GROUPS = [
 	},
 ];
 
+const TEXT_TYPES = [ 'tel', 'text', 'url', 'email' ];
+
 function Field( { field, value, onChange } ) {
 	if ( field.type === 'toggle' ) {
 		return (
@@ -387,14 +429,14 @@ function Field( { field, value, onChange } ) {
 	}
 	return (
 		<TextControl
-			type={ field.type === 'tel' ? 'tel' : 'number' }
+			type={ TEXT_TYPES.includes( field.type ) ? field.type : 'number' }
 			label={ field.label }
 			help={ field.help }
 			value={ value }
 			min={ field.min }
 			max={ field.max }
 			onChange={
-				field.type === 'tel'
+				TEXT_TYPES.includes( field.type )
 					? onChange
 					: ( next ) => onChange( parseInt( next, 10 ) || 0 )
 			}

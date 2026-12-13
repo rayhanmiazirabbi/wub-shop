@@ -1,0 +1,200 @@
+/* Footer columns: one aligned grid instead of auto-width flex columns. */
+.wub-store-footer .wub-footer-cols {
+	display: grid;
+	grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)) minmax(0, 1.3fr);
+	gap: var(--wp--preset--spacing--50) var(--wp--preset--spacing--60);
+	align-items: start;
+	margin: 0;
+}
+
+.wub-store-footer .wub-footer-cols > .wp-block-column {
+	flex-basis: auto;
+	flex-grow: 0;
+	min-inline-size: 0;
+	margin: 0;
+}
+
+.wub-store-footer .wub-footer-cols > .wp-block-column > :first-child {
+	margin-block-start: 0;
+}
+
+.wub-store-footer .wp-block-site-tagline {
+	margin-block: 0.5rem 1rem;
+	color: rgb(255 255 255 / 0.78);
+}
+
+.wub-store-footer .wc-block-product-categories-list,
+.wub-store-footer .wub-footer-links {
+	margin: 0;
+}
+
+@media (max-width: 960px) {
+
+	.wub-store-footer .wub-footer-cols {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 560px) {
+
+	.wub-store-footer .wub-footer-cols {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* Contact and social lines. */
+.wub-store-footer .wub-footer-contact {
+	display: grid;
+	gap: 0.5rem;
+	margin: 0 0 1rem;
+	line-height: 1.5;
+}
+
+.wub-footer-contact li {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.6rem;
+}
+
+.wub-footer-contact .wub-icon {
+	flex: none;
+	margin-block-start: 0.15rem;
+}
+
+.wub-store-footer .wub-footer-social {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	line-height: 1;
+}
+
+.wub-footer-social a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 2.5rem;
+	block-size: 2.5rem;
+	border: 1px solid rgb(255 255 255 / 0.2);
+	border-radius: 50%;
+	color: var(--wp--preset--color--base);
+	transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.wub-footer-social a:hover,
+.wub-footer-social a:focus-visible {
+	background: rgb(255 255 255 / 0.12);
+	border-color: rgb(255 255 255 / 0.5);
+	text-decoration: none;
+}
+
+.wub-store-footer a:focus-visible,
+.wub-footer-newsletter input:focus-visible,
+.wub-footer-newsletter button:focus-visible {
+	outline: 2px solid #eba938;
+	outline-offset: 2px;
+}
+
+/* Newsletter. */
+.wub-footer-newsletter__hp {
+	position: absolute;
+	inset-inline-start: -9999px;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+}
+
+.wub-footer-newsletter__row {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.wub-footer-newsletter input[type="email"] {
+	flex: 1;
+	min-inline-size: 0;
+	padding: 0.7rem 0.9rem;
+	border: 1px solid rgb(255 255 255 / 0.25);
+	border-radius: 999px;
+	background: rgb(255 255 255 / 0.06);
+	color: var(--wp--preset--color--base);
+	font: inherit;
+}
+
+.wub-footer-newsletter input::placeholder {
+	color: rgb(255 255 255 / 0.6);
+}
+
+.wub-footer-newsletter button {
+	flex: none;
+	padding: 0.7rem 1.2rem;
+	border: 0;
+	border-radius: 999px;
+	background: #eba938;
+	color: #292919;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.wub-footer-newsletter button:hover {
+	background: #f6c065;
+}
+
+.wub-footer-newsletter__note,
+.wub-footer-newsletter__status {
+	margin: 0.6rem 0 0;
+	font-size: 0.82rem;
+	color: rgb(255 255 255 / 0.7);
+}
+
+.wub-footer-newsletter__status:empty {
+	display: none;
+}
+
+/* Bottom bar. */
+.wub-footer-bottom {
+	display: block;
+}
+
+.wub-footer-bottom__inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem 1.5rem;
+}
+
+.wub-footer-bottom .wub-footer-copy {
+	margin: 0;
+}
+
+.wub-store-footer .wub-footer-payments {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	line-height: 1;
+}
+
+.wub-footer-payments li {
+	padding: 0.35rem 0.7rem;
+	border: 1px solid rgb(255 255 255 / 0.25);
+	border-radius: 0.4rem;
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	color: var(--wp--preset--color--base);
+}
+
+.wub-footer-bottom .wub-footer-top {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	color: var(--wp--preset--color--base);
+}
+
+@media (max-width: 1050px) {
+
+	/* Keep clear of the fixed mobile shop nav. */
+	.wub-footer-bottom {
+		padding-block-end: 4.5rem;
+	}
+}

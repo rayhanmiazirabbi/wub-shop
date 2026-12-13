@@ -2,12 +2,15 @@
 <div class="wp-block-group wub-store-footer">
 	<!-- wp:pattern {"slug":"wub-shop/footer-banner"} /-->
 
-	<!-- wp:columns {"align":"wide"} -->
-	<div class="wp-block-columns alignwide">
+	<!-- wp:columns {"align":"wide","className":"wub-footer-cols"} -->
+	<div class="wp-block-columns alignwide wub-footer-cols">
 		<!-- wp:column -->
 		<div class="wp-block-column">
 			<!-- wp:site-title {"level":0} /-->
 			<!-- wp:site-tagline /-->
+			<!-- wp:html -->
+			[wub_footer_contact]
+			<!-- /wp:html -->
 			<!-- wp:pattern {"slug":"wub-shop/footer-switchers"} /-->
 		</div>
 		<!-- /wp:column -->
@@ -22,9 +25,21 @@
 		<!-- wp:column -->
 		<div class="wp-block-column">
 			<!-- wp:heading {"level":3,"className":"wub-store-footer__heading"} -->
-			<h3 class="wp-block-heading wub-store-footer__heading">Information</h3>
+			<h3 class="wp-block-heading wub-store-footer__heading">Help</h3>
 			<!-- /wp:heading -->
-			<!-- wp:page-list /-->
+			<!-- wp:html -->
+			[wub_footer_links]
+			<!-- /wp:html -->
+		</div>
+		<!-- /wp:column -->
+		<!-- wp:column -->
+		<div class="wp-block-column">
+			<!-- wp:heading {"level":3,"className":"wub-store-footer__heading"} -->
+			<h3 class="wp-block-heading wub-store-footer__heading">Newsletter</h3>
+			<!-- /wp:heading -->
+			<!-- wp:html -->
+			[wub_footer_newsletter]
+			<!-- /wp:html -->
 		</div>
 		<!-- /wp:column -->
 	</div>
@@ -32,10 +47,9 @@
 
 	<!-- wp:group {"align":"wide","className":"wub-footer-bottom","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 	<div class="wp-block-group alignwide wub-footer-bottom">
-		<!-- wp:site-title {"level":0,"isLink":false,"style":{"typography":{"fontSize":"0.85rem"}}} /-->
-		<!-- wp:paragraph {"style":{"typography":{"fontSize":"0.85rem"}}} -->
-		<p style="font-size:0.85rem">All rights reserved.</p>
-		<!-- /wp:paragraph -->
+		<!-- wp:html -->
+		[wub_footer_bottom]
+		<!-- /wp:html -->
 	</div>
 	<!-- /wp:group -->
 </div>

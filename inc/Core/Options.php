@@ -79,6 +79,45 @@ final class Options {
 					'default' => 'default',
 					'enum'    => array( 'default', 'minimal' ),
 				),
+				'facebook' => array(
+					'type'    => 'string',
+					'default' => '',
+					'pattern' => '^https?:\\/\\/[^\\s]+$',
+				),
+				'instagram' => array(
+					'type'    => 'string',
+					'default' => '',
+					'pattern' => '^https?:\\/\\/[^\\s]+$',
+				),
+				'youtube' => array(
+					'type'    => 'string',
+					'default' => '',
+					'pattern' => '^https?:\\/\\/[^\\s]+$',
+				),
+				'tiktok' => array(
+					'type'    => 'string',
+					'default' => '',
+					'pattern' => '^https?:\\/\\/[^\\s]+$',
+				),
+				'x' => array(
+					'type'    => 'string',
+					'default' => '',
+					'pattern' => '^https?:\\/\\/[^\\s]+$',
+				),
+				'email'     => array(
+					'type'    => 'string',
+					'default' => '',
+					'pattern' => '^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$',
+				),
+				'phone'     => array(
+					'type'    => 'string',
+					'default' => '',
+					'pattern' => '^\\+?[0-9 ()\\-]{5,24}$',
+				),
+				'address'   => array(
+					'type'    => 'string',
+					'default' => '',
+				),
 			),
 			'blog'         => array(
 				'layout'          => array(

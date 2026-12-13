@@ -39,6 +39,38 @@ final class Savings {
 	}
 
 	/**
+	 * Amount saved (regular minus sale), or null when there is no genuine saving.
+	 *
+	 * @param mixed $regular Regular price.
+	 * @param mixed $sale    Sale price in the same unit.
+	 */
+	public static function amount( mixed $regular, mixed $sale ): ?float {
+		if ( ! is_numeric( $regular ) || ! is_numeric( $sale ) || (float) $sale < 0 ) {
+			return null;
+		}
+		$diff = (float) $regular - (float) $sale;
+		return $diff > 0 ? $diff : null;
+	}
+
+	/**
+	 * Plain-text label such as "Save 210৳" or "Save 210৳ (12%)".
+	 *
+	 * Uses the store's price format, so whole amounts have no decimals and real
+	 * decimals are kept. The amount is never rounded to a whole number.
+	 *
+	 * @param float    $amount  Amount saved.
+	 * @param int|null $percent Whole percent saved, or null to leave it out.
+	 */
+	public static function label( float $amount, ?int $percent = null ): string {
+		$text = trim( str_replace( "\u{00A0}", ' ', html_entity_decode( wp_strip_all_tags( wc_price( $amount ) ), ENT_QUOTES, 'UTF-8' ) ) );
+		return null === $percent
+			/* translators: %s: formatted currency amount saved. */
+			? sprintf( __( 'Save %s', 'wub-shop' ), $text )
+			/* translators: 1: formatted currency amount saved, 2: percentage saved. */
+			: sprintf( __( 'Save %1$s (%2$d%%)', 'wub-shop' ), $text, $percent );
+	}
+
+	/**
 	 * Largest saving across variations ("up to N%").
 	 *
 	 * @param array<int|string, mixed> $regular Regular prices keyed by variation ID.

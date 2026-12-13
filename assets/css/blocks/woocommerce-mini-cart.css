@@ -22,24 +22,43 @@
 }
 
 .wc-block-mini-cart__drawer .wc-block-components-drawer__close-wrapper {
-	inset-block-start: 0.9rem;
+	inset-block-start: 0.7rem;
 	inset-inline-end: 1rem;
+	z-index: 2;
 }
 
-.wc-block-mini-cart__drawer .wc-block-components-drawer__close {
-	display: grid;
-	place-items: center;
-	inline-size: 2.25rem;
-	block-size: 2.25rem;
+/* WooCommerce fades the close button to 60% with no background; keep it plainly visible. */
+.wc-block-mini-cart__drawer .wc-block-components-drawer__close.wc-block-components-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 2.5rem;
+	block-size: 2.5rem;
+	min-inline-size: 0;
+	min-block-size: 0;
 	padding: 0;
+	border: 1px solid var(--wp--preset--color--border-strong);
 	border-radius: 50%;
-	background: var(--wp--preset--color--base-2);
+	background: var(--wp--preset--color--base);
 	color: var(--wp--preset--color--contrast);
+	opacity: 1;
+	box-shadow: 0 1px 3px rgb(20 24 14 / 0.12);
 	transition: background-color 150ms ease, transform 150ms ease;
 }
 
-.wc-block-mini-cart__drawer .wc-block-components-drawer__close:hover {
-	background: var(--wp--preset--color--border);
+.wc-block-mini-cart__drawer .wc-block-components-drawer__close.wc-block-components-button svg {
+	flex: none;
+	inline-size: 1.25rem;
+	min-inline-size: 1.25rem;
+	max-inline-size: none;
+	block-size: 1.25rem;
+	fill: currentcolor;
+}
+
+.wc-block-mini-cart__drawer .wc-block-components-drawer__close.wc-block-components-button:is(:hover, :focus-visible) {
+	background: var(--wp--preset--color--base-2);
+	color: var(--wp--preset--color--contrast);
+	opacity: 1;
 }
 
 .wc-block-mini-cart__drawer .wc-block-mini-cart__title {
@@ -176,6 +195,51 @@
 
 .wc-block-mini-cart__drawer .wc-block-mini-cart__footer-checkout:hover {
 	background: var(--wp--preset--color--accent-hover);
+}
+
+/* Free shipping progress sits above the items; the plugin prints it only for a real minimum-spend rule. */
+.wc-block-mini-cart__drawer .wub-fs--drawer {
+	margin-block-end: 0.25rem;
+	border-radius: 0.65rem;
+	border: 1px solid var(--wp--preset--color--border);
+	background: var(--wp--preset--color--base-2);
+}
+
+.wc-block-mini-cart__drawer .wub-fs__text {
+	margin-block: 0 0.45rem;
+}
+
+.wc-block-mini-cart__drawer .wub-fs__bar {
+	display: block;
+	inline-size: 100%;
+}
+
+/* Keeps the footer below the items and fills the space with something useful. */
+.wc-block-mini-cart__drawer .wub-continue {
+	display: block;
+	margin-block-start: 0.85rem;
+	padding-block: 0.35rem;
+	color: var(--wp--preset--color--contrast-2);
+	font-size: 0.9rem;
+	font-weight: 500;
+	text-align: center;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.wc-block-mini-cart__drawer .wub-continue:hover {
+	color: var(--wp--preset--color--accent);
+}
+
+/* The subtotal shows the new amount straight away; no loading shimmer over it while the request runs. */
+.wc-block-mini-cart__drawer .wc-block-mini-cart__footer-subtotal .wc-block-formatted-money-amount.is-loading {
+	color: inherit;
+	background: none;
+	animation: none;
+}
+
+.wc-block-mini-cart__drawer .wc-block-mini-cart__footer-subtotal .wc-block-formatted-money-amount.is-loading::after {
+	content: none;
 }
 
 .wc-block-mini-cart__empty-cart-wrapper {

@@ -38,6 +38,9 @@ final class Storefront {
 		Theme::instance()->assets()->add_module( '@wub-shop/video-facade', 'video-facade' );
 		Theme::instance()->assets()->add_module( '@wub-shop/account-tabs', 'account-tabs', static fn(): bool => is_account_page() && ! is_user_logged_in() && 'yes' === get_option( 'woocommerce_enable_myaccount_registration' ) );
 		Theme::instance()->assets()->add_module( '@wub-shop/product-qty', 'product-qty', static fn(): bool => is_product() );
+		Theme::instance()->assets()->add_module( '@wub-shop/variation-guard', 'variation-guard', static fn(): bool => is_product() );
+		add_filter( 'script_module_data_@wub-shop/variation-guard', array( $this, 'variation_guard_strings' ) );
+		add_filter( 'script_module_data_@wub-shop/product-qty', array( $this, 'product_qty_strings' ) );
 
 		// The module loads only on catalogue pages when the store opts in.
 		Theme::instance()->assets()->add_module( '@wub-shop/load-more', 'load-more', static fn(): bool => self::is_catalogue() && 'load_more' === Options::get( 'shop.pagination' ) );
@@ -54,6 +57,36 @@ final class Storefront {
 				'more'    => __( 'Load more products', 'wub-shop' ),
 				'loading' => __( 'Loading…', 'wub-shop' ),
 				'loaded'  => __( 'More products loaded.', 'wub-shop' ),
+			),
+		);
+	}
+
+	/**
+	 * Translated messages for the variation guard module.
+	 *
+	 * @return array<string, array<string, string>>
+	 */
+	public function variation_guard_strings(): array {
+		return array(
+			'i18n' => array(
+				/* translators: %s: list of attribute names, e.g. "Size and Color". */
+				'choose' => __( 'Please choose %s before adding to cart', 'wub-shop' ),
+			),
+		);
+	}
+
+	/**
+	 * Translated labels for the quantity stepper module.
+	 *
+	 * @return array<string, array<string, string>>
+	 */
+	public function product_qty_strings(): array {
+		return array(
+			'i18n' => array(
+				'group'    => __( 'Quantity', 'wub-shop' ),
+				'input'    => __( 'Product quantity', 'wub-shop' ),
+				'decrease' => __( 'Decrease quantity', 'wub-shop' ),
+				'increase' => __( 'Increase quantity', 'wub-shop' ),
 			),
 		);
 	}
@@ -219,15 +252,10 @@ final class Storefront {
 		if ( null === $percent || $regular <= $sale ) {
 			return $content;
 		}
-		$saved = wp_strip_all_tags( wc_price( $regular - $sale, array( 'decimals' => 0 ) ) );
 		$badge = ! empty( $block['attrs']['isDescendentOfSingleProductTemplate'] )
 			? sprintf( '<span class="wub-price-badge">-%d%%</span>', $percent )
 			: '';
-		$line  = sprintf(
-			'<div class="wub-price-save">%s</div>',
-			/* translators: 1: formatted currency amount saved, 2: percentage saved. */
-			esc_html( sprintf( __( 'Save %1$s (%2$d%%)', 'wub-shop' ), $saved, $percent ) )
-		);
+		$line  = sprintf( '<div class="wub-price-save">%s</div>', esc_html( Savings::label( $regular - $sale, $percent ) ) );
 		if ( '' !== $badge ) {
 			$content = (string) preg_replace( '#(</div>\s*</div>\s*)$#', $badge . '$1', $content, 1 );
 		}

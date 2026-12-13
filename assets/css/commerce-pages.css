@@ -14,7 +14,7 @@
 	text-align: center;
 }
 
-.wub-commerce-page :is(.wc-block-components-sidebar, .cart_totals, .woocommerce-checkout-review-order) {
+.wub-commerce-page :is(.wc-block-components-sidebar, .cart_totals, .woocommerce-checkout-review-order, .wp-block-woocommerce-empty-cart-block) {
 	border: 1px solid rgb(47 53 36 / 0.06);
 	border-radius: var(--wp--custom--radius--lg);
 	background: var(--wp--preset--color--base-2);
@@ -141,8 +141,36 @@
 	display: grid;
 	justify-items: center;
 	gap: var(--wp--preset--spacing--40);
-	padding-block: var(--wp--preset--spacing--70);
+	padding: var(--wp--preset--spacing--70) var(--wp--preset--spacing--50);
 	text-align: center;
+}
+
+/* Product tiles in the empty cart match the card style used for the rest of the cart page. */
+.wub-commerce-page .wp-block-woocommerce-empty-cart-block .wc-block-grid__product {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: var(--wp--preset--spacing--30);
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: var(--wp--custom--radius--md);
+	background: var(--wp--preset--color--base);
+	text-align: center;
+}
+
+.wub-commerce-page .wp-block-woocommerce-empty-cart-block .wc-block-grid__product-image img {
+	border-radius: 0.65rem;
+}
+
+/* Core's 100% height stretches this button to the whole tile. */
+.wub-commerce-page .wp-block-woocommerce-empty-cart-block .wc-block-grid__product-add-to-cart {
+	margin-block-start: auto;
+}
+
+.wub-commerce-page .wp-block-woocommerce-empty-cart-block .wc-block-grid__product-add-to-cart .wp-block-button__link {
+	height: auto;
+	min-block-size: 2.75rem;
+	font-size: 0.9rem;
+	font-weight: 600;
 }
 
 .woocommerce-account .woocommerce-MyAccount-content :is(.woocommerce-info, .woocommerce-message) .woocommerce-Button {
@@ -203,6 +231,48 @@
 	font-weight: 600;
 }
 
+/* Cart item titles are links to the product; make that readable without a hover. */
+.wub-commerce-page a.wc-block-components-product-name {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-decoration-color: color-mix(in srgb, currentcolor 35%, transparent);
+	text-underline-offset: 0.2em;
+}
+
+.wub-commerce-page a.wc-block-components-product-name:is(:hover, :focus-visible) {
+	color: var(--wp--preset--color--accent);
+	text-decoration-color: currentcolor;
+}
+
+/* Subtotal and savings rows added by the cart extras. */
+.wub-commerce-page .wub-cart-summary {
+	display: grid;
+	gap: 0.5rem;
+}
+
+.wub-commerce-page .wub-cart-summary .wc-block-components-totals-item {
+	margin: 0;
+}
+
+.wub-commerce-page .wub-cart-summary__saved .wc-block-components-totals-item__value {
+	color: var(--wp--preset--color--sale);
+	font-weight: 600;
+}
+
+.wub-commerce-page .wc-block-components-sale-badge {
+	text-decoration: none;
+}
+
+/* The currency sign stays on the digits' baseline and the same weight. */
+.wub-commerce-page :is(.wc-block-formatted-money-amount, .wc-block-components-formatted-money-amount) {
+	white-space: nowrap;
+}
+
+.wub-commerce-page :is(.wc-block-components-formatted-money-amount__currency-symbol, .woocommerce-Price-currencySymbol) {
+	font-weight: inherit;
+	vertical-align: baseline;
+}
+
 .wub-commerce-page .wc-block-components-quantity-selector,
 .wub-commerce-page .wc-block-components-quantity-selector::after {
 	border-radius: 99px;
@@ -221,4 +291,40 @@
 	.wp-site-blocks:has(.wub-mobile-shop-nav) .wc-block-cart__submit-container--sticky {
 		bottom: calc(5rem + env(safe-area-inset-bottom));
 	}
+}
+
+/* Checkout: order summary shows one line total per item and a short description. */
+.wub-commerce-page .wc-block-components-order-summary-item__individual-prices {
+	display: none;
+}
+
+.wub-commerce-page .wc-block-components-order-summary-item__description .wc-block-components-product-metadata__description {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 1;
+	line-clamp: 1;
+	overflow: hidden;
+}
+
+/* Checkout: fieldset legends sit inside the card instead of straddling its border. */
+.wub-commerce-page .wc-block-checkout fieldset > legend:not(.screen-reader-text) {
+	float: inline-start;
+	inline-size: 100%;
+	margin: 0 0 0.75rem;
+	padding: 0;
+}
+
+.wub-commerce-page .wc-block-checkout fieldset > legend:not(.screen-reader-text) + * {
+	clear: both;
+}
+
+/* Checkout: required fields are marked the same way everywhere. Labels stay visible (floating). */
+.wub-commerce-page .wc-block-checkout :is(input, select, textarea):required ~ label::after,
+.wub-commerce-page .wc-block-checkout :is(input, select, textarea):required + .wc-block-components-checkbox__label::after {
+	content: " *";
+	color: #b32d2e;
+}
+
+.wub-commerce-page .wc-block-checkout .wc-block-components-checkbox input:required ~ .wc-block-components-checkbox__label::after {
+	content: " *";
 }
