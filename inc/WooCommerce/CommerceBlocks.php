@@ -262,9 +262,9 @@ final class CommerceBlocks {
 		}
 		return $range
 			/* translators: %d: largest percent saved across variations. */
-			? sprintf( __( 'Up to %d%% off', 'wub-shop' ), $percent )
+			? sprintf( __( 'Up to -%d%%', 'wub-shop' ), $percent )
 			/* translators: %d: percent saved. */
-			: sprintf( __( 'Save %d%%', 'wub-shop' ), $percent );
+			: sprintf( __( '-%d%%', 'wub-shop' ), $percent );
 	}
 
 	/**
@@ -294,8 +294,23 @@ final class CommerceBlocks {
 			esc_attr( (string) ( $image['alt'] ?? '' ) )
 		);
 
+		$save_html = '';
+		if ( $on_sale && null !== $percent && empty( $product['prices']['price_range'] ) ) {
+			$minor_unit = (int) ( $product['prices']['currency_minor_unit'] ?? 2 );
+			$divisor    = 10 ** $minor_unit;
+			$diff       = ( (float) ( $product['prices']['regular_price'] ?? 0 ) - (float) ( $product['prices']['sale_price'] ?? 0 ) ) / $divisor;
+			if ( $diff > 0 ) {
+				$saved     = wp_strip_all_tags( wc_price( $diff, array( 'decimals' => 0 ) ) );
+				$save_html = sprintf(
+					'<span class="wub-price-save">%s</span>',
+					/* translators: 1: formatted currency amount saved, 2: percentage saved. */
+					esc_html( sprintf( __( 'Save %1$s (%2$d%%)', 'wub-shop' ), $saved, $percent ) )
+				);
+			}
+		}
+
 		return sprintf(
-			'<li class="wub-product-card"><a class="wub-product-card__media" href="%1$s" tabindex="-1" aria-hidden="true">%2$s</a><span class="wub-product-card__badge"%3$s>%4$s</span><h3 class="wub-product-card__title"><a href="%1$s">%5$s</a></h3><div class="wub-product-card__price">%6$s</div><a class="wp-element-button wub-product-card__button" href="%7$s" rel="nofollow" aria-label="%8$s">%9$s</a></li>',
+			'<li class="wub-product-card"><a class="wub-product-card__media" href="%1$s" tabindex="-1" aria-hidden="true">%2$s</a><span class="wub-product-card__badge"%3$s>%4$s</span><h3 class="wub-product-card__title"><a href="%1$s">%5$s</a></h3><div class="wub-product-card__price">%6$s%10$s</div><a class="wp-element-button wub-product-card__button" href="%7$s" rel="nofollow" aria-label="%8$s">%9$s</a></li>',
 			esc_url( $url ),
 			$img,
 			$on_sale ? '' : ' hidden',
@@ -304,7 +319,8 @@ final class CommerceBlocks {
 			wp_kses_post( (string) ( $product['price_html'] ?? '' ) ),
 			esc_url( self::cart_url( $product ) ),
 			esc_attr( wp_specialchars_decode( (string) ( $cart['description'] ?? '' ), ENT_QUOTES ) ),
-			esc_html( (string) ( $cart['text'] ?? '' ) )
+			esc_html( (string) ( $cart['text'] ?? '' ) ),
+			$save_html
 		);
 	}
 

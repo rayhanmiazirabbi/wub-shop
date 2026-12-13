@@ -19,10 +19,17 @@
 .woocommerce-account .woocommerce .form-row :is(input.input-text, select, textarea) {
 	inline-size: 100%;
 	padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--30);
-	border: 1px solid var(--wp--preset--color--border-strong);
-	border-radius: var(--wp--custom--radius--md);
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: 0.65rem;
 	background: var(--wp--preset--color--base);
 	color: inherit;
+	transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.woocommerce-account .woocommerce .form-row :is(input.input-text, select, textarea):focus {
+	border-color: var(--wp--preset--color--accent);
+	outline: none;
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--wp--preset--color--accent) 16%, transparent);
 }
 
 .woocommerce-account .woocommerce .form-row.woocommerce-invalid :is(input.input-text, select) {
@@ -125,6 +132,16 @@
 
 .woocommerce-account .woocommerce-orders-table__cell-order-status {
 	font-weight: 600;
+}
+
+.woocommerce-account .woocommerce-MyAccount-navigation a {
+	border-radius: 999px;
+	transition: background-color 150ms ease, color 150ms ease;
+}
+
+.woocommerce-account .woocommerce-MyAccount-navigation .is-active a {
+	background: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--on-accent);
 }
 
 .woocommerce-account .woocommerce-orders-table__cell-order-actions {

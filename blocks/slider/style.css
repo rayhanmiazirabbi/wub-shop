@@ -275,7 +275,30 @@
 }
 
 .wub-slider.wub-hero .wub-slider__track {
-	border-radius: 0.85rem;
+	border-radius: 1rem;
+}
+
+.wub-hero .wub-slide__image {
+	transition: transform 800ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.wub-hero .wub-slide:hover .wub-slide__image {
+	transform: scale(1.015);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	.wub-hero .wub-slide__content > * {
+		animation: wub-rise 520ms cubic-bezier(0.2, 0, 0, 1) both;
+	}
+
+	.wub-hero .wub-slide__content > :nth-child(2) {
+		animation-delay: 80ms;
+	}
+
+	.wub-hero .wub-slide__content > :nth-child(3) {
+		animation-delay: 160ms;
+	}
 }
 
 .wub-hero .wub-slide:not(.has-panel) .wub-slide__overlay {
@@ -332,9 +355,15 @@
 
 .wub-hero .wub-slider__dots,
 .wub-hero .wub-slider__arrow {
-	background: rgb(35 28 24 / 45%);
+	background: rgb(25 22 18 / 38%);
+	backdrop-filter: blur(8px);
 	border: 0;
 	color: #fff;
+	transition: opacity 220ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.wub-hero .wub-slider__arrow:hover {
+	background: rgb(25 22 18 / 65%);
 }
 
 .wub-hero .wub-slider__dot::before {

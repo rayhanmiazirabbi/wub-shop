@@ -146,11 +146,14 @@
 		border-radius: 50%;
 		background: #fff;
 		color: #2f3524;
+		box-shadow: 0 4px 12px rgb(20 20 20 / 0.14);
+		transition: background-color 200ms ease, color 200ms ease, transform 220ms cubic-bezier(0.2, 0, 0, 1);
 	}
 
 	.wub-collection-grid .wub-category-card__link:hover::after {
 		background: var(--wp--preset--color--accent);
 		color: var(--wp--preset--color--on-accent);
+		transform: scale(1.08);
 	}
 }
 

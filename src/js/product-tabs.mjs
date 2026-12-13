@@ -106,9 +106,7 @@ function card( template, product, i18n ) {
 	if ( product.on_sale ) {
 		const percent = savings( product );
 		badge.textContent =
-			null === percent
-				? i18n.sale
-				: i18n.save.replace( '%d%%', `${ percent }%` );
+			null === percent ? i18n.sale : `-${ percent }%`;
 		badge.hidden = false;
 	}
 

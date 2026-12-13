@@ -17,7 +17,7 @@
 				{ "slug": "base-2", "name": "Base 2", "color": "#f9f4e7" },
 				{ "slug": "contrast", "name": "Contrast", "color": "#2f3524" },
 				{ "slug": "contrast-2", "name": "Contrast 2", "color": "#626659" },
-				{ "slug": "border", "name": "Border", "color": "#e4e2dd" },
+				{ "slug": "border", "name": "Border", "color": "#e6e0cb" },
 				{ "slug": "border-strong", "name": "Border strong", "color": "#86837c" },
 				{ "slug": "accent", "name": "Accent", "color": "#4d593b" },
 				{ "slug": "accent-hover", "name": "Accent hover", "color": "#323c26" },

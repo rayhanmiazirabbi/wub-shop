@@ -4,6 +4,7 @@
 	z-index: var(--wp--custom--z-index--sticky);
 	background: var(--wp--preset--color--base);
 	border-block-end: 1px solid var(--wp--preset--color--border);
+	box-shadow: 0 2px 16px rgb(47 53 36 / 0.04);
 }
 
 .admin-bar.has-sticky-header .wp-site-blocks > header {
@@ -150,6 +151,18 @@
 	border-radius: 99px;
 	background: color-mix(in srgb, currentcolor 2%, var(--wp--preset--color--base));
 	padding: 4px 4px 4px 1.25rem;
+	transition: border-color var(--wp--custom--duration--base) ease, box-shadow var(--wp--custom--duration--base) ease;
+}
+
+.wub-masthead .wp-block-search__inside-wrapper:hover,
+.wub-masthead .wp-block-search__inside-wrapper:focus-within {
+	border-color: var(--wp--preset--color--border-strong);
+	box-shadow: 0 2px 12px rgb(47 53 36 / 0.07);
+}
+
+/* Hide legacy inline dropdown when SearchModal handles header search. */
+.wub-desktop-search .wub-is__list {
+	display: none !important;
 }
 
 .wub-masthead .wp-block-search__input {
@@ -157,6 +170,10 @@
 	padding: 0;
 	background: transparent;
 	color: inherit;
+}
+
+.wub-masthead .wp-block-search__input:focus {
+	outline: none;
 }
 
 .wub-masthead .wp-block-search__button {
@@ -167,10 +184,12 @@
 	padding: 0.5rem;
 	background: #eba938;
 	color: #292919;
+	transition: background-color var(--wp--custom--duration--fast) ease, transform var(--wp--custom--duration--fast) ease;
 }
 
 .wub-masthead .wp-block-search__button:hover {
 	background: #f6c065;
+	transform: scale(1.04);
 }
 
 .wub-masthead .wp-block-search__button svg {
@@ -192,6 +211,18 @@
 	border: 1px solid var(--wp--preset--color--border);
 	border-radius: 50%;
 	color: inherit;
+	transition: background-color var(--wp--custom--duration--fast) ease, border-color var(--wp--custom--duration--fast) ease, transform var(--wp--custom--duration--fast) ease;
+}
+
+.wub-masthead :is(.wub-login__link, .wc-block-mini-cart__button, .wub-cart-link, .wub-product-search > summary):hover {
+	background: var(--wp--preset--color--base-2);
+	border-color: var(--wp--preset--color--border-strong);
+}
+
+.wub-masthead .wc-block-mini-cart__badge {
+	background: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
+	font-weight: 700;
 }
 
 .wub-masthead > nav {
@@ -213,15 +244,38 @@
 	border-radius: 99px;
 	font-size: 0.9rem;
 	font-weight: 450;
+	transition: background-color var(--wp--custom--duration--fast) ease, border-color var(--wp--custom--duration--fast) ease, transform var(--wp--custom--duration--fast) ease;
 }
 
 .wub-masthead .wub-mega-menu + .wub-nav-chip,
 .wub-masthead .wub-nav-chip:hover {
 	background: var(--wp--preset--color--base-2);
+	border-color: var(--wp--preset--color--border-strong);
 }
 
-.wub-masthead .current-menu-item > a,
-.wub-masthead .wp-block-navigation-item > a:hover,
+.wub-masthead .wp-block-navigation-item:not(.wub-nav-chip) > a {
+	position: relative;
+	padding-block: 0.35rem;
+	text-decoration: none;
+}
+
+.wub-masthead .wp-block-navigation-item:not(.wub-nav-chip) > a::after {
+	content: "";
+	position: absolute;
+	inset-inline: 0;
+	inset-block-end: 0;
+	block-size: 2px;
+	background: currentcolor;
+	transform: scaleX(0);
+	transform-origin: center;
+	transition: transform var(--wp--custom--duration--base) var(--wp--custom--easing--standard);
+}
+
+.wub-masthead .current-menu-item:not(.wub-nav-chip) > a::after,
+.wub-masthead .wp-block-navigation-item:not(.wub-nav-chip) > a:hover::after {
+	transform: scaleX(1);
+}
+
 .wub-store-footer a:hover {
 	text-decoration: underline;
 	text-underline-offset: 0.35em;
@@ -230,20 +284,77 @@
 .wub-store-footer {
 	background: var(--wp--preset--color--contrast);
 	color: var(--wp--preset--color--base-2);
-	padding-block: var(--wp--preset--spacing--70);
+	padding-block: var(--wp--preset--spacing--70) var(--wp--preset--spacing--50);
 	font-size: 0.92rem;
+}
+
+.wub-footer-banner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--wp--preset--spacing--40);
+	margin-block-end: var(--wp--preset--spacing--60);
+	padding: clamp(1.35rem, 3vw, 2.25rem);
+	border: 1px solid rgb(255 255 255 / 0.1);
+	border-radius: 1.25rem;
+	background: rgb(255 255 255 / 0.05);
+}
+
+.wub-footer-banner__heading {
+	margin: 0 0 0.35rem;
+	font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+	color: var(--wp--preset--color--base);
+}
+
+.wub-footer-banner__text {
+	margin: 0;
+	color: rgb(255 255 255 / 0.78);
+	font-size: 0.95rem;
+}
+
+.wub-footer-banner__cta .wp-block-button__link {
+	background: #eba938;
+	color: #292919;
+	font-weight: 600;
+	padding: 0.75rem 1.5rem;
+	border-radius: 999px;
+}
+
+.wub-footer-banner__cta .wp-block-button__link:hover {
+	background: #f6c065;
+	color: #292919;
+}
+
+.wub-store-footer__heading {
+	margin: 0 0 0.75rem;
+	font-size: 0.95rem;
+	font-weight: 600;
+	color: var(--wp--preset--color--base);
+}
+
+.wub-footer-bottom {
+	margin-block-start: var(--wp--preset--spacing--60);
+	padding-block-start: var(--wp--preset--spacing--40);
+	border-block-start: 1px solid rgb(255 255 255 / 0.12);
+	color: rgb(255 255 255 / 0.68);
+	font-size: 0.85rem;
 }
 
 .wub-store-footer .wp-block-site-title,
 .wub-store-footer a:hover {
-	color: inherit;
+	color: var(--wp--preset--color--base);
 }
 
 .wub-store-footer ul {
 	list-style: none;
 	padding: 0;
 	margin: 0;
-	line-height: 2.2;
+	line-height: 2.15;
+}
+
+.wub-store-footer ul a {
+	color: rgb(255 255 255 / 0.78);
 }
 
 @media (max-width: 1050px) {

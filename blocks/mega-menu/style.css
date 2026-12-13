@@ -58,6 +58,20 @@
 .wub-mega-menu.is-open > .wub-mega-menu__panel,
 .wub-mega-menu:not(.is-ready):is(:hover, :focus-within) > .wub-mega-menu__panel {
 	display: block;
+	animation: wub-mega-in var(--wp--custom--duration--base) var(--wp--custom--easing--standard);
+}
+
+@keyframes wub-mega-in {
+
+	from {
+		opacity: 0;
+		transform: translateY(-6px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
 }
 
 .wub-mega-menu__content {

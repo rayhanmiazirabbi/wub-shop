@@ -1,11 +1,42 @@
 .wp-block-wub-shop-video-reel .wub-video {
 	aspect-ratio: 9 / 16;
 	margin: 0;
+	border-radius: 1rem;
+	transition: transform 280ms cubic-bezier(0.2, 0, 0, 1), box-shadow 280ms ease;
+}
+
+.wp-block-wub-shop-video-reel li:hover .wub-video {
+	transform: translateY(-4px);
+	box-shadow: 0 12px 28px rgb(47 53 36 / 0.16);
+}
+
+.wp-block-wub-shop-video-reel .wub-video__icon {
+	inline-size: 3.25rem;
+	block-size: 3.25rem;
+	background: var(--wp--preset--color--accent);
+	transition: transform 200ms ease, background-color 200ms ease;
+}
+
+.wp-block-wub-shop-video-reel .wub-video__icon::after {
+	border-inline-start-color: var(--wp--preset--color--on-accent);
+}
+
+.wp-block-wub-shop-video-reel .wub-video__play:hover .wub-video__icon {
+	transform: scale(1.08);
+	background: var(--wp--preset--color--accent-hover);
 }
 
 .wp-block-wub-shop-video-reel li > a {
 	display: block;
 	margin-block-start: 0.75rem;
 	text-align: center;
+	font-size: 0.9rem;
+	font-weight: 500;
+	color: var(--wp--preset--color--contrast);
+	text-decoration: none;
 	overflow-wrap: anywhere;
+}
+
+.wp-block-wub-shop-video-reel li > a:hover {
+	color: var(--wp--preset--color--accent);
 }

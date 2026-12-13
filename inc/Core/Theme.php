@@ -23,6 +23,7 @@ use WubShop\Layout\LoginModal;
 use WubShop\Layout\MegaMenu;
 use WubShop\Layout\Patterns;
 use WubShop\Layout\Scroller;
+use WubShop\Layout\SearchModal;
 use WubShop\Layout\Slider;
 use WubShop\Layout\Variants;
 use WubShop\Layout\Visibility;
@@ -103,6 +104,7 @@ final class Theme {
 		( new Visibility() )->register();
 		( new DarkMode() )->register();
 		( new LoginModal() )->register();
+		( new SearchModal() )->register();
 		( new Blog() )->register();
 		( new Patterns() )->register();
 		( new Switchers() )->register();

@@ -27,6 +27,8 @@ final class Storefront {
 		add_filter( 'pre_render_block', array( $this, 'cart_link' ), 10, 2 );
 		add_filter( 'query_vars', array( $this, 'query_vars' ) );
 		add_filter( 'render_block_woocommerce/product-image', array( $this, 'card_image' ), 10, 3 );
+		add_filter( 'render_block_woocommerce/product-price', array( $this, 'card_savings_line' ), 10, 3 );
+		add_filter( 'render_block_woocommerce/product-image-gallery', array( $this, 'gallery_sale_badge' ), 10, 1 );
 		add_filter( 'script_module_data_@wub-shop/load-more', array( $this, 'load_more_strings' ) );
 		add_filter( 'woocommerce_email_styles', array( $this, 'email_styles' ) );
 		add_filter( 'render_block_woocommerce/product-image-gallery', array( $this, 'gallery_video' ) );
@@ -34,6 +36,7 @@ final class Storefront {
 		add_action( 'woocommerce_admin_process_product_object', array( $this, 'save_video' ) );
 
 		Theme::instance()->assets()->add_module( '@wub-shop/video-facade', 'video-facade' );
+		Theme::instance()->assets()->add_module( '@wub-shop/product-qty', 'product-qty', static fn(): bool => is_product() );
 
 		// The module loads only on catalogue pages when the store opts in.
 		Theme::instance()->assets()->add_module( '@wub-shop/load-more', 'load-more', static fn(): bool => self::is_catalogue() && 'load_more' === Options::get( 'shop.pagination' ) );
@@ -143,7 +146,8 @@ final class Storefront {
 	 * @param \WP_Block            $instance Block with product context.
 	 */
 	public function card_image( string $content, array $block, \WP_Block $instance ): string {
-		if ( 'wub-catalogue-image' !== ( $block['attrs']['className'] ?? '' ) ) {
+		$is_loop = 'wub-catalogue-image' === ( $block['attrs']['className'] ?? '' ) || ! empty( $block['attrs']['isDescendentOfQueryLoop'] );
+		if ( ! $is_loop ) {
 			return $content;
 		}
 		$product = wc_get_product( $instance->context['postId'] ?? 0 );
@@ -163,6 +167,70 @@ final class Storefront {
 			$source[2]
 		);
 		return substr_replace( $content, $picture, $end, 0 );
+	}
+
+	/**
+	 * Append an Auroveil-style "Save X (Y%)" line under sale prices on cards and single product.
+	 *
+	 * @param string               $content  Price block markup.
+	 * @param array<string, mixed> $block    Parsed block.
+	 * @param \WP_Block            $instance Block with product context.
+	 */
+	public function card_savings_line( string $content, array $block, \WP_Block $instance ): string {
+		if ( '' === trim( $content ) ) {
+			return $content;
+		}
+		$product_id = (int) ( $instance->context['postId'] ?? ( ! empty( $block['attrs']['isDescendentOfSingleProductTemplate'] ) ? get_queried_object_id() : 0 ) );
+		$product    = wc_get_product( $product_id );
+		if ( ! $product || ! $product->is_on_sale() || $product->is_type( 'variable' ) ) {
+			return $content;
+		}
+		$regular = (float) $product->get_regular_price();
+		$sale    = (float) $product->get_sale_price();
+		$percent = Savings::percent( $regular, $sale );
+		if ( null === $percent || $regular <= $sale ) {
+			return $content;
+		}
+		$saved = wp_strip_all_tags( wc_price( $regular - $sale, array( 'decimals' => 0 ) ) );
+		$badge = ! empty( $block['attrs']['isDescendentOfSingleProductTemplate'] )
+			? sprintf( '<span class="wub-price-badge">-%d%%</span>', $percent )
+			: '';
+		$line  = sprintf(
+			'<div class="wub-price-save">%s</div>',
+			/* translators: 1: formatted currency amount saved, 2: percentage saved. */
+			esc_html( sprintf( __( 'Save %1$s (%2$d%%)', 'wub-shop' ), $saved, $percent ) )
+		);
+		if ( '' !== $badge ) {
+			$content = (string) preg_replace( '#(</div>\s*</div>\s*)$#', $badge . '$1', $content, 1 );
+		}
+		return $content . $line;
+	}
+
+	/**
+	 * Replace the generic "Sale!" badge on the single-product gallery with the real percent saved.
+	 *
+	 * @param string $content Gallery block markup.
+	 */
+	public function gallery_sale_badge( string $content ): string {
+		$product = wc_get_product( get_queried_object_id() );
+		if ( ! $product || ! $product->is_on_sale() ) {
+			return $content;
+		}
+		if ( $product->is_type( 'variable' ) && $product instanceof \WC_Product_Variable ) {
+			$prices  = $product->get_variation_prices( true );
+			$percent = Savings::max_percent( $prices['regular_price'], $prices['sale_price'] );
+		} else {
+			$percent = Savings::percent( $product->get_regular_price(), $product->get_sale_price() );
+		}
+		if ( null === $percent ) {
+			return $content;
+		}
+		return (string) preg_replace(
+			'#(<span class="onsale"[^>]*>).*?(</span>)#s',
+			'${1}-' . $percent . '%${2}',
+			$content,
+			1
+		);
 	}
 
 	/**

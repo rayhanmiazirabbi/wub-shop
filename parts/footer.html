@@ -1,5 +1,7 @@
 <!-- wp:group {"className":"wub-store-footer","layout":{"type":"constrained"}} -->
 <div class="wp-block-group wub-store-footer">
+	<!-- wp:pattern {"slug":"wub-shop/footer-banner"} /-->
+
 	<!-- wp:columns {"align":"wide"} -->
 	<div class="wp-block-columns alignwide">
 		<!-- wp:column -->
@@ -11,16 +13,31 @@
 		<!-- /wp:column -->
 		<!-- wp:column -->
 		<div class="wp-block-column">
+			<!-- wp:heading {"level":3,"className":"wub-store-footer__heading"} -->
+			<h3 class="wp-block-heading wub-store-footer__heading">Collections</h3>
+			<!-- /wp:heading -->
 			<!-- wp:woocommerce/product-categories {"hasCount":false,"hasEmpty":false,"isHierarchical":false} /-->
 		</div>
 		<!-- /wp:column -->
 		<!-- wp:column -->
 		<div class="wp-block-column">
+			<!-- wp:heading {"level":3,"className":"wub-store-footer__heading"} -->
+			<h3 class="wp-block-heading wub-store-footer__heading">Information</h3>
+			<!-- /wp:heading -->
 			<!-- wp:page-list /-->
 		</div>
 		<!-- /wp:column -->
 	</div>
 	<!-- /wp:columns -->
+
+	<!-- wp:group {"align":"wide","className":"wub-footer-bottom","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
+	<div class="wp-block-group alignwide wub-footer-bottom">
+		<!-- wp:site-title {"level":0,"isLink":false,"style":{"typography":{"fontSize":"0.85rem"}}} /-->
+		<!-- wp:paragraph {"style":{"typography":{"fontSize":"0.85rem"}}} -->
+		<p style="font-size:0.85rem">All rights reserved.</p>
+		<!-- /wp:paragraph -->
+	</div>
+	<!-- /wp:group -->
 </div>
 <!-- /wp:group -->
 <!-- wp:pattern {"slug":"wub-shop/mobile-shop-nav"} /-->

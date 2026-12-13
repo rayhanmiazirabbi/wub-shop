@@ -41,15 +41,24 @@
 
 	.wub-catalogue-layout .wc-block-product-filters {
 		align-self: start;
-		background: color-mix(in srgb, currentcolor 5%, transparent);
-		border-radius: 1.25rem;
+		background: var(--wp--preset--color--base-2);
+		border: 1px solid var(--wp--preset--color--border);
+		border-radius: 1rem;
 		padding: 1rem;
 	}
 
 	.wub-catalogue-layout .wc-block-product-filters :is(.wp-block-woocommerce-product-filter-price, .wp-block-woocommerce-product-filter-taxonomy, .wp-block-woocommerce-product-filter-status) {
-		padding: 1rem;
+		padding: 0.9rem 1rem;
 		background: var(--wp--preset--color--base);
-		border-radius: 1rem;
-		margin-block-start: 1rem;
+		border: 1px solid var(--wp--preset--color--border);
+		border-radius: 0.85rem;
+		margin-block-start: 0.75rem;
+	}
+
+	.wub-catalogue-layout .wc-block-product-filters h3 {
+		margin-block: 0 0.65rem;
+		font-size: 0.8rem;
+		letter-spacing: 0.08em;
+		color: var(--wp--preset--color--contrast-2);
 	}
 }

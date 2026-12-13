@@ -21,16 +21,21 @@
 .wp-block-details summary::after {
 	content: "";
 	flex: none;
-	inline-size: 0.5em;
-	block-size: 0.5em;
-	border-inline-end: 2px solid currentcolor;
-	border-block-end: 2px solid currentcolor;
-	transform: rotate(45deg);
-	transition: transform var(--wp--custom--duration--fast) var(--wp--custom--easing--standard);
+	inline-size: 1.75rem;
+	block-size: 1.75rem;
+	border-radius: 50%;
+	background: var(--wp--preset--color--base-2);
+	background-image: linear-gradient(currentcolor, currentcolor), linear-gradient(currentcolor, currentcolor);
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 0.65rem 1.5px, 1.5px 0.65rem;
+	transition: background-size var(--wp--custom--duration--fast) var(--wp--custom--easing--standard), background-color var(--wp--custom--duration--fast) ease;
 }
 
 .wp-block-details[open] > summary::after {
-	transform: rotate(-135deg);
+	background-color: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--on-accent);
+	background-size: 0.65rem 1.5px, 0 0;
 }
 
 .wp-block-details summary:focus-visible {

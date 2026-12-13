@@ -1,4 +1,4 @@
-/* Blog grid layout (theme option Blog > Layout). Lists keep the default single column. */
+/* Blog grid layout (theme option Blog > Layout) and homepage journal cards. */
 .wub-blog-grid .wp-block-post-template {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
@@ -9,4 +9,62 @@
 
 .wub-blog-grid .wp-block-post-template > li {
 	margin: 0;
+}
+
+.wub-journal-cards .wp-block-post-template > li {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: 1rem;
+	background: var(--wp--preset--color--base);
+	transition: transform 240ms ease, box-shadow 240ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+	.wub-journal-cards .wp-block-post-template > li:hover {
+		transform: translateY(-4px);
+		box-shadow: 0 10px 26px rgb(47 53 36 / 0.08);
+	}
+}
+
+.wub-journal-cards .wp-block-post-featured-image {
+	margin: 0;
+	overflow: hidden;
+	background: var(--wp--preset--color--base-2);
+}
+
+.wub-journal-cards .wp-block-post-featured-image img {
+	transition: transform 320ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.wub-journal-cards .wp-block-post-template > li:hover .wp-block-post-featured-image img {
+	transform: scale(1.03);
+}
+
+.wub-journal-cards .wp-block-post-date {
+	display: inline-block;
+	align-self: flex-start;
+	margin: 1.15rem 1.25rem 0.5rem;
+	padding: 0.2rem 0.65rem;
+	border-radius: 999px;
+	background: var(--wp--preset--color--base-2);
+	font-size: 0.78rem;
+	font-weight: 600;
+}
+
+.wub-journal-cards .wp-block-post-title {
+	margin: 0 1.25rem 1.35rem;
+	font-size: 1.1rem;
+	line-height: 1.35;
+}
+
+.wub-journal-cards .wp-block-post-title a {
+	color: var(--wp--preset--color--contrast);
+	text-decoration: none;
+}
+
+.wub-journal-cards .wp-block-post-title a:hover {
+	color: var(--wp--preset--color--accent);
 }
