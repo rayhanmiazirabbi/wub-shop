@@ -1,0 +1,271 @@
+/*
+ * Slider. A scroll-snap track works on its own (swipe, trackpad, keyboard
+ * scroll); `.is-ready` is added by the `@wub-shop/slider` module, which also
+ * reveals the controls.
+ */
+
+.wub-slider {
+	position: relative;
+}
+
+.wub-slider__track {
+	display: flex;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scroll-behavior: smooth;
+	scrollbar-width: thin;
+}
+
+.editor-styles-wrapper .wub-slider__track {
+	scroll-snap-type: none;
+}
+
+.wub-slider__track:focus-visible {
+	outline: 2px solid var(--wp--preset--color--accent);
+	outline-offset: -4px;
+}
+
+.wub-slider.is-ready .wub-slider__track {
+	scrollbar-width: none;
+}
+
+.wub-slider.is-ready .wub-slider__track::-webkit-scrollbar {
+	display: none;
+}
+
+.wub-slide {
+	position: relative;
+	flex: 0 0 100%;
+	margin: 0;
+	overflow: hidden;
+	aspect-ratio: var(--wub-slider-ratio, 21 / 9);
+	scroll-snap-align: start;
+	scroll-snap-stop: always;
+	background: var(--wp--preset--color--base-2);
+}
+
+.wub-slider__track > .wub-slide {
+	margin-block: 0;
+}
+
+@media (max-width: 781px) {
+
+	.wub-slide {
+		aspect-ratio: var(--wub-slider-ratio-mobile, 4 / 5);
+	}
+}
+
+.wub-slide__media,
+.wub-slide__link {
+	position: absolute;
+	inset: 0;
+	display: block;
+}
+
+.wub-slide__image {
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: cover;
+}
+
+.wub-slide__link:focus-visible {
+	outline: 3px solid var(--wp--preset--color--accent);
+	outline-offset: -6px;
+}
+
+.wub-slide__overlay {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+
+	/* Inline padding clears the arrows; block-end padding clears the dots. */
+	padding-block: var(--wp--preset--spacing--60) calc(var(--wp--preset--spacing--40) + 2.5rem);
+	padding-inline: max(var(--wp--preset--spacing--60), 4.5rem);
+	pointer-events: none;
+}
+
+.wub-slide.is-content-center .wub-slide__overlay {
+	justify-content: center;
+	text-align: center;
+}
+
+.wub-slide.is-content-right .wub-slide__overlay {
+	justify-content: flex-end;
+}
+
+.wub-slide__content {
+	max-inline-size: 32rem;
+	pointer-events: auto;
+}
+
+.wub-slide__content > * {
+	margin-block: 0;
+}
+
+.wub-slide__content > * + * {
+	margin-block-start: var(--wp--preset--spacing--30);
+}
+
+/* Solid panel: text contrast never depends on the photo. */
+.wub-slide.has-panel .wub-slide__content {
+	padding: var(--wp--preset--spacing--50);
+	border-radius: var(--wp--custom--radius--md, 0.5rem);
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+}
+
+@media (max-width: 781px) {
+
+	.wub-slide__overlay {
+		align-items: flex-end;
+		padding-block: var(--wp--preset--spacing--40) calc(var(--wp--preset--spacing--30) + 2.5rem);
+		padding-inline: var(--wp--preset--spacing--40);
+	}
+
+	.wub-slide.has-panel .wub-slide__content {
+		padding: var(--wp--preset--spacing--40);
+	}
+}
+
+/* Controls */
+
+.wub-slider__arrow,
+.wub-slider__pause {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: 50%;
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	cursor: pointer;
+}
+
+.wub-slider__arrow {
+	position: absolute;
+	inset-block-start: 50%;
+	inline-size: 2.75rem;
+	block-size: 2.75rem;
+	translate: 0 -50%;
+}
+
+.wub-slider__prev {
+	inset-inline-start: var(--wp--preset--spacing--40);
+}
+
+.wub-slider__next {
+	inset-inline-end: var(--wp--preset--spacing--40);
+}
+
+.wub-slider__arrow:dir(rtl) svg {
+	transform: scaleX(-1);
+}
+
+.wub-slider__nav {
+	position: absolute;
+	inset-block-end: var(--wp--preset--spacing--30);
+	inset-inline: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--wp--preset--spacing--20);
+	pointer-events: none;
+}
+
+.wub-slider__nav > * {
+	pointer-events: auto;
+}
+
+.wub-slider__pause {
+	inline-size: 2rem;
+	block-size: 2rem;
+}
+
+.wub-slider__pause .wub-slider__icon-play,
+.wub-slider__pause.is-paused .wub-slider__icon-pause {
+	display: none;
+}
+
+.wub-slider__pause.is-paused .wub-slider__icon-play {
+	display: block;
+}
+
+.wub-slider__dots {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	padding: 0 var(--wp--preset--spacing--20);
+	border-radius: 999px;
+	background: var(--wp--preset--color--base);
+}
+
+/* 24×24 target, small visual dot. */
+.wub-slider__dot {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 1.5rem;
+	block-size: 1.5rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+}
+
+.wub-slider__dot::before {
+	content: "";
+	inline-size: 0.5rem;
+	block-size: 0.5rem;
+	border-radius: 999px;
+	background: var(--wp--preset--color--border-strong);
+	transition: inline-size 0.2s ease;
+}
+
+.wub-slider__dot[aria-current="true"]::before {
+	inline-size: 1rem;
+	background: var(--wp--preset--color--contrast);
+}
+
+.wub-slider__arrow:hover,
+.wub-slider__pause:hover {
+	background: var(--wp--preset--color--base-2);
+}
+
+.wub-slider__arrow:focus-visible,
+.wub-slider__pause:focus-visible,
+.wub-slider__dot:focus-visible {
+	outline: 2px solid var(--wp--preset--color--accent);
+	outline-offset: 2px;
+}
+
+@media (max-width: 781px) {
+
+	.wub-slider__arrow {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.wub-slider__track {
+		scroll-behavior: auto;
+	}
+
+	.wub-slider__dot::before {
+		transition: none;
+	}
+}
+
+/* Editor: show the track with an appender after the slides. */
+.editor-styles-wrapper .wub-slider__track > .block-list-appender {
+	position: static;
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	padding: var(--wp--preset--spacing--40);
+}

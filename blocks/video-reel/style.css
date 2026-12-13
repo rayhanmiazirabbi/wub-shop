@@ -1,0 +1,11 @@
+.wp-block-wub-shop-video-reel .wub-video {
+	aspect-ratio: 9 / 16;
+	margin: 0;
+}
+
+.wp-block-wub-shop-video-reel li > a {
+	display: block;
+	margin-block-start: 0.75rem;
+	text-align: center;
+	overflow-wrap: anywhere;
+}

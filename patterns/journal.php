@@ -1,0 +1,35 @@
+<?php
+/**
+ * Title: Journal
+ * Slug: wub-shop/journal
+ * Categories: wub-shop-ecommerce
+ *
+ * @package WubShop
+ */
+
+if ( ! get_posts(
+	array(
+		'numberposts' => 1,
+		'fields'      => 'ids',
+	)
+) ) {
+	return;
+}
+?>
+<!-- wp:group {"align":"wide"} -->
+<div class="wp-block-group alignwide">
+	<?php
+	$wub_shop_header = WubShop\Layout\SectionHeader::markup( array( 'heading' => __( 'From the journal', 'wub-shop' ) ) );
+	echo $wub_shop_header; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by SectionHeader.
+	?>
+	<!-- wp:query {"queryId":94,"query":{"perPage":3,"pages":1,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":false,"sticky":"exclude"}} -->
+	<div class="wp-block-query">
+		<!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
+			<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"4/3","sizeSlug":"medium_large"} /-->
+			<!-- wp:post-date {"fontSize":"small"} /-->
+			<!-- wp:post-title {"level":3,"isLink":true,"fontSize":"large"} /-->
+		<!-- /wp:post-template -->
+	</div>
+	<!-- /wp:query -->
+</div>
+<!-- /wp:group -->

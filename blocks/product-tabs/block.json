@@ -1,0 +1,53 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wub-shop/product-tabs",
+	"title": "Product Tabs",
+	"category": "woocommerce",
+	"description": "One tab per category, tag or attribute value. The first tab's products load with the page; others load when opened.",
+	"keywords": [ "tabs", "products", "collections", "attributes" ],
+	"textdomain": "wub-shop",
+	"attributes": {
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"taxonomy": {
+			"type": "string",
+			"default": "product_cat"
+		},
+		"terms": {
+			"type": "array",
+			"items": { "type": "number" },
+			"default": []
+		},
+		"limit": {
+			"type": "number",
+			"default": 8
+		},
+		"columns": {
+			"type": "number",
+			"default": 4
+		},
+		"order": {
+			"type": "string",
+			"enum": [ "date", "popularity", "rating", "price", "price-desc", "menu_order" ],
+			"default": "popularity"
+		},
+		"inStockOnly": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": {
+			"margin": [ "top", "bottom" ]
+		}
+	},
+	"editorScript": "wub-shop-commerce-editor",
+	"viewScriptModule": "@wub-shop/product-tabs",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

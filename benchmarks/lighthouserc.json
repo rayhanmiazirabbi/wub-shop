@@ -1,5 +1,5 @@
 {
-	"$comment": "URLs are passed on the command line (--collect.url) so the same config runs against any fixture site. Budgets mirror docs/plan/02-performance.md. Add shop, product, cart and checkout URLs as those templates ship.",
+	"$comment": "URLs are passed on the command line (--collect.url) so the same config runs against any fixture site. Budgets mirror docs/plan/02-performance.md. Use the seven fixture routes listed in the Lighthouse workflow.",
 	"ci": {
 		"collect": {
 			"numberOfRuns": 3,
@@ -16,13 +16,13 @@
 				"total-blocking-time": [ "error", { "maxNumericValue": 200 } ],
 				"resource-summary:stylesheet:size": [ "error", { "maxNumericValue": 25600 } ],
 				"resource-summary:script:size": [ "error", { "maxNumericValue": 30720 } ],
-				"uses-rel-preload": "warn",
 				"offscreen-images": "error",
 				"unused-css-rules": "warn"
 			}
 		},
 		"upload": {
-			"target": "temporary-public-storage"
+			"target": "filesystem",
+			"outputDir": ".lighthouseci/reports"
 		}
 	}
 }

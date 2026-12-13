@@ -78,13 +78,19 @@
 	min-block-size: 44px;
 }
 
+.wub-commerce-page .wc-block-components-address-form__address_2-hidden-input {
+	inset-inline: -20000px auto;
+}
+
 .woocommerce-account .woocommerce .password-input input {
 	padding-inline-end: 3rem;
 }
 
 .woocommerce-account .woocommerce .password-input .show-password-input {
-	inset-block: 0;
-	inset-inline-end: 0;
+	inset-block: 50% auto;
+	inset-inline: auto 0;
+	inline-size: 44px;
+	block-size: 44px;
 	display: grid;
 	place-items: center;
 	min-inline-size: 44px;

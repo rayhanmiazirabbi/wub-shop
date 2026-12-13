@@ -105,9 +105,10 @@ final class ProductVideo {
 	 *
 	 * @param array{provider: string, id: string} $video Parsed video.
 	 * @param string                              $label Accessible button name.
+	 * @param string                              $custom_poster Local poster URL.
 	 */
-	public static function facade( array $video, string $label ): string {
-		$poster = self::poster_url( $video );
+	public static function facade( array $video, string $label, string $custom_poster = '' ): string {
+		$poster = '' !== $custom_poster ? $custom_poster : self::poster_url( $video );
 		$image  = null === $poster ? '' : sprintf( '<img src="%s" alt="" width="480" height="360" loading="lazy" decoding="async">', esc_url( $poster ) );
 
 		return sprintf(

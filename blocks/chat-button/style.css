@@ -1,0 +1,17 @@
+.wp-block-wub-shop-chat-button {
+	position: fixed;
+	z-index: 9;
+	inset-inline-end: 1rem;
+	inset-block-end: calc(5rem + env(safe-area-inset-bottom));
+	padding: 0.875rem 1.25rem;
+	background: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
+	border-radius: 2rem;
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 600;
+	box-shadow: var(--wp--preset--shadow--natural);
+}
+
+.editor-styles-wrapper .wp-block-wub-shop-chat-button {
+	position: static;
+}

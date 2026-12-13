@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wub-shop/video-reel",
+	"title": "Video Reel",
+	"category": "woocommerce",
+	"textdomain": "wub-shop",
+	"attributes": {
+		"videos": {
+			"type": "array",
+			"items": {
+				"type": "object"
+			},
+			"default": []
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": [
+				"top",
+				"bottom"
+			]
+		}
+	},
+	"editorScript": "wub-shop-commerce-editor",
+	"style": [
+		"file:./style.css",
+		"wub-shop-scroller"
+	],
+	"render": "file:./render.php"
+}

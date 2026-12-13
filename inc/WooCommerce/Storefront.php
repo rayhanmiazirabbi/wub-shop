@@ -33,7 +33,7 @@ final class Storefront {
 		add_action( 'woocommerce_product_options_general_product_data', array( $this, 'video_field' ) );
 		add_action( 'woocommerce_admin_process_product_object', array( $this, 'save_video' ) );
 
-		Theme::instance()->assets()->add_module( '@wub-shop/video-facade', 'video-facade', static fn(): bool => is_product() && null !== self::product_video( get_queried_object_id() ) );
+		Theme::instance()->assets()->add_module( '@wub-shop/video-facade', 'video-facade' );
 
 		// The module loads only on catalogue pages when the store opts in.
 		Theme::instance()->assets()->add_module( '@wub-shop/load-more', 'load-more', static fn(): bool => self::is_catalogue() && 'load_more' === Options::get( 'shop.pagination' ) );
@@ -110,7 +110,7 @@ final class Storefront {
 			$classes[] = 'wub-gallery--' . Options::get( 'product.gallery_layout' );
 		}
 		if ( is_checkout() && ! is_order_received_page() ) {
-			$classes[] = 'wub-checkout--' . Options::get( 'checkout.layout' );
+			$classes[] = 'wub-checkout--' . sanitize_html_class( (string) apply_filters( 'wub_shop_checkout_layout', Options::get( 'checkout.layout' ) ) );
 		}
 		return $classes;
 	}
@@ -186,7 +186,15 @@ final class Storefront {
 		if ( null === $video ) {
 			return $content;
 		}
+		self::enqueue_video();
 		return $content . ProductVideo::facade( $video, __( 'Play product video', 'wub-shop' ) );
+	}
+
+	/** Shared styles and player for galleries and reels. */
+	public static function enqueue_video(): void {
+		$file = 'assets/css/video.css';
+		wp_enqueue_style( 'wub-shop-video', get_theme_file_uri( $file ), array(), (string) filemtime( get_theme_file_path( $file ) ) );
+		wp_enqueue_script_module( '@wub-shop/video-facade' );
 	}
 
 	/** Product video field in the General tab of the product editor. */

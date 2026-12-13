@@ -31,6 +31,13 @@ final class OptionsTest extends TestCase {
 		}
 	}
 
+	public function test_chat_number_must_be_international_digits(): void {
+		foreach ( array( '+8801712345678', '12025550123', '123', '0', '1234567?text=x', '1234567890123456' ) as $i => $number ) {
+			$options = Options::sanitize( array( 'integrations' => array( 'whatsapp' => $number ) ) );
+			$this->assertSame( $i < 2 ? $number : '', $options['integrations']['whatsapp'] );
+		}
+	}
+
 	public function test_enum_rejects_unknown_values(): void {
 		$result = Options::sanitize( array( 'header' => array( 'sticky' => 'reveal-or-else' ) ) );
 		$this->assertSame( 'always', $result['header']['sticky'] );

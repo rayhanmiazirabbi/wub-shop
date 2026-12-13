@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+	"version": 3,
+	"title": "Section: soft",
+	"slug": "section-soft",
+	"blockTypes": [ "core/group", "core/columns", "core/cover" ],
+	"styles": {
+		"color": {
+			"background": "var:preset|color|base-2",
+			"text": "var:preset|color|contrast"
+		}
+	}
+}

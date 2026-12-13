@@ -49,7 +49,7 @@ final class LcpImage {
 	 */
 	public function image_id(): int {
 		if ( null === $this->image_id ) {
-			$default = is_singular() && ! post_password_required() ? (int) get_post_thumbnail_id() : 0;
+			$default = is_singular() && ! is_front_page() && ! post_password_required() ? (int) get_post_thumbnail_id() : 0;
 			$id      = apply_filters( 'wub_shop_lcp_image_id', $default );
 
 			$this->image_id = is_numeric( $id ) ? max( 0, (int) $id ) : 0;

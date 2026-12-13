@@ -28,6 +28,9 @@ async function moduleEntries() {
 		'mega-menu': path.resolve( __dirname, 'src/js/mega-menu.mjs' ),
 		'dark-mode': path.resolve( __dirname, 'src/js/dark-mode.mjs' ),
 		'login-modal': path.resolve( __dirname, 'src/js/login-modal.mjs' ),
+		slider: path.resolve( __dirname, 'src/js/slider.mjs' ),
+		scroller: path.resolve( __dirname, 'src/js/scroller.mjs' ),
+		'product-tabs': path.resolve( __dirname, 'src/js/product-tabs.mjs' ),
 	};
 }
 
@@ -46,6 +49,14 @@ module.exports = [
 			'visibility-editor': path.resolve(
 				__dirname,
 				'src/blocks/visibility/index.jsx'
+			),
+			'slider-editor': path.resolve(
+				__dirname,
+				'src/blocks/slider/index.jsx'
+			),
+			'commerce-editor': path.resolve(
+				__dirname,
+				'src/blocks/commerce/index.jsx'
 			),
 		},
 	},

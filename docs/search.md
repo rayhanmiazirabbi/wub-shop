@@ -52,3 +52,9 @@ Checklist after first connection: add a product with a Bengali title, search by 
 - Meilisearch: settings are patched to search `title`, `sku`, `search_text`. The index is created on first write.
 - Typesense: the collection is created with those three string fields; ids are strings and converted back.
 - OpenSearch / Elasticsearch-compatible: `multi_match` with fuzziness AUTO, SKU boosted over title over text.
+
+## Semantic matching
+
+For a Meilisearch index with an existing embedder, add the embedder name under `embedder` and optionally a `semantic_ratio` from 0 to 1 to `WUB_ENGINE_SEARCH`. The default ratio is 0.5. Hybrid search runs only when the embedder is set. Configure embedding generation and provider credentials on the search server.
+
+With Instant search and Cart extras on, the recommendations block fills unused cross-sell slots with similar products for the last cart item. It excludes cart items from similarity matches and checks publication, visibility and stock in WooCommerce. A failed similarity request leaves the merchant's own cross-sells available.

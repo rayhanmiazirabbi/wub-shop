@@ -11,9 +11,15 @@
 ?>
 <!-- wp:group {"align":"wide","layout":{"type":"constrained","contentSize":"80rem"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}}} -->
 <div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)">
-	<!-- wp:heading {"level":2} -->
-	<h2 class="wp-block-heading"><?php esc_html_e( 'What customers say', 'wub-shop' ); ?></h2>
-	<!-- /wp:heading -->
+	<?php
+	$wub_shop_section_header = WubShop\Layout\SectionHeader::markup(
+		array(
+			'eyebrow' => __( 'Reviews', 'wub-shop' ),
+			'heading' => __( 'What customers say', 'wub-shop' ),
+		)
+	);
+	echo $wub_shop_section_header; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in SectionHeader::markup().
+	?>
 	<!-- wp:columns -->
 	<div class="wp-block-columns">
 		<!-- wp:column -->

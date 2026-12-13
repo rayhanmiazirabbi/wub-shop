@@ -12,10 +12,14 @@ on:
       paths:
         description: Space-separated paths to audit
         required: true
-        default: "/"
+        default: "/ /shop/ /product-category/skin-care/ /product/daily-wash/ /product/test-variable/ /cart/ /checkout/"
 
 jobs:
   lighthouse:
+    strategy:
+      fail-fast: false
+      matrix:
+        config: [lighthouserc.json, lighthouserc.desktop.js]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,4 +33,9 @@ jobs:
         run: |
           args=()
           for path in $PATHS; do args+=("--collect.url=${BASE_URL}${path}"); done
-          npx --yes @lhci/cli@0.15.x autorun --config=benchmarks/lighthouserc.json "${args[@]}"
+          npx --yes @lhci/cli@0.15.x autorun --config=benchmarks/${{ matrix.config }} "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-${{ matrix.config }}
+          path: .lighthouseci/*.html

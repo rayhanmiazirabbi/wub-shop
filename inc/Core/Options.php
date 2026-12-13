@@ -110,6 +110,11 @@ final class Options {
 				),
 			),
 			'integrations' => array(
+				'whatsapp'          => array(
+					'type'    => 'string',
+					'default' => '',
+					'pattern' => '^\\+?[1-9][0-9]{6,14}$',
+				),
 				'language_position' => array(
 					'type'    => 'string',
 					'default' => 'header',
@@ -250,6 +255,9 @@ final class Options {
 					return (string) $default;
 				}
 				$value = trim( $value );
+				if ( isset( $field['pattern'] ) && ! preg_match( '/' . $field['pattern'] . '/D', $value ) ) {
+					return (string) $default;
+				}
 				if ( isset( $field['enum'] ) && is_array( $field['enum'] ) && ! in_array( $value, $field['enum'], true ) ) {
 					return (string) $default;
 				}
@@ -332,6 +340,8 @@ final class Options {
 	 */
 	public function register(): void {
 		add_action( 'init', array( $this, 'register_setting' ) );
+		add_action( 'switch_blog', array( self::class, 'flush' ) );
+		add_action( 'delete_option_' . self::NAME, array( self::class, 'flush' ) );
 		add_action( 'update_option_' . self::NAME, array( $this, 'updated' ) );
 		add_action( 'add_option_' . self::NAME, array( $this, 'updated' ) );
 

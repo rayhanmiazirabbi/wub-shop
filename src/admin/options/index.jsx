@@ -283,6 +283,15 @@ const GROUPS = [
 		title: __( 'Integrations', 'wub-shop' ),
 		fields: [
 			{
+				key: 'whatsapp',
+				type: 'tel',
+				label: __( 'WhatsApp number', 'wub-shop' ),
+				help: __(
+					'Include the country code and 7–15 digits without spaces. Leave blank to hide the Chat Button block.',
+					'wub-shop'
+				),
+			},
+			{
 				key: 'language_position',
 				type: 'select',
 				label: __( 'Language switcher position', 'wub-shop' ),
@@ -378,13 +387,17 @@ function Field( { field, value, onChange } ) {
 	}
 	return (
 		<TextControl
-			type="number"
+			type={ field.type === 'tel' ? 'tel' : 'number' }
 			label={ field.label }
 			help={ field.help }
 			value={ value }
 			min={ field.min }
 			max={ field.max }
-			onChange={ ( next ) => onChange( parseInt( next, 10 ) || 0 ) }
+			onChange={
+				field.type === 'tel'
+					? onChange
+					: ( next ) => onChange( parseInt( next, 10 ) || 0 )
+			}
 		/>
 	);
 }

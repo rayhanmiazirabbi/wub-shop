@@ -1,5 +1,7 @@
 # 07 — Roadmap
 
+See the [verification report](../roadmap-verification.md) for measurements, test scope and remaining checks.
+
 Each phase ends with: budgets passing in Lighthouse CI, Playwright + axe green, PHPCS/PHPStan/ESLint clean.
 
 ## Phase 0 — Project setup
@@ -29,7 +31,7 @@ Each phase ends with: budgets passing in Lighthouse CI, Playwright + axe green, 
 - [x] 404 page, store notice styling
 - [x] Blog templates: home, single, archive (also category/tag), author, search
 - [x] Header/footer parts; mobile drawer; sticky header; announcement bar
-- [ ] Lighthouse CI budgets wired and passing
+- [ ] Lighthouse CI wired for both devices. Full-page payload and mobile performance targets still failing.
 
 ## Phase 2 — Commerce essentials
 
@@ -48,7 +50,7 @@ Each phase ends with: budgets passing in Lighthouse CI, Playwright + axe green, 
 - [x] Theme options: Shop, Product page, Cart & checkout groups
 - [x] Checkout layout presets: two-column, one-column, express-first; minimal header and footer
 - [x] My Account orders, single order, addresses, account details styling (dashboard recent-order cards, reorder and status timeline still open)
-- [x] Login / register / lost-password screens (side by side on desktop; tabbed mobile variant and header login modal still open)
+- [x] Login / register / lost-password screens (side by side on desktop; tabbed mobile variant still open, header modal in Phase 4)
 - [x] Empty states: cart (page + drawer), search, filters, category, no orders
 - [x] Stock/error states: out of stock, variation unavailable, backorder, low stock, add-to-cart failure, checkout errors (styling of WooCommerce data)
 - [x] WooCommerce email styling (legacy + block email editor; client render matrix tracked in Phase 5)
@@ -61,13 +63,13 @@ Each phase ends with: budgets passing in Lighthouse CI, Playwright + axe green, 
 - [x] Free shipping progress, cart recommendations, undo removal (engine module; theme template placement and browser verification still open)
 - [x] Size guide, specifications, accordion, back-in-stock, Q&A, advanced reviews (engine modules + core Details styling; theme placement and browser verification still open)
 - [x] Checkout editor: core field controls, custom fields (Additional Checkout Fields API), phone-first preset (engine module; per-field ordering, conditional rules and browser verification still open)
-- [x] Multistep checkout module (engine module, opt-in; Playwright COD/bank/card flows and axe still open)
+- [x] Multistep checkout module (engine module, opt-in; COD, bank and simulated card passed, dedicated multistep axe check still open)
 - [x] Empty wishlist/compare states with shop link; engine email templates + preview/test-send tool, back-in-stock on it (wishlist and abandoned-cart emails still open; they need consent and genuine cart/wishlist data)
 - [x] My Account engine tabs: wishlist, recently viewed, stock alerts (engine modules; account-menu icons and browser verification still open)
 
 ## Phase 4 — Store customisation
 
-- [x] Mega menu: `wub-shop/mega-menu` block inside Navigation, panel content from "Mega menu" template parts, shipped Shop part (categories, newest in-stock products, catalogue link); no-JS hover/focus fallback (Site Editor UI check and axe pass still open)
+- [x] Mega menu: `wub-shop/mega-menu` block inside Navigation, panel content from "Mega menu" template parts, shipped Shop part (categories, newest in-stock products, catalogue link); no-JS hover/focus fallback (fixture axe passed, Site Editor UI check still open)
 - [x] Header/footer variants as editable template parts (header: default, centered, minimal; footer: default, minimal); separate front page header (Site Editor and axe checks still open)
 - [x] Conditional visibility block extension: login state, page type (server-side) and per-device hiding (CSS) on every block (Site Editor UI check still open)
 - [x] Style variations (Dark, Sand, Forest; WCAG contrast tested in PHPUnit) + dark mode: off, manual toggle block, or follow system (Global Styles UI check still open)
@@ -78,22 +80,32 @@ Each phase ends with: budgets passing in Lighthouse CI, Playwright + axe green, 
 - [x] Theme options: Blog, Integrations, Tools (export/import/reset, system status, starter sites); header and footer layout, dark mode and login modal options (custom code slots and out-of-date template check deliberately left out)
 - [x] Header login modal (`<dialog>`, form fetched on open so no stale nonce; account link without JavaScript)
 
+## Phase 4b — Homepage builder ([11-homepage-builder.md](11-homepage-builder.md))
+
+- [x] A. Shared section system: `SectionHeader` markup + `wub-shop/section-header` pattern; block style variations `eyebrow` (Paragraph), `section-soft`, `section-inverted` (Group/Columns/Cover); category grid, featured products and reviews patterns use the shared header (CSS output checked in WordPress; fixture axe passed, Site Editor UI check still open)
+- [x] B. Slider block: `wub-shop/slider` + `wub-shop/slide` (desktop/mobile `<picture>`, whole-slide link or solid text panel), scroll-snap without JS, `@wub-shop/slider` module (arrows, dots, `inert`, autoplay with pause, reduced motion), first image of first slider `fetchpriority=high`, rest lazy; page template now lets wide/full blocks break out (checked in browser at 529px and 1280px; responsive preloads added and axe passed, Site Editor UI check still open)
+- [x] C. Commerce blocks: `wub-shop/category-cards` (real `product_cat` counts, grid or scroll row), `wub-shop/product-tabs` (category/tag/`pa_*` tabs; first panel from an in-process Store API request, others fetched from the same Store API URL; links without JS, ARIA tablist with it), Product Collection `carousel` style + savings badge ("Save N%" / "Up to N% off" from real regular/sale prices, rounded down), `wub-shop/review-highlights` (approved reviews, min rating / verified / engine photos filters; average from every approved review, cached and flushed on moderation; hidden when none match); shared `@wub-shop/scroller` row; `wub-hide-if-empty` drops a pattern section whose block rendered nothing; patterns `product-tabs`, `product-carousel`, `review-highlights`, category grid now uses category cards (checked in browser with fixture data at 1024px and 375px, axe WCAG 2.2 AA clean; Site Editor UI check still open)
+- [x] D. Media and social: video reel, brand logos, social gallery, journal, chat button
+- [x] E. Promotions placement patterns (engine countdown, popup)
+- [x] F. `front-page.html` template + beauty starter
+- [ ] G. Front page Playwright and axe passed at 375 and 1280 px in LTR and RTL. Lighthouse budget still failing.
+
 ## Phase 5 — Scale and reliability
 
 - [x] Caching docs + compatibility (Redis, Cloudflare, Nginx FastCGI, LiteSpeed): `docs/caching.md`, plus opt-in trusted-proxy client address for rate limits (not yet run against live Redis, Cloudflare, Nginx or LiteSpeed; use its checklist)
 - [x] Performance diagnostics dashboard: engine module, `docs/diagnostics.md` (sampling, assets, REST routes, page-cache check; per-plugin hook timing and image checks not built; screen not yet opened in a running WordPress)
-- [ ] Large catalogue fixture + benchmarks (10k products): `bin/generate-large-catalogue.sh` and `bin/benchmark-catalogue.sh` written, `bash -n` checked only; not run (no WP-CLI here), so no numbers yet
+- [x] Generated and benchmarked 10,000 products on a disposable MariaDB store. [Eight query benchmarks](../../benchmarks/catalogue-10000.json)
 - [x] Search adapters (Meilisearch/Typesense/OpenSearch); Bengali search: engine `Search/Adapters`, WP-CLI reindex, text normaliser, `docs/search.md` (request shapes checked against stubbed HTTP only; no live engine run; no Bengali stemming or transliteration)
-- [x] Security review (nonces, capabilities, escaping, rate limits): `docs/security-review.md`, static read-through, two engine fixes (engine has no tests yet)
-- [ ] Accessibility audit (WCAG 2.2 AA), RTL test pass
-- [ ] Multisite test pass
-- [ ] Email client render tests (Gmail, Outlook, Apple Mail)
-- [ ] Checkout presets Playwright matrix (COD, bank transfer, test card gateway)
-- [ ] Screenshot tests for every empty/error state (desktop + mobile)
+- [x] Security review (nonces, capabilities, escaping, rate limits): `docs/security-review.md`, static read-through, two engine fixes (see engine smoke tests)
+- [x] Automated WCAG 2.2 AA audit and RTL checks on six storefront routes at 375 and 1280 px. Manual assistive technology review remains open.
+- [x] Two-site multisite smoke test. Fixed options leaking across blog switches and verified from both sites.
+- [ ] Email client render tests in Gmail, Outlook and Apple Mail. Five WooCommerce emails generated locally in HTML and plain text.
+- [x] Checkout Playwright matrix passed for three presets and opt-in multistep with COD, bank transfer and a simulated card gateway (12 orders).
+- [x] 44 screenshot tests covering empty, error, stock and fallback states at two widths. Pixel comparison requires approved baselines.
 
 ## Phase 6 — Advanced commerce
 
-- [ ] AI semantic search, recommendations
-- [ ] PWA, push notifications
-- [ ] A/B testing, webhooks
-- [ ] Shoppable video, configurator, AR preview
+- [x] Meilisearch hybrid semantic search and similar-product cart recommendations. HTTP contract tested, live embedding service unverified.
+- [x] Store app with manifest, offline shell and opt-in account push notifications. Offline test passed. Browser push delivery still unverified.
+- [x] Checkout A/B test with session assignment, order metadata and WooCommerce webhook events. Local events tested, external delivery unverified.
+- [x] Shoppable video reel, text personalisation and USDZ AR Quick Look links. Cart and AR markup tested, physical device preview unverified.

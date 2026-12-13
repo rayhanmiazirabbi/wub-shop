@@ -62,9 +62,7 @@ final class DarkModeTest extends TestCase {
 		return $cases;
 	}
 
-	/**
-	 * @dataProvider variations
-	 */
+	#[\PHPUnit\Framework\Attributes\DataProvider( 'variations' )]
 	public function test_palette_meets_wcag_contrast( string $file ): void {
 		$data    = json_decode( (string) file_get_contents( $file ), true, 512, JSON_THROW_ON_ERROR );
 		$palette = array();

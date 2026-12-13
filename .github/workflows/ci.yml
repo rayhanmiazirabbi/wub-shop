@@ -45,6 +45,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run typecheck:e2e
       - run: npm run lint
       - run: npm run build
       - name: Size budget

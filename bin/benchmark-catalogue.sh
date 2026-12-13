@@ -21,6 +21,11 @@ if ! "$WP" plugin is-active woocommerce; then
 	exit 1
 fi
 
+if [[ "$("$WP" eval 'echo wp_get_environment_type();')" == "production" ]]; then
+	echo "Refusing to flush the object cache on production." >&2
+	exit 1
+fi
+
 export WUB_BENCH_JSON=0
 [[ "${1:-}" == "--json" ]] && WUB_BENCH_JSON=1
 
@@ -61,7 +66,7 @@ foreach ( $cases as $label => $run ) {
 $total = (int) ( new WP_Query( array( "post_type" => "product", "posts_per_page" => 1, "fields" => "ids" ) ) )->found_posts;
 
 if ( $json ) {
-	echo wp_json_encode( array( "products" => $total, "object_cache" => wp_using_ext_object_cache(), "results" => $out ), JSON_PRETTY_PRINT ) . "\n";
+	echo wp_json_encode( array( "products" => $total, "object_cache" => (bool) wp_using_ext_object_cache(), "results" => $out ), JSON_PRETTY_PRINT ) . "\n";
 	return;
 }
 printf( "Products: %d | persistent object cache: %s\n\n", $total, wp_using_ext_object_cache() ? "yes" : "no" );

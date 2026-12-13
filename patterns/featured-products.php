@@ -14,9 +14,17 @@ if ( ! function_exists( 'wc_get_page_permalink' ) ) {
 ?>
 <!-- wp:group {"align":"wide","layout":{"type":"constrained","contentSize":"80rem"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}}} -->
 <div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)">
-	<!-- wp:heading {"level":2} -->
-	<h2 class="wp-block-heading"><?php esc_html_e( 'Featured products', 'wub-shop' ); ?></h2>
-	<!-- /wp:heading -->
+	<?php
+	$wub_shop_section_header = WubShop\Layout\SectionHeader::markup(
+		array(
+			'eyebrow'   => __( 'Hand-picked', 'wub-shop' ),
+			'heading'   => __( 'Featured products', 'wub-shop' ),
+			'url'       => wc_get_page_permalink( 'shop' ),
+			'link_text' => __( 'View all products', 'wub-shop' ),
+		)
+	);
+	echo $wub_shop_section_header; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in SectionHeader::markup().
+	?>
 	<!-- wp:woocommerce/product-collection {"queryId":92,"query":{"inherit":false,"postType":"product","perPage":4,"pages":1,"offset":0,"order":"desc","orderBy":"date","isProductCollectionBlock":true,"woocommerceStockStatus":["instock","onbackorder"],"featured":true},"displayLayout":{"type":"flex","columns":4,"shrinkColumns":true},"tagName":"div"} -->
 	<div class="wp-block-woocommerce-product-collection">
 		<!-- wp:woocommerce/product-template -->

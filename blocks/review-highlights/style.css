@@ -1,0 +1,143 @@
+/*
+ * Review highlights: summary, then review cards as a grid or a scroll row
+ * (shared scroller, assets/css/scroller.css).
+ */
+
+.wub-review-summary {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--wp--preset--spacing--10) var(--wp--preset--spacing--30);
+	margin-block-end: var(--wp--preset--spacing--40);
+}
+
+.wub-review-summary p {
+	margin: 0;
+}
+
+.wub-review-summary__score {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--wp--preset--spacing--20);
+}
+
+.wub-review-summary__average {
+	font-size: var(--wp--preset--font-size--x-large);
+	font-weight: 700;
+	line-height: 1;
+}
+
+.wub-review-summary__count {
+	color: var(--wp--preset--color--contrast-2, currentcolor);
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.wub-review-highlights__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.wub-review-highlights.is-layout-grid .wub-review-highlights__list {
+	display: grid;
+	grid-template-columns: repeat(var(--wub-columns, 3), minmax(0, 1fr));
+	gap: var(--wp--preset--spacing--40);
+}
+
+@media (max-width: 781px) {
+
+	.wub-review-highlights.is-layout-grid .wub-review-highlights__list {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.wub-review-highlights.is-layout-scroll .wub-scroller__track > * {
+		flex-basis: 85%;
+	}
+}
+
+.wub-review-card {
+	margin: 0;
+}
+
+.wub-review-card__body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--20);
+	block-size: 100%;
+	margin: 0;
+	padding: var(--wp--preset--spacing--40);
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: var(--wp--custom--radius--lg, 0.75rem);
+	background: var(--wp--preset--color--base);
+}
+
+.wub-review-card__photo {
+	display: block;
+	inline-size: 100%;
+	aspect-ratio: 4 / 3;
+	border-radius: var(--wp--custom--radius--md, 0.5rem);
+	object-fit: cover;
+}
+
+.wub-review-card__text {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: inherit;
+}
+
+.wub-review-card__text p {
+	margin: 0;
+}
+
+.wub-review-card__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--preset--spacing--10) var(--wp--preset--spacing--20);
+	margin-block-start: auto;
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.wub-review-card__author {
+	font-weight: 600;
+}
+
+.wub-review-card__verified {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	color: var(--wp--preset--color--success);
+}
+
+.wub-review-card__product {
+	flex-basis: 100%;
+	color: var(--wp--preset--color--contrast-2, currentcolor);
+}
+
+/* Stars: an empty row with a filled row clipped to the rating. */
+.wub-stars {
+	position: relative;
+	display: inline-flex;
+	color: var(--wp--preset--color--border-strong);
+	line-height: 0;
+}
+
+.wub-stars__empty,
+.wub-stars__fill {
+	display: inline-flex;
+	gap: 0.125rem;
+}
+
+.wub-stars__fill {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	overflow: hidden;
+	color: var(--wp--preset--color--warning);
+	white-space: nowrap;
+}
+
+.wub-stars svg {
+	flex: 0 0 auto;
+	fill: currentcolor;
+}

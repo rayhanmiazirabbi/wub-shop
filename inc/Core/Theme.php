@@ -22,6 +22,8 @@ use WubShop\Layout\Header;
 use WubShop\Layout\LoginModal;
 use WubShop\Layout\MegaMenu;
 use WubShop\Layout\Patterns;
+use WubShop\Layout\Scroller;
+use WubShop\Layout\Slider;
 use WubShop\Layout\Variants;
 use WubShop\Layout\Visibility;
 use WubShop\Performance\BaseCss;
@@ -29,6 +31,7 @@ use WubShop\Performance\FontPreload;
 use WubShop\Performance\HeadCleanup;
 use WubShop\Performance\LcpImage;
 use WubShop\Performance\SpeculationRules;
+use WubShop\WooCommerce\CommerceBlocks;
 use WubShop\WooCommerce\Storefront;
 use WubShop\WooCommerce\StoreNotice;
 
@@ -94,6 +97,8 @@ final class Theme {
 		( new SpeculationRules() )->register();
 		( new Header() )->register();
 		( new MegaMenu() )->register();
+		( new Slider() )->register();
+		( new Scroller() )->register();
 		( new Variants() )->register();
 		( new Visibility() )->register();
 		( new DarkMode() )->register();
@@ -104,6 +109,7 @@ final class Theme {
 		( new Rest() )->register();
 		( new BlockStyles() )->register();
 		( new Storefront() )->register();
+		( new CommerceBlocks() )->register();
 		( new StoreNotice() )->register();
 
 		// Load core block CSS only for blocks present on the page.

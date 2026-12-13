@@ -15,6 +15,11 @@
 	background: var(--wp--preset--color--base-2);
 }
 
+.woocommerce .wub-product-layout span.onsale {
+	background-color: var(--wp--preset--color--sale);
+	color: var(--wp--preset--color--base);
+}
+
 /* Thumbnails: WooCommerce's slider renders them as .flex-control-thumbs. */
 .wub-product-layout .flex-control-thumbs {
 	display: grid;
@@ -59,62 +64,6 @@
 	.wub-gallery--thumbs-side .wub-product-layout .woocommerce-product-gallery__trigger {
 		inset-inline-end: var(--wp--preset--spacing--20);
 	}
-}
-
-/* Video facade: a poster button; the iframe replaces it after a click. */
-.wub-video {
-	position: relative;
-	aspect-ratio: 16 / 9;
-	margin-block-start: var(--wp--preset--spacing--30);
-	border-radius: var(--wp--custom--radius--lg);
-	background: var(--wp--preset--color--contrast);
-	overflow: hidden;
-}
-
-.wub-video__play,
-.wub-video iframe {
-	position: absolute;
-	inset: 0;
-	inline-size: 100%;
-	block-size: 100%;
-	border: 0;
-}
-
-.wub-video__play {
-	padding: 0;
-	background: transparent;
-	cursor: pointer;
-}
-
-.wub-product-layout .wub-video .wub-video__play img {
-	inline-size: 100%;
-	block-size: 100%;
-	object-fit: cover;
-}
-
-.wub-video__icon {
-	position: absolute;
-	inset: 50% auto auto 50%;
-	inline-size: 4rem;
-	block-size: 4rem;
-	translate: -50% -50%;
-	border-radius: 50%;
-	background: var(--wp--preset--color--base);
-	box-shadow: var(--wp--preset--shadow--natural, 0 2px 8px rgb(0 0 0 / 0.3));
-}
-
-.wub-video__icon::after {
-	content: "";
-	position: absolute;
-	inset: 50% auto auto 50%;
-	translate: -35% -50%;
-	border-block: 0.6rem solid transparent;
-	border-inline-start: 1rem solid var(--wp--preset--color--contrast);
-}
-
-.wub-video__play:focus-visible {
-	outline: 3px solid var(--wp--preset--color--accent, currentcolor);
-	outline-offset: -3px;
 }
 
 .wub-product-summary .cart .button {

@@ -1,0 +1,43 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wub-shop/slide",
+	"title": "Slide",
+	"category": "media",
+	"parent": [ "wub-shop/slider" ],
+	"description": "One slider image, with an optional mobile image, link or text panel.",
+	"textdomain": "wub-shop",
+	"attributes": {
+		"imageId": {
+			"type": "number",
+			"default": 0
+		},
+		"mobileImageId": {
+			"type": "number",
+			"default": 0
+		},
+		"alt": {
+			"type": "string",
+			"default": ""
+		},
+		"url": {
+			"type": "string",
+			"default": ""
+		},
+		"contentPosition": {
+			"type": "string",
+			"default": "left"
+		},
+		"panel": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"usesContext": [ "wub-shop/sliderAlign" ],
+	"supports": {
+		"html": false,
+		"reusable": false
+	},
+	"editorScript": "wub-shop-slider-editor",
+	"render": "file:./render.php"
+}

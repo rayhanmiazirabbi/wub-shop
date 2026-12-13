@@ -18,20 +18,28 @@
 		"format": "wp-scripts format src",
 		"test:php": "composer test",
 		"size": "node bin/check-size.mjs",
-		"fonts": "node bin/copy-fonts.mjs"
+		"fonts": "node bin/copy-fonts.mjs",
+		"typecheck:e2e": "tsc -p tests/e2e/tsconfig.json",
+		"test:e2e": "playwright test"
 	},
 	"devDependencies": {
+		"@axe-core/playwright": "^4.14.1",
 		"@fontsource-variable/inter": "5.3.1",
+		"@playwright/test": "^1.65.2",
+		"@types/node": "^24.19.5",
 		"@wordpress/api-fetch": "^8.3.0",
 		"@wordpress/block-editor": "^20.2.0",
 		"@wordpress/blocks": "^17.3.0",
 		"@wordpress/components": "^45.1.0",
 		"@wordpress/compose": "^9.3.0",
 		"@wordpress/core-data": "^9.3.0",
+		"@wordpress/data": "^11.3.0",
 		"@wordpress/element": "^10.3.0",
 		"@wordpress/hooks": "^5.3.0",
 		"@wordpress/i18n": "^7.3.0",
 		"@wordpress/interactivity": "^8.3.0",
-		"@wordpress/scripts": "^37.3.0"
+		"@wordpress/scripts": "^37.3.0",
+		"@wordpress/server-side-render": "^6.33.0",
+		"typescript": "^6.0.3"
 	}
 }
