@@ -23,7 +23,7 @@ $wub_shop_id     = wp_unique_id( 'wub-login-dialog-' );
 		<span class="screen-reader-text"><?php echo esc_html( $wub_shop_label ); ?></span>
 	</a>
 	<?php if ( $wub_shop_dialog ) : ?>
-		<dialog class="wub-login__dialog" id="<?php echo esc_attr( $wub_shop_id ); ?>" aria-labelledby="<?php echo esc_attr( $wub_shop_id ); ?>-title" data-account-url="<?php echo esc_url( $wub_shop_url ); ?>">
+		<dialog class="wub-login__dialog" id="<?php echo esc_attr( $wub_shop_id ); ?>" aria-labelledby="<?php echo esc_attr( $wub_shop_id ); ?>-title" data-account-url="<?php echo esc_url( $wub_shop_url ); ?>" data-register-label="<?php esc_attr_e( 'New here? Create an account', 'wub-shop' ); ?>">
 			<div class="wub-login__header">
 				<h2 id="<?php echo esc_attr( $wub_shop_id ); ?>-title"><?php esc_html_e( 'Sign in', 'wub-shop' ); ?></h2>
 				<button type="button" class="wub-login__close" data-wub-login-close aria-label="<?php esc_attr_e( 'Close', 'wub-shop' ); ?>">

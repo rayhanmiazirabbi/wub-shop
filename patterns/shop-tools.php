@@ -30,6 +30,8 @@ if ( ! class_exists( 'WooCommerce' ) && '' === $wub_shop_switchers ) {
 		<!-- wp:pattern {"slug":"woocommerce/product-search-form"} /-->
 	</details>
 	<!-- /wp:details -->
+	<!-- wp:wub-engine/wishlist-link /-->
+	<!-- wp:wub-engine/compare-link /-->
 	<!-- wp:woocommerce/mini-cart {"miniCartIcon":"bag","className":"wub-header-cart"} /-->
 	<?php endif; ?>
 	<!-- wp:wub-shop/dark-mode-toggle /-->

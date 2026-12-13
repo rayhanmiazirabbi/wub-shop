@@ -15,6 +15,17 @@
 
 .wub-product-layout .woocommerce-product-gallery {
 	margin: 0;
+	/* WooCommerce hides the gallery until flexslider initialises; the image is the LCP, so show it at once. */
+	opacity: 1 !important;
+	transition: none;
+}
+
+/* Reserve the image box so late JS does not shift layout. */
+.wub-product-layout .woocommerce-product-gallery__image:first-child img {
+	aspect-ratio: 1;
+	inline-size: 100%;
+	block-size: auto;
+	object-fit: cover;
 }
 
 .wub-product-layout .woocommerce-product-gallery__image img {

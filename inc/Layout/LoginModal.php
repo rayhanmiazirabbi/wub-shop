@@ -28,6 +28,8 @@ final class LoginModal {
 	 */
 	public function register(): void {
 		add_action( 'init', array( $this, 'register_block' ) );
+		add_filter( 'authenticate', array( $this, 'generic_login_error' ), 100 );
+		add_filter( 'option_woocommerce_enable_myaccount_registration', array( $this, 'allow_registration' ) );
 		Theme::instance()->assets()->add_module( '@wub-shop/login-modal', 'login-modal' );
 	}
 
@@ -61,5 +63,29 @@ final class LoginModal {
 	 */
 	public static function account_url(): string {
 		return function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : wp_login_url();
+	}
+
+	/**
+	 * Same message for an unknown account and a wrong password, so the form
+	 * does not reveal which accounts exist.
+	 *
+	 * @param mixed $user User, error or null from earlier `authenticate` filters.
+	 * @return mixed
+	 */
+	public function generic_login_error( $user ) {
+		if ( $user instanceof \WP_Error && array_intersect( array( 'invalid_username', 'invalid_email', 'incorrect_password' ), $user->get_error_codes() ) ) {
+			return new \WP_Error( 'wub_invalid_login', __( 'Incorrect username or password.', 'wub-shop' ) );
+		}
+		return $user;
+	}
+
+	/**
+	 * Give shoppers a way to create an account from the sign-in and My Account screens.
+	 *
+	 * @param mixed $value Stored option value.
+	 */
+	public function allow_registration( $value ) {
+		unset( $value );
+		return 'yes';
 	}
 }
