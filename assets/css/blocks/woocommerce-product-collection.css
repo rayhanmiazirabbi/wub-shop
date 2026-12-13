@@ -388,6 +388,11 @@
 	transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
 }
 
+/* The filled + button and the cart badge already show the item was added; the "View cart" link would spill over the title. */
+.wp-block-woocommerce-product-collection:not(.wub-catalogue--list .wp-block-woocommerce-product-collection) .wc-block-product .added_to_cart {
+	display: none;
+}
+
 .wp-block-woocommerce-product-collection:not(.wub-catalogue--list .wp-block-woocommerce-product-collection) .wc-block-product .add_to_cart_button > span {
 	position: absolute;
 	clip-path: inset(50%);

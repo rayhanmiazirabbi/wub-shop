@@ -48,6 +48,10 @@ $wub_shop_ratio   = in_array( $attributes['ratio'] ?? '', array( '1/1', '4/5', '
 $wub_shop_count   = false !== ( $attributes['showCount'] ?? true );
 $wub_shop_sizes   = sprintf( '(min-width: 782px) %dvw, 50vw', (int) ceil( 100 / $wub_shop_columns ) );
 
+// The first row sits above the fold on mobile and can be the LCP element: keep its images eager. The slider owns the high-priority claim (never lazy-load the LCP image).
+$wub_shop_eager = 2;
+$wub_shop_index = 0;
+
 $wub_shop_items = '';
 foreach ( $wub_shop_terms as $wub_shop_term ) {
 	if ( ! $wub_shop_term instanceof WP_Term ) {
@@ -58,19 +62,16 @@ foreach ( $wub_shop_terms as $wub_shop_term ) {
 		continue;
 	}
 
-	$wub_shop_image_id = absint( get_term_meta( $wub_shop_term->term_id, 'thumbnail_id', true ) );
-	$wub_shop_image    = 0 !== $wub_shop_image_id ? wp_get_attachment_image(
-		$wub_shop_image_id,
-		'woocommerce_thumbnail',
-		false,
-		array(
-			'class'    => 'wub-category-card__image',
-			'alt'      => '',
-			'sizes'    => $wub_shop_sizes,
-			'loading'  => 'lazy',
-			'decoding' => 'async',
-		)
-	) : '';
+	$wub_shop_image_id   = absint( get_term_meta( $wub_shop_term->term_id, 'thumbnail_id', true ) );
+	$wub_shop_image_attr = array(
+		'class'    => 'wub-category-card__image',
+		'alt'      => '',
+		'sizes'    => $wub_shop_sizes,
+		'decoding' => 'async',
+		'loading'  => $wub_shop_index < $wub_shop_eager ? 'eager' : 'lazy',
+	);
+	$wub_shop_image      = 0 !== $wub_shop_image_id ? wp_get_attachment_image( $wub_shop_image_id, 'woocommerce_thumbnail', false, $wub_shop_image_attr ) : '';
+	++$wub_shop_index;
 
 	$wub_shop_meta = '';
 	if ( $wub_shop_count ) {

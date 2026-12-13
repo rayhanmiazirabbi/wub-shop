@@ -139,6 +139,32 @@ final class Storefront {
 	}
 
 	/**
+	 * Keep the first catalogue card images off lazy loading on shop and category
+	 * pages, where they are above the fold and usually the LCP element. The very
+	 * first one also gets high fetch priority. Later cards stay lazy.
+	 *
+	 * @param string    $content  Product image block markup.
+	 * @param \WP_Block $instance Block with product context.
+	 */
+	private function prioritise_first_cards( string $content, \WP_Block $instance ): string {
+		static $seen = 0;
+		$inherits    = ! empty( $instance->context['query']['inherit'] );
+		if ( $seen >= 2 || ! $inherits || ! ( is_shop() || is_product_taxonomy() ) ) {
+			return $content;
+		}
+		++$seen;
+
+		$tags = new \WP_HTML_Tag_Processor( $content );
+		if ( $tags->next_tag( array( 'tag_name' => 'IMG' ) ) ) {
+			$tags->set_attribute( 'loading', 'eager' );
+			if ( 1 === $seen ) {
+				$tags->set_attribute( 'fetchpriority', 'high' );
+			}
+		}
+		return $tags->get_updated_html();
+	}
+
+	/**
 	 * Show the first alternate gallery image on pointer-capable devices.
 	 *
 	 * @param string               $content  Product image block markup.
@@ -147,6 +173,7 @@ final class Storefront {
 	 */
 	public function card_image( string $content, array $block, \WP_Block $instance ): string {
 		$is_loop = 'wub-catalogue-image' === ( $block['attrs']['className'] ?? '' ) || ! empty( $block['attrs']['isDescendentOfQueryLoop'] );
+		$content = $this->prioritise_first_cards( $content, $instance );
 		if ( ! $is_loop ) {
 			return $content;
 		}
