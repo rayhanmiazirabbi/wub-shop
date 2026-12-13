@@ -80,11 +80,11 @@ Each phase ends with: budgets passing in Lighthouse CI, Playwright + axe green, 
 
 ## Phase 5 — Scale and reliability
 
-- [ ] Caching docs + compatibility (Redis, Cloudflare, Nginx FastCGI, LiteSpeed)
-- [ ] Performance diagnostics dashboard
-- [ ] Large catalogue fixture + benchmarks (10k products)
-- [ ] Search adapters (Meilisearch/Typesense/OpenSearch); Bengali search
-- [ ] Security review (nonces, capabilities, escaping, rate limits)
+- [x] Caching docs + compatibility (Redis, Cloudflare, Nginx FastCGI, LiteSpeed): `docs/caching.md`, plus opt-in trusted-proxy client address for rate limits (not yet run against live Redis, Cloudflare, Nginx or LiteSpeed; use its checklist)
+- [x] Performance diagnostics dashboard: engine module, `docs/diagnostics.md` (sampling, assets, REST routes, page-cache check; per-plugin hook timing and image checks not built; screen not yet opened in a running WordPress)
+- [ ] Large catalogue fixture + benchmarks (10k products): `bin/generate-large-catalogue.sh` and `bin/benchmark-catalogue.sh` written, `bash -n` checked only; not run (no WP-CLI here), so no numbers yet
+- [x] Search adapters (Meilisearch/Typesense/OpenSearch); Bengali search: engine `Search/Adapters`, WP-CLI reindex, text normaliser, `docs/search.md` (request shapes checked against stubbed HTTP only; no live engine run; no Bengali stemming or transliteration)
+- [x] Security review (nonces, capabilities, escaping, rate limits): `docs/security-review.md`, static read-through, two engine fixes (engine has no tests yet)
 - [ ] Accessibility audit (WCAG 2.2 AA), RTL test pass
 - [ ] Multisite test pass
 - [ ] Email client render tests (Gmail, Outlook, Apple Mail)
