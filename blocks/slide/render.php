@@ -22,28 +22,35 @@ use WubShop\Layout\Slider;
 defined( 'ABSPATH' ) || exit;
 
 $wub_shop_image_id = absint( $attributes['imageId'] ?? 0 );
-if ( 0 === $wub_shop_image_id || ! wp_attachment_is_image( $wub_shop_image_id ) ) {
-	return;
-}
-
-$wub_shop_alt = is_string( $attributes['alt'] ?? null ) ? trim( $attributes['alt'] ) : '';
-if ( '' === $wub_shop_alt ) {
+$wub_shop_alt      = is_string( $attributes['alt'] ?? null ) ? trim( $attributes['alt'] ) : '';
+if ( $wub_shop_image_id && '' === $wub_shop_alt ) {
 	$wub_shop_alt = trim( (string) get_post_meta( $wub_shop_image_id, '_wp_attachment_image_alt', true ) );
 }
 
 $wub_shop_sizes = Slider::sizes( $block->context['wub-shop/sliderAlign'] ?? '' );
-$wub_shop_image = wp_get_attachment_image(
-	$wub_shop_image_id,
-	'full',
-	false,
-	array(
-		'class'    => 'wub-slide__image',
-		'alt'      => $wub_shop_alt,
-		'sizes'    => $wub_shop_sizes,
-		'loading'  => 'lazy',
-		'decoding' => 'async',
-	)
-);
+if ( $wub_shop_image_id && wp_attachment_is_image( $wub_shop_image_id ) ) {
+	$wub_shop_image = wp_get_attachment_image(
+		$wub_shop_image_id,
+		'full',
+		false,
+		array(
+			'class'    => 'wub-slide__image',
+			'alt'      => $wub_shop_alt,
+			'sizes'    => $wub_shop_sizes,
+			'loading'  => 'lazy',
+			'decoding' => 'async',
+		)
+	);
+} elseif ( ! $wub_shop_image_id && ! empty( $attributes['imageUrl'] ) ) {
+	// Bundled artwork has no Media Library attachment ID.
+	$wub_shop_image = sprintf(
+		'<img class="wub-slide__image" src="%s" alt="%s" loading="lazy" decoding="async">',
+		esc_url( $attributes['imageUrl'] ),
+		esc_attr( $wub_shop_alt )
+	);
+} else {
+	return;
+}
 
 $wub_shop_source = '';
 $wub_shop_mobile = absint( $attributes['mobileImageId'] ?? 0 );

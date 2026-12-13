@@ -72,7 +72,7 @@ $wub_shop_view = \WubShop\WooCommerce\Storefront::catalogue_view();
 			<!-- /wp:html -->
 		</div>
 		<!-- /wp:group -->
-		<!-- wp:woocommerce/product-collection {"queryId":0,"query":{"inherit":true,"postType":"product","perPage":12,"isProductCollectionBlock":true,"woocommerceStockStatus":["instock","outofstock","onbackorder"]},"displayLayout":{"type":"flex","columns":3,"shrinkColumns":true},"queryContextIncludes":["collection"],"tagName":"div"} -->
+		<!-- wp:woocommerce/product-collection {"queryId":0,"query":{"inherit":true,"postType":"product","perPage":12,"isProductCollectionBlock":true,"woocommerceStockStatus":["instock","outofstock","onbackorder"]},"displayLayout":{"type":"flex","columns":4,"shrinkColumns":true},"queryContextIncludes":["collection"],"tagName":"div"} -->
 		<div class="wp-block-woocommerce-product-collection">
 			<!-- wp:woocommerce/product-template -->
 			<!-- wp:woocommerce/product-image {"imageSizing":"thumbnail","isDescendentOfQueryLoop":true,"aspectRatio":"1","className":"wub-catalogue-image"} /-->

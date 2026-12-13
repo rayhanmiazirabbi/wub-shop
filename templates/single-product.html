@@ -12,6 +12,12 @@
 		<!-- wp:column {"className":"wub-product-summary"} -->
 		<div class="wp-block-column wub-product-summary">
 			<!-- wp:post-title {"level":1,"__woocommerceNamespace":"woocommerce/product-query/product-title"} /-->
+			<!-- wp:woocommerce/product-meta -->
+			<div class="wp-block-woocommerce-product-meta">
+				<!-- wp:woocommerce/product-sku /-->
+				<!-- wp:post-terms {"term":"product_cat"} /-->
+			</div>
+			<!-- /wp:woocommerce/product-meta -->
 			<!-- wp:woocommerce/product-rating {"isDescendentOfSingleProductTemplate":true} /-->
 			<!-- wp:woocommerce/product-price {"isDescendentOfSingleProductTemplate":true,"fontSize":"x-large"} /-->
 			<!-- wp:post-excerpt {"__woocommerceNamespace":"woocommerce/product-query/product-summary","excerptLength":60} /-->
@@ -26,12 +32,6 @@
 				<!-- wp:wub-engine/size-guide /-->
 			</div>
 			<!-- /wp:group -->
-			<!-- wp:woocommerce/product-meta -->
-			<div class="wp-block-woocommerce-product-meta">
-				<!-- wp:woocommerce/product-sku /-->
-				<!-- wp:post-terms {"term":"product_cat"} /-->
-			</div>
-			<!-- /wp:woocommerce/product-meta -->
 		</div>
 		<!-- /wp:column -->
 	</div>

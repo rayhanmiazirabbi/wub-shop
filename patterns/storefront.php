@@ -12,7 +12,7 @@
 <?php if ( 'page' === get_option( 'show_on_front' ) && get_option( 'page_on_front' ) ) : ?>
 	<!-- wp:post-content {"align":"full","layout":{"type":"constrained"}} /-->
 <?php else : ?>
-	<!-- wp:site-title {"level":1,"isLink":false,"align":"wide"} /-->
+	<!-- wp:site-title {"level":1,"isLink":false,"className":"screen-reader-text"} /-->
 	<!-- wp:pattern {"slug":"wub-shop/banner-slider"} /-->
 	<!-- wp:pattern {"slug":"wub-shop/category-grid"} /-->
 	<!-- wp:pattern {"slug":"wub-shop/product-tabs"} /-->

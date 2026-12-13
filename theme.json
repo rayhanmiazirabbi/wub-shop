@@ -6,7 +6,7 @@
 		"useRootPaddingAwareAlignments": true,
 		"layout": {
 			"contentSize": "720px",
-			"wideSize": "1280px"
+			"wideSize": "1360px"
 		},
 		"color": {
 			"defaultPalette": false,
@@ -14,21 +14,21 @@
 			"defaultDuotone": false,
 			"palette": [
 				{ "slug": "base", "name": "Base", "color": "#ffffff" },
-				{ "slug": "base-2", "name": "Base 2", "color": "#f6f5f2" },
-				{ "slug": "contrast", "name": "Contrast", "color": "#141414" },
-				{ "slug": "contrast-2", "name": "Contrast 2", "color": "#575757" },
+				{ "slug": "base-2", "name": "Base 2", "color": "#f9f4e7" },
+				{ "slug": "contrast", "name": "Contrast", "color": "#2f3524" },
+				{ "slug": "contrast-2", "name": "Contrast 2", "color": "#626659" },
 				{ "slug": "border", "name": "Border", "color": "#e4e2dd" },
 				{ "slug": "border-strong", "name": "Border strong", "color": "#86837c" },
-				{ "slug": "accent", "name": "Accent", "color": "#1a56db" },
-				{ "slug": "accent-hover", "name": "Accent hover", "color": "#1541b0" },
+				{ "slug": "accent", "name": "Accent", "color": "#4d593b" },
+				{ "slug": "accent-hover", "name": "Accent hover", "color": "#323c26" },
 				{ "slug": "on-accent", "name": "On accent", "color": "#ffffff" },
-				{ "slug": "sale", "name": "Sale", "color": "#b42318" },
+				{ "slug": "sale", "name": "Sale", "color": "#895f10" },
 				{ "slug": "success", "name": "Success", "color": "#1b6e3a" },
 				{ "slug": "warning", "name": "Warning", "color": "#8a4b00" }
 			],
 			"duotone": [
-				{ "slug": "contrast-base", "name": "Contrast and base", "colors": [ "#141414", "#ffffff" ] },
-				{ "slug": "contrast-accent", "name": "Contrast and accent", "colors": [ "#141414", "#1a56db" ] }
+				{ "slug": "contrast-base", "name": "Contrast and base", "colors": [ "#2f3524", "#ffffff" ] },
+				{ "slug": "contrast-accent", "name": "Contrast and accent", "colors": [ "#2f3524", "#4d593b" ] }
 			]
 		},
 		"typography": {
@@ -66,6 +66,20 @@
 							"fontDisplay": "swap",
 							"src": [ "file:./assets/fonts/inter/inter-latin-wght-italic.woff2" ],
 							"unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+						}
+					]
+				},
+				{
+					"slug": "work-sans",
+					"name": "Work Sans",
+					"fontFamily": "Work Sans, Inter, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Work Sans",
+							"fontStyle": "normal",
+							"fontWeight": "100 900",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/work-sans/work-sans-latin-wght-normal.woff2" ]
 						}
 					]
 				},
@@ -157,8 +171,8 @@
 		"spacing": {
 			"blockGap": "var:preset|spacing|40",
 			"padding": {
-				"left": "var:preset|spacing|40",
-				"right": "var:preset|spacing|40"
+				"left": "clamp(1rem, 2.8vw, 2.5rem)",
+				"right": "clamp(1rem, 2.8vw, 2.5rem)"
 			}
 		},
 		"elements": {
@@ -179,7 +193,8 @@
 			},
 			"heading": {
 				"typography": {
-					"fontWeight": "700",
+					"fontFamily": "var:preset|font-family|work-sans",
+					"fontWeight": "500",
 					"lineHeight": "var(--wp--custom--line-height--heading)"
 				}
 			},
@@ -195,7 +210,7 @@
 					"text": "var:preset|color|on-accent"
 				},
 				"border": {
-					"radius": "var(--wp--custom--radius--md)"
+					"radius": "var(--wp--custom--radius--pill)"
 				},
 				"spacing": {
 					"padding": {

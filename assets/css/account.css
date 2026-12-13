@@ -230,3 +230,17 @@
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
+
+.woocommerce-account .woocommerce:not(:has(.woocommerce-MyAccount-navigation)) > h2,
+.woocommerce-account .wub-commerce-page > h1 {
+	text-align: center;
+}
+
+.woocommerce-account .woocommerce :is(form.login, form.register, form.lost_reset_password) {
+	background: var(--wp--preset--color--base-2);
+	border-radius: 1.5rem;
+}
+
+.woocommerce-account .woocommerce .form-row label {
+	font-size: 0.9rem;
+}

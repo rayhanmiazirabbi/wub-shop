@@ -8,6 +8,10 @@
 	"description": "One slider image, with an optional mobile image, link or text panel.",
 	"textdomain": "wub-shop",
 	"attributes": {
+		"imageUrl": {
+			"type": "string",
+			"default": ""
+		},
 		"imageId": {
 			"type": "number",
 			"default": 0

@@ -113,7 +113,7 @@ final class Slider {
 	 * @param mixed $align Parent `align` attribute.
 	 */
 	public static function sizes( mixed $align ): string {
-		return 'full' === $align ? '100vw' : '(min-width: 1280px) 1280px, 100vw';
+		return 'full' === $align ? '100vw' : '(min-width: 1360px) 1360px, 100vw';
 	}
 
 	/**

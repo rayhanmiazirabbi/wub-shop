@@ -43,8 +43,8 @@ final class SliderTest extends TestCase {
 
 	public function test_sizes_follow_alignment(): void {
 		$this->assertSame( '100vw', Slider::sizes( 'full' ) );
-		$this->assertSame( '(min-width: 1280px) 1280px, 100vw', Slider::sizes( 'wide' ) );
-		$this->assertSame( '(min-width: 1280px) 1280px, 100vw', Slider::sizes( null ) );
+		$this->assertSame( '(min-width: 1360px) 1360px, 100vw', Slider::sizes( 'wide' ) );
+		$this->assertSame( '(min-width: 1360px) 1360px, 100vw', Slider::sizes( null ) );
 	}
 
 	public function test_only_one_slider_claims_priority_per_request(): void {

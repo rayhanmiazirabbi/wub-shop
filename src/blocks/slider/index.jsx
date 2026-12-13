@@ -207,9 +207,10 @@ function SlideEdit( { attributes, setAttributes, clientId } ) {
 		}
 	);
 
+	const source = imageId ? media?.source_url : attributes.imageUrl;
 	const effectiveAlt = alt || media?.alt_text || '';
 
-	if ( ! imageId ) {
+	if ( ! imageId && ! source ) {
 		return (
 			<div { ...blockProps }>
 				<MediaPlaceholder
@@ -344,10 +345,10 @@ function SlideEdit( { attributes, setAttributes, clientId } ) {
 			</InspectorControls>
 			<div { ...blockProps }>
 				<picture className="wub-slide__media">
-					{ media?.source_url && (
+					{ source && (
 						<img
 							className="wub-slide__image"
-							src={ media.source_url }
+							src={ source }
 							alt={ effectiveAlt }
 						/>
 					) }

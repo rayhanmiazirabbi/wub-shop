@@ -1,9 +1,17 @@
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 <!-- wp:group {"tagName":"main","className":"wub-catalogue","layout":{"type":"constrained"}} -->
 <main class="wp-block-group wub-catalogue">
-	<!-- wp:woocommerce/breadcrumbs /-->
-	<!-- wp:query-title {"type":"archive","showPrefix":false,"level":1,"align":"wide"} /-->
-	<!-- wp:term-description {"align":"wide"} /-->
+	<!-- wp:group {"align":"full","className":"wub-collection-intro","layout":{"type":"constrained"}} -->
+	<div class="wp-block-group alignfull wub-collection-intro">
+		<!-- wp:group {"align":"wide","className":"wub-collection-cover","layout":{"type":"default"}} -->
+		<div class="wp-block-group alignwide wub-collection-cover">
+			<!-- wp:woocommerce/breadcrumbs /-->
+			<!-- wp:query-title {"type":"archive","showPrefix":false,"level":1} /-->
+		</div>
+		<!-- /wp:group -->
+		<!-- wp:term-description {"align":"wide"} /-->
+	</div>
+	<!-- /wp:group -->
 	<!-- wp:woocommerce/store-notices /-->
 	<!-- wp:pattern {"slug":"wub-shop/catalogue"} /-->
 </main>

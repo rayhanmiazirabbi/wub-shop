@@ -32,7 +32,7 @@ if ( array() !== $wub_shop_ids ) {
 	$wub_shop_args['include'] = $wub_shop_ids;
 	$wub_shop_args['orderby'] = 'include';
 } else {
-	$wub_shop_args['number'] = 4;
+	$wub_shop_args['number'] = 6;
 	if ( is_taxonomy_hierarchical( $wub_shop_taxonomy ) ) {
 		$wub_shop_args['parent']  = 0;
 		$wub_shop_args['exclude'] = array( (int) get_option( 'default_product_cat', 0 ) );
