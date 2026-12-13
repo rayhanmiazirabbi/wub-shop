@@ -30,6 +30,11 @@ final class BaseCss {
 	public const TRANSITIONS_FILE = 'assets/css/view-transitions.css';
 
 	/**
+	 * Device visibility classes used by the conditional visibility extension.
+	 */
+	public const VISIBILITY_FILE = 'assets/css/visibility.css';
+
+	/**
 	 * Hook into WordPress.
 	 */
 	public function register(): void {
@@ -60,6 +65,8 @@ final class BaseCss {
 		if ( Options::get( 'performance.view_transitions' ) ) {
 			$css .= self::load( WUB_SHOP_DIR . '/' . self::TRANSITIONS_FILE );
 		}
+
+		$css .= self::load( WUB_SHOP_DIR . '/' . self::VISIBILITY_FILE );
 
 		$width = (int) Options::get( 'general.content_width' );
 		if ( $width > 0 ) {

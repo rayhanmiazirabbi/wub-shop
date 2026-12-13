@@ -69,3 +69,17 @@
 		text-decoration: none;
 	}
 }
+
+/* Header variants. */
+.wub-header-main--centered {
+	display: grid;
+	row-gap: var(--wp--preset--spacing--20);
+}
+
+.wub-header-main--centered .wp-block-navigation {
+	justify-content: center;
+}
+
+.wub-header-main--centered > .wp-block-group > .wp-block-site-title {
+	margin-inline: auto;
+}

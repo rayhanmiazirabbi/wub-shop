@@ -1,0 +1,134 @@
+/*
+ * Mega menu. The panel spans the header row (`.wub-header-main` is the
+ * positioned ancestor) on wide screens and expands inline in the mobile
+ * navigation overlay.
+ */
+
+.wp-block-navigation .wp-block-navigation-item.wub-mega-menu {
+	position: static;
+	flex-wrap: wrap;
+}
+
+.wub-mega-menu__toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	min-block-size: 44px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.wub-mega-menu__link + .wub-mega-menu__toggle {
+	justify-content: center;
+	min-inline-size: 32px;
+}
+
+.wub-mega-menu__icon {
+	transition: transform 0.15s ease;
+}
+
+.wub-mega-menu.is-open .wub-mega-menu__icon {
+	transform: rotate(180deg);
+}
+
+/* Closed by default. Without the script, hover and keyboard focus open it. */
+.wub-mega-menu__panel {
+	display: none;
+	box-sizing: border-box;
+	font-size: var(--wp--preset--font-size--small);
+	text-align: start;
+}
+
+/* Mobile overlay: the panel expands below its toggle like an accordion. */
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content .wp-block-navigation-item.wub-mega-menu {
+	flex-direction: row;
+	align-items: center;
+	justify-content: var(--navigation-layout-justification-setting, flex-start);
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wub-mega-menu__panel {
+	inline-size: 100%;
+	padding-block: var(--wp--preset--spacing--30);
+}
+
+.wub-mega-menu.is-open > .wub-mega-menu__panel,
+.wub-mega-menu:not(.is-ready):is(:hover, :focus-within) > .wub-mega-menu__panel {
+	display: block;
+}
+
+.wub-mega-menu__content {
+	max-inline-size: var(--wp--style--global--wide-size);
+	margin-inline: auto;
+}
+
+/* The panel's links and lists keep normal content styling, not nav styling. */
+.wub-mega-menu__panel :where(ul) {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.wub-mega-menu__panel :where(a:not(.wp-element-button)) {
+	color: inherit;
+}
+
+@media (min-width: 600px) {
+
+	/* Let the panel anchor to the header row instead of the nav item. */
+	.wp-block-navigation:has(.wub-mega-menu),
+	.wp-block-navigation:has(.wub-mega-menu) .wp-block-navigation__responsive-container:not(.is-menu-open),
+	.wp-block-navigation:has(.wub-mega-menu) .wp-block-navigation__responsive-container:not(.is-menu-open) :is(.wp-block-navigation__responsive-close, .wp-block-navigation__responsive-dialog, .wp-block-navigation__responsive-container-content) {
+		position: static;
+	}
+
+	.wp-block-navigation__responsive-container:not(.is-menu-open) .wub-mega-menu__panel {
+		position: absolute;
+		z-index: var(--wp--custom--z-index--drawer);
+		inset-block-start: 100%;
+		inset-inline: 0;
+		max-block-size: calc(100dvh - 8rem);
+		overflow-y: auto;
+		padding-block: var(--wp--preset--spacing--50);
+		padding-inline: var(--wp--style--root--padding-left, var(--wp--preset--spacing--40)) var(--wp--style--root--padding-right, var(--wp--preset--spacing--40));
+		border-block: 1px solid var(--wp--preset--color--border);
+		background: var(--wp--preset--color--base);
+		color: var(--wp--preset--color--contrast);
+		box-shadow: var(--wp--preset--shadow--md);
+		overscroll-behavior: contain;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.wub-mega-menu__icon {
+		transition: none;
+	}
+}
+
+/* Shipped "Shop mega menu" part. */
+.wub-mega-menu__heading {
+	margin-block: 0 var(--wp--preset--spacing--20);
+	color: var(--wp--preset--color--contrast-2);
+	font-size: var(--wp--preset--font-size--x-small);
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.wub-mega-menu-shop .wc-block-product-categories-list-item {
+	padding-block: 0.25rem;
+}
+
+.wub-mega-menu-products .wc-block-product-template {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--wp--preset--spacing--30);
+}
+
+.wub-mega-menu-products .wp-block-post-title {
+	margin-block: var(--wp--preset--spacing--10) 0;
+	line-height: var(--wp--custom--line-height--tight);
+}

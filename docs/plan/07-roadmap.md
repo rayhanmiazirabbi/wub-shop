@@ -67,16 +67,16 @@ Each phase ends with: budgets passing in Lighthouse CI, Playwright + axe green, 
 
 ## Phase 4 — Store customisation
 
-- [ ] Mega menu
-- [ ] Header/footer pattern variants; conditional headers
-- [ ] Conditional visibility block extension
-- [ ] Style variations (design presets) + dark mode
-- [ ] Ecommerce block pattern library
-- [ ] Starter sites (demo content import)
-- [ ] Language/currency switcher integrations
-- [ ] Content page patterns: contact, FAQ, about, legal, shipping & returns, track order
-- [ ] Theme options: Blog, Integrations, Tools (export/import/reset, system status)
-- [ ] Header login modal (`<dialog>`)
+- [x] Mega menu: `wub-shop/mega-menu` block inside Navigation, panel content from "Mega menu" template parts, shipped Shop part (categories, newest in-stock products, catalogue link); no-JS hover/focus fallback (Site Editor UI check and axe pass still open)
+- [x] Header/footer variants as editable template parts (header: default, centered, minimal; footer: default, minimal); separate front page header (Site Editor and axe checks still open)
+- [x] Conditional visibility block extension: login state, page type (server-side) and per-device hiding (CSS) on every block (Site Editor UI check still open)
+- [x] Style variations (Dark, Sand, Forest; WCAG contrast tested in PHPUnit) + dark mode: off, manual toggle block, or follow system (Global Styles UI check still open)
+- [x] Ecommerce block pattern library: hero, category grid, featured products, benefits bar, customer reviews, newsletter (placeholder copy only; no invented claims or reviews)
+- [x] Starter sites: fashion, electronics, grocery; creates draft pages from patterns, product categories and options, idempotent (no demo products; use `bin/import-fixtures.sh`)
+- [x] Language/currency switcher integrations: Polylang, WPML, TranslatePress; WCML, CURCY, Aelia, FOX (browser check against real plugins still open)
+- [x] Content page patterns: contact, FAQ, about, legal, shipping & returns, track order
+- [x] Theme options: Blog, Integrations, Tools (export/import/reset, system status, starter sites); header and footer layout, dark mode and login modal options (custom code slots and out-of-date template check deliberately left out)
+- [x] Header login modal (`<dialog>`, form fetched on open so no stale nonce; account link without JavaScript)
 
 ## Phase 5 — Scale and reliability
 

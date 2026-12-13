@@ -7,17 +7,31 @@
  * @package WubShop
  */
 
-if ( ! class_exists( 'WooCommerce' ) ) {
+use WubShop\Integrations\Switchers;
+
+$wub_shop_switchers = '';
+foreach ( array( 'language', 'currency' ) as $wub_shop_kind ) {
+	if ( Switchers::placed_in( $wub_shop_kind, 'header' ) ) {
+		$wub_shop_switchers .= '<!-- wp:wub-shop/' . $wub_shop_kind . '-switcher /-->';
+	}
+}
+
+if ( ! class_exists( 'WooCommerce' ) && '' === $wub_shop_switchers ) {
 	return;
 }
 ?>
 <!-- wp:group {"className":"wub-shop-tools","layout":{"type":"flex","flexWrap":"nowrap"}} -->
 <div class="wp-block-group wub-shop-tools">
+	<?php echo $wub_shop_switchers; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static block comments built above. ?>
+	<?php if ( class_exists( 'WooCommerce' ) ) : ?>
 	<!-- wp:details {"className":"wub-product-search"} -->
 	<details class="wp-block-details wub-product-search"><summary><?php esc_html_e( 'Search', 'wub-shop' ); ?></summary>
 		<!-- wp:pattern {"slug":"woocommerce/product-search-form"} /-->
 	</details>
 	<!-- /wp:details -->
 	<!-- wp:woocommerce/mini-cart {"miniCartIcon":"bag","className":"wub-header-cart"} /-->
+	<?php endif; ?>
+	<!-- wp:wub-shop/dark-mode-toggle /-->
+	<!-- wp:wub-shop/login-modal /-->
 </div>
 <!-- /wp:group -->

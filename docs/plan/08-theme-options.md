@@ -89,6 +89,15 @@ With WooCommerce active, the Shop tab controls the starting grid or list layout.
 - Export / import / reset
 - System status: theme version, WP/WC/PHP versions, active integrations, template overrides out of date
 
+## Phase 4 additions
+
+- **Header / Footer**: layout variants (template parts `header-centered`, `header-minimal`, `footer-minimal`), a separate front page header, and the header sign-in dialog toggle.
+- **General**: dark mode `off` / `manual` (toggle block) / `system`.
+- **Blog**: list or grid, excerpt length, and show/hide excerpt, date, author, categories (a hidden detail removes its markup). Reading time is not implemented.
+- **Integrations**: language and currency switcher position (header, footer, hidden) for supported plugins.
+- **Tools** (REST `wub-shop/v1`, capability `manage_options`): export/import/reset options (imports pass through `Options::sanitize()`), system status, and starter site import.
+- Not built: header/footer custom code slots (needs a capability-gated raw code field; revisit with the security review) and the out-of-date template override check.
+
 ## Acceptance criteria
 
 - Disabling any behaviour removes its assets and markup from frontend output.

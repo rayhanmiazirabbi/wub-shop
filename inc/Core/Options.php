@@ -39,22 +39,89 @@ final class Options {
 	 */
 	public static function schema(): array {
 		return array(
-			'general'     => array(
+			'general'      => array(
 				'content_width' => array(
 					'type'    => 'integer',
 					'default' => 0,
 					'min'     => 0,
 					'max'     => 2000,
 				),
+				'dark_mode'     => array(
+					'type'    => 'string',
+					'default' => 'off',
+					'enum'    => array( 'off', 'manual', 'system' ),
+				),
 			),
-			'header'      => array(
-				'sticky' => array(
+			'header'       => array(
+				'sticky'        => array(
 					'type'    => 'string',
 					'default' => 'always',
 					'enum'    => array( 'off', 'always' ),
 				),
+				'variant'       => array(
+					'type'    => 'string',
+					'default' => 'default',
+					'enum'    => array( 'default', 'centered', 'minimal' ),
+				),
+				'front_variant' => array(
+					'type'    => 'string',
+					'default' => 'inherit',
+					'enum'    => array( 'inherit', 'default', 'centered', 'minimal' ),
+				),
+				'login_modal'   => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
 			),
-			'shop'        => array(
+			'footer'       => array(
+				'variant' => array(
+					'type'    => 'string',
+					'default' => 'default',
+					'enum'    => array( 'default', 'minimal' ),
+				),
+			),
+			'blog'         => array(
+				'layout'          => array(
+					'type'    => 'string',
+					'default' => 'list',
+					'enum'    => array( 'list', 'grid' ),
+				),
+				'excerpt_length'  => array(
+					'type'    => 'integer',
+					'default' => 30,
+					'min'     => 10,
+					'max'     => 200,
+				),
+				'show_excerpt'    => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'show_date'       => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'show_author'     => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'show_categories' => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+			),
+			'integrations' => array(
+				'language_position' => array(
+					'type'    => 'string',
+					'default' => 'header',
+					'enum'    => array( 'off', 'header', 'footer' ),
+				),
+				'currency_position' => array(
+					'type'    => 'string',
+					'default' => 'header',
+					'enum'    => array( 'off', 'header', 'footer' ),
+				),
+			),
+			'shop'         => array(
 				'view'       => array(
 					'type'    => 'string',
 					'default' => 'grid',
@@ -66,7 +133,7 @@ final class Options {
 					'enum'    => array( 'numbered', 'load_more' ),
 				),
 			),
-			'product'     => array(
+			'product'      => array(
 				'gallery_zoom'   => array(
 					'type'    => 'boolean',
 					'default' => true,
@@ -77,7 +144,7 @@ final class Options {
 					'enum'    => array( 'thumbs-below', 'thumbs-side' ),
 				),
 			),
-			'checkout'    => array(
+			'checkout'     => array(
 				'cart_drawer' => array(
 					'type'    => 'boolean',
 					'default' => true,
@@ -92,7 +159,7 @@ final class Options {
 					'default' => true,
 				),
 			),
-			'performance' => array(
+			'performance'  => array(
 				'speculation'      => array(
 					'type'    => 'string',
 					'default' => 'moderate',

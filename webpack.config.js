@@ -1,5 +1,5 @@
 /**
- * Extends the WordPress Scripts config with the admin app entry. Front-end
+ * Extends the WordPress Scripts config with the admin app and block editor entries. Front-end
  * modules still come from src/js via the default module config.
  */
 const path = require( 'path' );
@@ -25,6 +25,9 @@ async function moduleEntries() {
 		...found,
 		'load-more': path.resolve( __dirname, 'src/js/load-more.mjs' ),
 		'video-facade': path.resolve( __dirname, 'src/js/video-facade.mjs' ),
+		'mega-menu': path.resolve( __dirname, 'src/js/mega-menu.mjs' ),
+		'dark-mode': path.resolve( __dirname, 'src/js/dark-mode.mjs' ),
+		'login-modal': path.resolve( __dirname, 'src/js/login-modal.mjs' ),
 	};
 }
 
@@ -35,6 +38,14 @@ module.exports = [
 			'admin-options': path.resolve(
 				__dirname,
 				'src/admin/options/index.jsx'
+			),
+			'mega-menu-editor': path.resolve(
+				__dirname,
+				'src/blocks/mega-menu/index.jsx'
+			),
+			'visibility-editor': path.resolve(
+				__dirname,
+				'src/blocks/visibility/index.jsx'
 			),
 		},
 	},

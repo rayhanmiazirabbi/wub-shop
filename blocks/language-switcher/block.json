@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wub-shop/language-switcher",
+	"title": "Language switcher",
+	"category": "theme",
+	"description": "Shows the language switcher of the active translation or multi-currency plugin. Empty when no supported plugin is active.",
+	"keywords": [ "language", "switcher", "multilingual" ],
+	"textdomain": "wub-shop",
+	"supports": {
+		"html": false,
+		"autoRegister": true
+	},
+	"style": "file:../language-switcher/style.css",
+	"render": "file:./render.php"
+}

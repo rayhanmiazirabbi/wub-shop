@@ -7,6 +7,8 @@
 import apiFetch from '@wordpress/api-fetch';
 import {
 	Button,
+	FormFileUpload,
+	Modal,
 	Notice,
 	Spinner,
 	TabPanel,
@@ -15,11 +17,23 @@ import {
 	TextControl,
 } from '@wordpress/components';
 import { createRoot, useEffect, useState } from '@wordpress/element';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 
 import './style.css';
 
 const OPTION = 'wub_shop_options';
+
+const HEADER_VARIANTS = [
+	{ value: 'default', label: __( 'Default', 'wub-shop' ) },
+	{ value: 'centered', label: __( 'Centered logo', 'wub-shop' ) },
+	{ value: 'minimal', label: __( 'Minimal (no menu)', 'wub-shop' ) },
+];
+
+const POSITIONS = [
+	{ value: 'header', label: __( 'Header', 'wub-shop' ) },
+	{ value: 'footer', label: __( 'Footer', 'wub-shop' ) },
+	{ value: 'off', label: __( 'Hidden', 'wub-shop' ) },
+];
 
 /** Field labels live here so they can be translated. */
 const GROUPS = [
@@ -38,6 +52,26 @@ const GROUPS = [
 				min: 0,
 				max: 2000,
 			},
+			{
+				key: 'dark_mode',
+				type: 'select',
+				label: __( 'Dark mode', 'wub-shop' ),
+				help: __(
+					'Manual shows a toggle (add the Dark mode toggle block where you want it); System follows the visitor’s device setting.',
+					'wub-shop'
+				),
+				options: [
+					{ value: 'off', label: __( 'Off', 'wub-shop' ) },
+					{
+						value: 'manual',
+						label: __( 'Manual toggle', 'wub-shop' ),
+					},
+					{
+						value: 'system',
+						label: __( 'Follow system', 'wub-shop' ),
+					},
+				],
+			},
 		],
 	},
 	{
@@ -51,6 +85,52 @@ const GROUPS = [
 				options: [
 					{ value: 'always', label: __( 'Always', 'wub-shop' ) },
 					{ value: 'off', label: __( 'Off', 'wub-shop' ) },
+				],
+			},
+			{
+				key: 'variant',
+				type: 'select',
+				label: __( 'Header layout', 'wub-shop' ),
+				help: __(
+					'Each layout is a template part you can edit in the Site Editor.',
+					'wub-shop'
+				),
+				options: HEADER_VARIANTS,
+			},
+			{
+				key: 'front_variant',
+				type: 'select',
+				label: __( 'Front page header', 'wub-shop' ),
+				options: [
+					{
+						value: 'inherit',
+						label: __( 'Same as other pages', 'wub-shop' ),
+					},
+					...HEADER_VARIANTS,
+				],
+			},
+			{
+				key: 'login_modal',
+				type: 'toggle',
+				label: __( 'Sign in from a dialog in the header', 'wub-shop' ),
+				help: __(
+					'Guests get a sign-in dialog; without JavaScript the icon links to the account page.',
+					'wub-shop'
+				),
+			},
+		],
+	},
+	{
+		name: 'footer',
+		title: __( 'Footer', 'wub-shop' ),
+		fields: [
+			{
+				key: 'variant',
+				type: 'select',
+				label: __( 'Footer layout', 'wub-shop' ),
+				options: [
+					{ value: 'default', label: __( 'Default', 'wub-shop' ) },
+					{ value: 'minimal', label: __( 'Minimal', 'wub-shop' ) },
 				],
 			},
 		],
@@ -157,6 +237,74 @@ const GROUPS = [
 		],
 	},
 	{
+		name: 'blog',
+		title: __( 'Blog', 'wub-shop' ),
+		fields: [
+			{
+				key: 'layout',
+				type: 'select',
+				label: __( 'Archive layout', 'wub-shop' ),
+				options: [
+					{ value: 'list', label: __( 'List', 'wub-shop' ) },
+					{ value: 'grid', label: __( 'Grid', 'wub-shop' ) },
+				],
+			},
+			{
+				key: 'excerpt_length',
+				type: 'number',
+				label: __( 'Excerpt length (words)', 'wub-shop' ),
+				min: 10,
+				max: 200,
+			},
+			{
+				key: 'show_excerpt',
+				type: 'toggle',
+				label: __( 'Show excerpts', 'wub-shop' ),
+			},
+			{
+				key: 'show_date',
+				type: 'toggle',
+				label: __( 'Show date', 'wub-shop' ),
+			},
+			{
+				key: 'show_author',
+				type: 'toggle',
+				label: __( 'Show author', 'wub-shop' ),
+			},
+			{
+				key: 'show_categories',
+				type: 'toggle',
+				label: __( 'Show categories', 'wub-shop' ),
+			},
+		],
+	},
+	{
+		name: 'integrations',
+		title: __( 'Integrations', 'wub-shop' ),
+		fields: [
+			{
+				key: 'language_position',
+				type: 'select',
+				label: __( 'Language switcher position', 'wub-shop' ),
+				help: __(
+					'Works with Polylang, WPML and TranslatePress. Nothing shows when none is active.',
+					'wub-shop'
+				),
+				options: POSITIONS,
+			},
+			{
+				key: 'currency_position',
+				type: 'select',
+				label: __( 'Currency switcher position', 'wub-shop' ),
+				help: __(
+					'Works with WPML WooCommerce Multilingual, CURCY, Aelia and FOX. Nothing shows when none is active.',
+					'wub-shop'
+				),
+				options: POSITIONS,
+			},
+		],
+	},
+	{
 		name: 'performance',
 		title: __( 'Performance', 'wub-shop' ),
 		fields: [
@@ -241,6 +389,245 @@ function Field( { field, value, onChange } ) {
 	);
 }
 
+const TOOLS_TAB = 'tools';
+
+const STATUS_LABELS = {
+	theme: __( 'Theme version', 'wub-shop' ),
+	wordpress: __( 'WordPress', 'wub-shop' ),
+	woocommerce: __( 'WooCommerce', 'wub-shop' ),
+	php: __( 'PHP', 'wub-shop' ),
+	language: __( 'Language plugin', 'wub-shop' ),
+	currency: __( 'Currency plugin', 'wub-shop' ),
+	child_theme: __( 'Child theme', 'wub-shop' ),
+	block_themes: __( 'Block theme', 'wub-shop' ),
+};
+
+function download( filename, data ) {
+	const url = URL.createObjectURL(
+		new Blob( [ JSON.stringify( data, null, 2 ) ], {
+			type: 'application/json',
+		} )
+	);
+	const link = document.createElement( 'a' );
+	link.href = url;
+	link.download = filename;
+	link.click();
+	URL.revokeObjectURL( url );
+}
+
+function Tools( { onImported, onReset } ) {
+	const [ status, setStatus ] = useState( [] );
+	const [ starters, setStarters ] = useState( [] );
+	const [ message, setMessage ] = useState( null );
+	const [ busy, setBusy ] = useState( false );
+	const [ confirmReset, setConfirmReset ] = useState( false );
+
+	useEffect( () => {
+		apiFetch( { path: '/wub-shop/v1/tools/status' } )
+			.then( setStatus )
+			.catch( () => setStatus( [] ) );
+		apiFetch( { path: '/wub-shop/v1/starters' } )
+			.then( setStarters )
+			.catch( () => setStarters( [] ) );
+	}, [] );
+
+	const run = ( request, done ) => {
+		setBusy( true );
+		setMessage( null );
+		return request
+			.then( done )
+			.catch( ( error ) =>
+				setMessage( {
+					type: 'error',
+					text: error?.message ?? __( 'Request failed.', 'wub-shop' ),
+				} )
+			)
+			.finally( () => setBusy( false ) );
+	};
+
+	const exportOptions = () =>
+		run( apiFetch( { path: '/wub-shop/v1/tools/export' } ), ( data ) =>
+			download( 'wub-shop-options.json', data )
+		);
+
+	const importFile = ( event ) => {
+		const file = event.target.files?.[ 0 ];
+		event.target.value = '';
+		if ( ! file ) {
+			return;
+		}
+		file.text().then( ( text ) => {
+			let data;
+			try {
+				data = JSON.parse( text );
+			} catch {
+				setMessage( {
+					type: 'error',
+					text: __( 'The file is not valid JSON.', 'wub-shop' ),
+				} );
+				return;
+			}
+			run(
+				apiFetch( {
+					path: '/wub-shop/v1/tools/import',
+					method: 'POST',
+					data,
+				} ),
+				( options ) => {
+					onImported( options );
+					setMessage( {
+						type: 'success',
+						text: __( 'Options imported.', 'wub-shop' ),
+					} );
+				}
+			);
+		} );
+	};
+
+	const reset = () => {
+		setConfirmReset( false );
+		run(
+			apiFetch( {
+				path: '/wub-shop/v1/tools/reset',
+				method: 'POST',
+			} ),
+			( options ) => {
+				onReset( options );
+				setMessage( {
+					type: 'success',
+					text: __( 'Options reset.', 'wub-shop' ),
+				} );
+			}
+		);
+	};
+
+	const importStarter = ( starter ) =>
+		run(
+			apiFetch( {
+				path: `/wub-shop/v1/starters/${ starter.slug }/import`,
+				method: 'POST',
+			} ),
+			( result ) =>
+				setMessage( {
+					type: 'success',
+					text: sprintf(
+						/* translators: 1: starter name, 2: pages created, 3: pages skipped. */
+						__(
+							'%1$s imported: %2$d draft pages created, %3$d already existed. Edit the placeholder text, then publish.',
+							'wub-shop'
+						),
+						starter.title,
+						result.created.length,
+						result.skipped.length
+					),
+				} )
+		);
+
+	return (
+		<div className="wub-options__group">
+			{ message && (
+				<Notice
+					status={ message.type }
+					onRemove={ () => setMessage( null ) }
+				>
+					{ message.text }
+				</Notice>
+			) }
+			<h2>{ __( 'Export, import and reset', 'wub-shop' ) }</h2>
+			<div className="wub-options__actions">
+				<Button
+					variant="secondary"
+					disabled={ busy }
+					onClick={ exportOptions }
+				>
+					{ __( 'Export options', 'wub-shop' ) }
+				</Button>
+				<FormFileUpload
+					accept="application/json,.json"
+					variant="secondary"
+					onChange={ importFile }
+				>
+					{ __( 'Import options', 'wub-shop' ) }
+				</FormFileUpload>
+				<Button
+					variant="secondary"
+					isDestructive
+					disabled={ busy }
+					onClick={ () => setConfirmReset( true ) }
+				>
+					{ __( 'Reset all options', 'wub-shop' ) }
+				</Button>
+			</div>
+
+			{ confirmReset && (
+				<Modal
+					title={ __( 'Reset all options', 'wub-shop' ) }
+					onRequestClose={ () => setConfirmReset( false ) }
+				>
+					<p>
+						{ __(
+							'Reset every WUB Shop option to its default? This cannot be undone.',
+							'wub-shop'
+						) }
+					</p>
+					<div className="wub-options__actions">
+						<Button
+							variant="primary"
+							isDestructive
+							onClick={ reset }
+						>
+							{ __( 'Reset', 'wub-shop' ) }
+						</Button>
+						<Button
+							variant="tertiary"
+							onClick={ () => setConfirmReset( false ) }
+						>
+							{ __( 'Cancel', 'wub-shop' ) }
+						</Button>
+					</div>
+				</Modal>
+			) }
+
+			<h2>{ __( 'Starter sites', 'wub-shop' ) }</h2>
+			<p>
+				{ __(
+					'A starter creates draft pages from the pattern library, adds product categories and sets matching options. Nothing is published, and no products or reviews are invented.',
+					'wub-shop'
+				) }
+			</p>
+			<ul className="wub-options__list">
+				{ starters.map( ( starter ) => (
+					<li key={ starter.slug }>
+						<strong>{ starter.title }</strong>
+						<span>{ starter.description }</span>
+						<Button
+							variant="secondary"
+							disabled={ busy }
+							onClick={ () => importStarter( starter ) }
+						>
+							{ __( 'Import', 'wub-shop' ) }
+						</Button>
+					</li>
+				) ) }
+			</ul>
+
+			<h2>{ __( 'System status', 'wub-shop' ) }</h2>
+			<table className="widefat striped">
+				<tbody>
+					{ status.map( ( row ) => (
+						<tr key={ row.key }>
+							<th scope="row">
+								{ STATUS_LABELS[ row.key ] ?? row.key }
+							</th>
+							<td>{ row.value }</td>
+						</tr>
+					) ) }
+				</tbody>
+			</table>
+		</div>
+	);
+}
+
 function App() {
 	const defaults = window.wubShopOptions?.defaults ?? {};
 	const [ values, setValues ] = useState( null );
@@ -310,12 +697,23 @@ function App() {
 				</Notice>
 			) }
 			<TabPanel
-				tabs={ GROUPS.map( ( { name, title } ) => ( {
-					name,
-					title,
-				} ) ) }
+				tabs={ [
+					...GROUPS.map( ( { name, title } ) => ( {
+						name,
+						title,
+					} ) ),
+					{ name: TOOLS_TAB, title: __( 'Tools', 'wub-shop' ) },
+				] }
 			>
 				{ ( tab ) => {
+					if ( tab.name === TOOLS_TAB ) {
+						return (
+							<Tools
+								onImported={ setValues }
+								onReset={ setValues }
+							/>
+						);
+					}
 					const group = GROUPS.find( ( g ) => g.name === tab.name );
 					return (
 						<div className="wub-options__group">

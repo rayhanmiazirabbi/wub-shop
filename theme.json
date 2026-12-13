@@ -246,9 +246,13 @@
 	"templateParts": [
 		{ "name": "header", "title": "Header", "area": "header" },
 		{ "name": "checkout-header", "title": "Checkout header", "area": "header" },
+		{ "name": "header-centered", "title": "Header (centered)", "area": "header" },
+		{ "name": "header-minimal", "title": "Header (minimal)", "area": "header" },
 		{ "name": "footer", "title": "Footer", "area": "footer" },
+		{ "name": "footer-minimal", "title": "Footer (minimal)", "area": "footer" },
 		{ "name": "checkout-footer", "title": "Checkout footer", "area": "footer" },
 		{ "name": "announcement-bar", "title": "Announcement bar", "area": "uncategorized" },
-		{ "name": "post-list", "title": "Post list", "area": "uncategorized" }
+		{ "name": "post-list", "title": "Post list", "area": "uncategorized" },
+		{ "name": "mega-menu-shop", "title": "Shop mega menu", "area": "wub-mega-menu" }
 	]
 }

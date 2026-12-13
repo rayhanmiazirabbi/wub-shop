@@ -1,0 +1,82 @@
+{
+	"slug": "grocery",
+	"title": "Grocery",
+	"description": "A compact layout for large catalogues: minimal header, list view and a benefits bar.",
+	"options": {
+		"header": {
+			"variant": "minimal"
+		},
+		"shop": {
+			"view": "list",
+			"pagination": "numbered"
+		}
+	},
+	"categories": [
+		"Fruit and vegetables",
+		"Dairy",
+		"Bakery",
+		"Pantry"
+	],
+	"pages": [
+		{
+			"key": "home",
+			"title": "Home",
+			"front": true,
+			"patterns": [
+				"wub-shop/hero",
+				"wub-shop/category-grid",
+				"wub-shop/usp-bar",
+				"wub-shop/featured-products"
+			]
+		},
+		{
+			"key": "about",
+			"title": "About us",
+			"patterns": [
+				"wub-shop/page-about"
+			]
+		},
+		{
+			"key": "contact",
+			"title": "Contact",
+			"patterns": [
+				"wub-shop/page-contact"
+			]
+		},
+		{
+			"key": "faq",
+			"title": "FAQ",
+			"patterns": [
+				"wub-shop/page-faq"
+			]
+		},
+		{
+			"key": "shipping-returns",
+			"title": "Shipping and returns",
+			"patterns": [
+				"wub-shop/page-shipping-returns"
+			]
+		},
+		{
+			"key": "track-order",
+			"title": "Track your order",
+			"patterns": [
+				"wub-shop/page-track-order"
+			]
+		},
+		{
+			"key": "privacy",
+			"title": "Privacy policy",
+			"patterns": [
+				"wub-shop/page-legal"
+			]
+		},
+		{
+			"key": "terms",
+			"title": "Terms and conditions",
+			"patterns": [
+				"wub-shop/page-legal"
+			]
+		}
+	]
+}

@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+	"version": 3,
+	"title": "Sand",
+	"settings": {
+		"color": {
+			"palette": [
+				{ "slug": "base", "name": "Base", "color": "#fbf8f3" },
+				{ "slug": "base-2", "name": "Base 2", "color": "#f1ebe0" },
+				{ "slug": "contrast", "name": "Contrast", "color": "#2a2118" },
+				{ "slug": "contrast-2", "name": "Contrast 2", "color": "#5c5144" },
+				{ "slug": "border", "name": "Border", "color": "#e0d6c5" },
+				{ "slug": "border-strong", "name": "Border strong", "color": "#85796a" },
+				{ "slug": "accent", "name": "Accent", "color": "#9a3412" },
+				{ "slug": "accent-hover", "name": "Accent hover", "color": "#7c2a0e" },
+				{ "slug": "on-accent", "name": "On accent", "color": "#ffffff" },
+				{ "slug": "sale", "name": "Sale", "color": "#b42318" },
+				{ "slug": "success", "name": "Success", "color": "#1b6e3a" },
+				{ "slug": "warning", "name": "Warning", "color": "#8a4b00" }
+			]
+		}
+	}
+}

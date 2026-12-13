@@ -1,0 +1,12 @@
+/* Blog grid layout (theme option Blog > Layout). Lists keep the default single column. */
+.wub-blog-grid .wp-block-post-template {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+	gap: var(--wp--preset--spacing--50);
+	padding: 0;
+	list-style: none;
+}
+
+.wub-blog-grid .wp-block-post-template > li {
+	margin: 0;
+}
