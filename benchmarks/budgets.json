@@ -1,7 +1,15 @@
 {
-	"$comment": "Initial theme payload budgets from docs/plan/02-performance.md. Measured over assets/build until the asset manager separates initial from on-demand bundles.",
-	"initialGzipKb": {
+	"$comment": "Gzip payload budgets from docs/plan/02-performance.md, checked by bin/check-size.mjs. storefrontGzipKb caps the sum of every front-end CSS/JS file outside assets/css/blocks/ (an upper bound: no single page loads all of them). Per-block stylesheets load only on pages that render that block, so each is capped on its own by blockCssMaxGzipKb. adminOnlyEntries are build entries that load only in wp-admin or the editor and are excluded; a new entry missing from this list is counted, so the check fails safe. Per-page measurement belongs to Lighthouse (benchmarks/lighthouserc.json).",
+	"storefrontGzipKb": {
 		"css": 25,
 		"js": 30
-	}
+	},
+	"blockCssMaxGzipKb": 4,
+	"adminOnlyEntries": [
+		"admin-options",
+		"commerce-editor",
+		"mega-menu-editor",
+		"slider-editor",
+		"visibility-editor"
+	]
 }
