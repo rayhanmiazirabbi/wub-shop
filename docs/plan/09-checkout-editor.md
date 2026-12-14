@@ -70,3 +70,17 @@ Built on WooCommerce **Additional Checkout Fields API** (`woocommerce_register_a
 - No added JS on checkout beyond enabled module (budget: ≤ 5 KB for multistep).
 - axe: zero violations on each preset; keyboard-only checkout succeeds.
 - Disabling the editor module restores stock WooCommerce checkout with no leftover fields or errors.
+
+## Implementation status (field editor)
+
+Built in the engine plugin, module `checkout-editor` (`src/Modules/CheckoutEditor/`), screen **WooCommerce → Checkout Editor**:
+
+- Core fields: every field, email included, can be hidden, optional or required (country: hidden or required). Address fields reorder by drag or arrows and take label and placeholder overrides. Applied through the country locale for every country the store sells or ships to, plus the block's `defaultFields`, so the Checkout block and server validation agree.
+  - Email hidden or optional: WooCommerce always requires an email, so a reserved `no-email@checkout.invalid` placeholder passes validation and is removed before payment; the order stores no email and sends no customer emails. Signed-in shoppers use their account email. Not with account creation at checkout.
+  - Country hidden: the block always renders the country select, so it is hidden with one inline style line on checkout, and the cart, checkout and order are forced to the store base country.
+- Country rules: per-country hidden / optional / required for any field that allows it (replaces the old postcode-optional list; old settings migrate automatically).
+- Custom fields (up to 20) via the Additional Checkout Fields API: text, dropdown, checkbox, date. Text pattern, min/max length and custom error message (checked again on the server), checkbox error message, date earliest/latest as days from today, show-on-confirmation toggle.
+- Conditions: show or require a field only when the country, shipping method, payment method, cart products, needs-shipping, local pickup or minimum total match. They become WooCommerce JSON-schema rules, checked live in the browser and again when the order is placed.
+- Order notes on/off, terms text with `[terms]` / `[privacy]` links, terms checkbox on/off (block and classic).
+- Presets (phone first, minimal, B2B) applied as drafts, JSON export/import, reset, live preview, unsaved-change guard, compatibility notices (classic checkout page, plugins not declared Checkout-block compatible).
+- Not built: radio and textarea types (WooCommerce's API has no such types yet), conditions by customer role (not in the checkout document object), delivery time slots.

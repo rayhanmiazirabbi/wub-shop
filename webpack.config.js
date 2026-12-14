@@ -35,6 +35,7 @@ async function moduleEntries() {
 		'account-tabs': path.resolve( __dirname, 'src/js/account-tabs.mjs' ),
 		'search-modal': path.resolve( __dirname, 'src/js/search-modal.mjs' ),
 		'product-qty': path.resolve( __dirname, 'src/js/product-qty.mjs' ),
+		'product-qa': path.resolve( __dirname, 'src/js/product-qa.mjs' ),
 		'price-trim': path.resolve( __dirname, 'src/js/price-trim.mjs' ),
 		'variation-guard': path.resolve(
 			__dirname,

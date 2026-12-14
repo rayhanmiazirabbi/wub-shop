@@ -1,0 +1,131 @@
+/* Product questions stay readable while the form opens over the page. */
+.single-product .wub-qa {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	align-items: center;
+	gap: 0.5rem 1rem;
+	padding: clamp(1rem, 3vw, 2rem);
+	border-radius: 1rem;
+	background: var(--wp--preset--color--base-2);
+	overflow-wrap: anywhere;
+}
+
+.wub-qa .wub-qa__title,
+.wub-qa .wub-qa__list {
+	margin: 0;
+}
+
+.wub-qa .wub-qa__list {
+	grid-column: 1 / -1;
+}
+
+.wub-qa .wub-qa__list:has(.wub-qa__empty) {
+	grid-column: 1;
+	color: var(--wp--preset--color--contrast-2);
+}
+
+.wub-qa__ask {
+	grid-area: 1 / 2;
+}
+
+.wub-qa__list:has(.wub-qa__empty) + .wub-qa__ask {
+	grid-row: 1 / 3;
+}
+
+.wub-qa :is(.wub-qa__ask, .wub-qa__submit) {
+	border: none;
+	border-radius: 99px;
+	background: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--on-accent);
+	font: inherit;
+	font-weight: 600;
+	padding: 0.8rem 1.4rem;
+	cursor: pointer;
+}
+
+.wub-qa :is(.wub-qa__ask, .wub-qa__submit):hover {
+	background: var(--wp--preset--color--accent-hover);
+}
+
+.wub-qa__dialog {
+	box-sizing: border-box;
+	inline-size: min(32rem, 92vw);
+	max-block-size: 90dvh;
+	padding: clamp(1.25rem, 4vw, 2rem);
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: 1rem;
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	box-shadow: 0 24px 60px rgb(47 53 36 / 24%);
+	overscroll-behavior: contain;
+}
+
+.wub-qa__dialog::backdrop {
+	background: rgb(28 32 22 / 45%);
+	backdrop-filter: blur(4px);
+}
+
+.wub-qa__dialog h2 {
+	margin: 0 0 1.5rem;
+	padding-inline-end: 3rem;
+}
+
+.wub-qa__close {
+	position: absolute;
+	inset-block-start: 1rem;
+	inset-inline-end: 1rem;
+	border: none;
+	border-radius: 50%;
+	inline-size: 2.5rem;
+	block-size: 2.5rem;
+	background: var(--wp--preset--color--base-2);
+	color: inherit;
+	font-size: 1.5rem;
+	cursor: pointer;
+}
+
+.wub-qa__dialog .wub-qa__form {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1rem;
+}
+
+.wub-qa__dialog .wub-qa__label {
+	font-weight: 600;
+}
+
+.wub-qa__dialog .wub-qa__label :is(input, textarea) {
+	box-sizing: border-box;
+	inline-size: 100%;
+	border: 1px solid var(--wp--preset--color--border-strong);
+	border-radius: 0.6rem;
+	background: inherit;
+	color: inherit;
+	font: 400 1rem/1.5 var(--wp--preset--font-family--body, sans-serif);
+	padding: 0.65rem 0.85rem;
+}
+
+.wub-qa__dialog .wub-qa__submit {
+	justify-self: stretch;
+}
+
+.wub-qa__dialog .wub-qa__submit:disabled {
+	opacity: 0.65;
+	cursor: default;
+}
+
+.wub-qa__status:empty {
+	display: none;
+}
+
+@media (max-width: 600px) {
+
+	.single-product .wub-qa {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.wub-qa__ask {
+		margin-block-start: 0.75rem;
+	}
+}

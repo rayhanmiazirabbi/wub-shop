@@ -39,6 +39,15 @@ final class Storefront {
 		Theme::instance()->assets()->add_module( '@wub-shop/video-facade', 'video-facade' );
 		Theme::instance()->assets()->add_module( '@wub-shop/account-tabs', 'account-tabs', static fn(): bool => is_account_page() && ( is_user_logged_in() || 'yes' === get_option( 'woocommerce_enable_myaccount_registration' ) ) );
 		Theme::instance()->assets()->add_module( '@wub-shop/product-qty', 'product-qty', static fn(): bool => is_product() );
+		Theme::instance()->assets()->add_module( '@wub-shop/product-qa', 'product-qa', static fn(): bool => is_product() );
+		add_filter(
+			'script_module_data_@wub-shop/product-qa',
+			static fn(): array => array(
+				'ask'    => __( 'Ask a question', 'wub-shop' ),
+				'close'  => __( 'Close', 'wub-shop' ),
+				'submit' => __( 'Submit question', 'wub-shop' ),
+			)
+		);
 		Theme::instance()->assets()->add_module( '@wub-shop/variation-guard', 'variation-guard', static fn(): bool => is_product() );
 		add_filter( 'script_module_data_@wub-shop/variation-guard', array( $this, 'variation_guard_strings' ) );
 		add_filter( 'script_module_data_@wub-shop/product-qty', array( $this, 'product_qty_strings' ) );
@@ -128,10 +137,15 @@ final class Storefront {
 		echo '</div>';
 	}
 
-	/** Load the account/legacy-checkout stylesheet only on those routes. */
+	/** Load storefront styles by route. */
 	public function enqueue(): void {
 		$rows = 'assets/css/product-rows.css';
 		wp_enqueue_style( 'wub-shop-product-rows', get_theme_file_uri( $rows ), array(), (string) filemtime( get_theme_file_path( $rows ) ) );
+
+		if ( is_product() ) {
+			$file = 'assets/css/product-qa.css';
+			wp_enqueue_style( 'wub-shop-product-qa', get_theme_file_uri( $file ), array(), (string) filemtime( get_theme_file_path( $file ) ) );
+		}
 
 		if ( is_account_page() || is_cart() || is_checkout() ) {
 			$file = 'assets/css/commerce-pages.css';
