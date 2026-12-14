@@ -30,3 +30,23 @@
 	align-items: center;
 	gap: 1rem;
 }
+
+.wub-options__image img {
+	display: block;
+	max-inline-size: 20rem;
+	max-block-size: 12rem;
+	margin-block-end: 0.5rem;
+	border-radius: 4px;
+	object-fit: contain;
+}
+
+.wub-options__image-label {
+	margin: 0 0 0.5rem;
+	font-size: 11px;
+	font-weight: 500;
+	text-transform: uppercase;
+}
+
+.wub-options__image .wub-options__actions {
+	margin-block-end: 0;
+}

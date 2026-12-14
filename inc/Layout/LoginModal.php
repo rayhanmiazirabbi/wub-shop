@@ -84,7 +84,7 @@ final class LoginModal {
 	 *
 	 * @param mixed $value Stored option value.
 	 */
-	public function allow_registration( $value ) {
+	public function allow_registration( $value ): string {
 		unset( $value );
 		return 'yes';
 	}

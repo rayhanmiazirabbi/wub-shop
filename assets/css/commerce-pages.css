@@ -255,13 +255,13 @@
 	cursor: pointer;
 }
 
-.wub-qty__button:hover:not(:disabled) {
-	background: var(--wp--preset--color--base-2);
-}
-
 .wub-qty__button:disabled {
 	opacity: 0.35;
 	cursor: default;
+}
+
+.wub-qty__button:hover:not(:disabled) {
+	background: var(--wp--preset--color--base-2);
 }
 
 .wub-qty__value {
@@ -415,17 +415,17 @@
 	cursor: pointer;
 }
 
-.wub-addons__add:hover:not(:disabled) {
-	background: var(--wp--preset--color--accent);
-	border-color: var(--wp--preset--color--accent);
-	color: var(--wp--preset--color--on-accent);
-}
-
 .wub-addons__add:disabled {
 	border-color: var(--wp--preset--color--border);
 	background: transparent;
 	color: var(--wp--preset--color--contrast-2);
 	cursor: default;
+}
+
+.wub-addons__add:hover:not(:disabled) {
+	background: var(--wp--preset--color--accent);
+	border-color: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--on-accent);
 }
 
 /* Empty states: cart page, account with no orders, no products. */

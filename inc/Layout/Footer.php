@@ -178,7 +178,7 @@ final class Footer {
 			if ( '' === $url || isset( $seen[ $url ] ) ) {
 				continue;
 			}
-			$seen[ $url ] = true;
+			$seen[ $url ]  = true;
 			$links[ $key ] = $url;
 		}
 		return $links;
@@ -187,8 +187,8 @@ final class Footer {
 	/**
 	 * URL of the first existing published page for a key.
 	 *
-	 * @param string       $key   Link key.
-	 * @param list<string> $slugs Candidate slugs.
+	 * @param string   $key   Link key.
+	 * @param string[] $slugs Candidate slugs.
 	 */
 	private static function page_url( string $key, array $slugs ): string {
 		if ( 'privacy' === $key && function_exists( 'get_privacy_policy_url' ) ) {
@@ -244,7 +244,7 @@ final class Footer {
 		);
 		$notice  = $notices[ $state ] ?? '';
 
-// One line, no newlines: template parts run wpautop() over shortcode output.
+		// One line, no newlines: template parts run wpautop() over shortcode output.
 		return '<form class="wub-footer-newsletter" id="wub-newsletter" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">'
 			. '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '">'
 			. wp_nonce_field( self::ACTION, '_wub_nonce', false, false )
@@ -321,7 +321,7 @@ final class Footer {
 	 */
 	public static function payment_labels(): array {
 		$labels = array();
-		if ( function_exists( 'WC' ) && WC() && WC()->payment_gateways() ) {
+		if ( function_exists( 'WC' ) ) {
 			foreach ( WC()->payment_gateways()->payment_gateways() as $gateway ) {
 				if ( 'yes' !== $gateway->enabled ) {
 					continue;
@@ -370,7 +370,9 @@ final class Footer {
 			$html .= '</ul>';
 		}
 
-		$html .= '<a class="wub-footer-top" href="#top">' . wub_shop_icon( 'arrow-up', array( 'size' => 16 ) ) . esc_html__( 'Back to top', 'wub-shop' ) . '</a>';
+		if ( \WubShop\Core\Options::get( 'general.back_to_top' ) ) {
+			$html .= '<a class="wub-footer-top" href="#top">' . wub_shop_icon( 'arrow-up', array( 'size' => 16 ) ) . esc_html__( 'Back to top', 'wub-shop' ) . '</a>';
+		}
 		return $html . '</div>';
 	}
 }

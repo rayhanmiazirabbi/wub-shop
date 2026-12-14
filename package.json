@@ -10,6 +10,7 @@
 	},
 	"scripts": {
 		"build": "wp-scripts build --experimental-modules --webpack-src-dir=src/js --output-path=assets/build",
+		"dist": "node bin/build-dist.mjs",
 		"start": "wp-scripts start --experimental-modules --webpack-src-dir=src/js --output-path=assets/build",
 		"lint:js": "wp-scripts lint-js .",
 		"lint:css": "wp-scripts lint-style \"src/**/*.css\" \"blocks/**/*.css\" --allow-empty-input",

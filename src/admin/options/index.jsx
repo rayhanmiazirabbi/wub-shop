@@ -14,6 +14,7 @@ import {
 	TabPanel,
 	ToggleControl,
 	SelectControl,
+	TextareaControl,
 	TextControl,
 } from '@wordpress/components';
 import { createRoot, useEffect, useState } from '@wordpress/element';
@@ -70,6 +71,28 @@ const GROUPS = [
 						value: 'system',
 						label: __( 'Follow system', 'wub-shop' ),
 					},
+				],
+			},
+			{
+				key: 'back_to_top',
+				type: 'toggle',
+				label: __( 'Back to top link in the footer', 'wub-shop' ),
+			},
+			{
+				key: 'breadcrumbs',
+				type: 'select',
+				label: __( 'Breadcrumbs', 'wub-shop' ),
+				help: __(
+					'Automatic uses Yoast SEO or Rank Math breadcrumbs when that plugin has them switched on, so the trail matches its schema. Otherwise WooCommerce breadcrumbs show.',
+					'wub-shop'
+				),
+				options: [
+					{ value: 'auto', label: __( 'Automatic', 'wub-shop' ) },
+					{
+						value: 'woocommerce',
+						label: __( 'Always WooCommerce', 'wub-shop' ),
+					},
+					{ value: 'off', label: __( 'Hidden', 'wub-shop' ) },
 				],
 			},
 		],
@@ -225,6 +248,83 @@ const GROUPS = [
 					{ value: 'frosted', label: __( 'Frosted', 'wub-shop' ) },
 				],
 			},
+			{
+				key: 'hover_image',
+				type: 'toggle',
+				label: __( 'Show second gallery image on hover', 'wub-shop' ),
+				help: __(
+					'Product cards swap to the first extra gallery image on hover. Loads only on mouse-capable devices, and only for products with a gallery.',
+					'wub-shop'
+				),
+			},
+			{
+				key: 'columns',
+				type: 'number',
+				label: __( 'Catalogue columns (desktop)', 'wub-shop' ),
+				help: __(
+					'Tablets show up to three, phones use the setting below.',
+					'wub-shop'
+				),
+				min: 2,
+				max: 6,
+			},
+			{
+				key: 'columns_mobile',
+				type: 'select',
+				label: __( 'Catalogue columns (phones)', 'wub-shop' ),
+				options: [
+					{ value: '1', label: __( 'One', 'wub-shop' ) },
+					{ value: '2', label: __( 'Two', 'wub-shop' ) },
+				],
+			},
+			{
+				key: 'per_page',
+				type: 'number',
+				label: __( 'Products per page', 'wub-shop' ),
+				min: 4,
+				max: 60,
+			},
+			{
+				key: 'sale_format',
+				type: 'select',
+				label: __( 'Sale savings', 'wub-shop' ),
+				help: __(
+					'How the saving under a sale price reads. Percent and amount are worked out from the real regular and sale prices.',
+					'wub-shop'
+				),
+				options: [
+					{
+						value: 'both',
+						label: __( 'Amount and percent', 'wub-shop' ),
+					},
+					{ value: 'percent', label: __( 'Percent', 'wub-shop' ) },
+					{ value: 'amount', label: __( 'Amount', 'wub-shop' ) },
+					{ value: 'off', label: __( 'Hidden', 'wub-shop' ) },
+				],
+			},
+			{
+				key: 'new_badge_days',
+				type: 'number',
+				label: __(
+					'“New” badge for products added within (days)',
+					'wub-shop'
+				),
+				help: __(
+					'Uses each product’s publish date. 0 turns the badge off.',
+					'wub-shop'
+				),
+				min: 0,
+				max: 90,
+			},
+			{
+				key: 'show_rating',
+				type: 'toggle',
+				label: __( 'Show star rating on product cards', 'wub-shop' ),
+				help: __(
+					'Only products with at least one rating show stars.',
+					'wub-shop'
+				),
+			},
 		],
 	},
 	{
@@ -250,6 +350,186 @@ const GROUPS = [
 						label: __( 'Beside the main image', 'wub-shop' ),
 					},
 				],
+			},
+			{
+				key: 'share',
+				type: 'toggle',
+				label: __( 'Share button', 'wub-shop' ),
+				help: __(
+					'Opens the device share sheet where supported, otherwise a menu of share links and Copy link. No third-party scripts.',
+					'wub-shop'
+				),
+			},
+			{
+				key: 'trust_shipping',
+				type: 'text',
+				label: __( 'Trust row: shipping', 'wub-shop' ),
+				help: __(
+					'Shown under Add to cart and Place order, e.g. “Free delivery over 2000৳”. Write only what your store really offers. Leave all three empty to hide the row.',
+					'wub-shop'
+				),
+			},
+			{
+				key: 'trust_returns',
+				type: 'text',
+				label: __( 'Trust row: returns', 'wub-shop' ),
+			},
+			{
+				key: 'trust_guarantee',
+				type: 'text',
+				label: __( 'Trust row: guarantee', 'wub-shop' ),
+			},
+		],
+	},
+	{
+		name: 'popup',
+		title: __( 'Popup banner', 'wub-shop' ),
+		fields: [
+			{
+				key: 'enabled',
+				type: 'toggle',
+				label: __( 'Show popup banner', 'wub-shop' ),
+				help: __(
+					'Never shown on cart, checkout or account pages. Editing the content shows it again to visitors who closed the previous one.',
+					'wub-shop'
+				),
+			},
+			{
+				key: 'image',
+				type: 'image',
+				label: __( 'Banner image', 'wub-shop' ),
+			},
+			{
+				key: 'heading',
+				type: 'text',
+				label: __( 'Heading', 'wub-shop' ),
+			},
+			{
+				key: 'text',
+				type: 'textarea',
+				label: __( 'Text', 'wub-shop' ),
+			},
+			{
+				key: 'button',
+				type: 'text',
+				label: __( 'Button label', 'wub-shop' ),
+			},
+			{
+				key: 'link',
+				type: 'url',
+				label: __( 'Button link', 'wub-shop' ),
+				help: __(
+					'Full URL or a path such as /shop/. Without a button label, the image becomes the link.',
+					'wub-shop'
+				),
+			},
+			{
+				key: 'trigger',
+				type: 'select',
+				label: __( 'Open', 'wub-shop' ),
+				options: [
+					{
+						value: 'delay',
+						label: __( 'After a delay', 'wub-shop' ),
+					},
+					{
+						value: 'exit',
+						label: __(
+							'On exit intent (delay on touch devices)',
+							'wub-shop'
+						),
+					},
+				],
+			},
+			{
+				key: 'delay',
+				type: 'number',
+				label: __( 'Delay (seconds)', 'wub-shop' ),
+				min: 0,
+				max: 120,
+			},
+			{
+				key: 'frequency',
+				type: 'number',
+				label: __( 'Show again after (days)', 'wub-shop' ),
+				help: __(
+					'After a visitor closes it. 0 shows it again in their next browser session.',
+					'wub-shop'
+				),
+				min: 0,
+				max: 365,
+			},
+			{
+				key: 'pages',
+				type: 'select',
+				label: __( 'Show on', 'wub-shop' ),
+				options: [
+					{ value: 'all', label: __( 'All pages', 'wub-shop' ) },
+					{
+						value: 'front',
+						label: __( 'Front page only', 'wub-shop' ),
+					},
+					{
+						value: 'shop',
+						label: __( 'Shop and product pages', 'wub-shop' ),
+					},
+				],
+			},
+		],
+	},
+	{
+		name: 'social_proof',
+		title: __( 'Recent sales', 'wub-shop' ),
+		fields: [
+			{
+				key: 'recent_sales',
+				type: 'toggle',
+				label: __( 'Show “someone just bought” notices', 'wub-shop' ),
+				help: __(
+					'Uses real processing and completed orders only, with their real time. Never shows customer names. Nothing appears when there are no recent orders.',
+					'wub-shop'
+				),
+			},
+			{
+				key: 'days',
+				type: 'number',
+				label: __( 'Include orders from the last (days)', 'wub-shop' ),
+				min: 1,
+				max: 30,
+			},
+			{
+				key: 'limit',
+				type: 'number',
+				label: __( 'Maximum notices', 'wub-shop' ),
+				help: __(
+					'Each purchase is shown once per visitor session.',
+					'wub-shop'
+				),
+				min: 1,
+				max: 20,
+			},
+			{
+				key: 'location',
+				type: 'toggle',
+				label: __( 'Show the buyer’s city', 'wub-shop' ),
+				help: __(
+					'From the billing address. Mention this in your privacy policy.',
+					'wub-shop'
+				),
+			},
+			{
+				key: 'delay',
+				type: 'number',
+				label: __( 'First notice after (seconds)', 'wub-shop' ),
+				min: 0,
+				max: 120,
+			},
+			{
+				key: 'interval',
+				type: 'number',
+				label: __( 'Gap between notices (seconds)', 'wub-shop' ),
+				min: 5,
+				max: 300,
 			},
 		],
 	},
@@ -332,6 +612,15 @@ const GROUPS = [
 				label: __( 'Add-on product category', 'wub-shop' ),
 				help: __(
 					'Category slug or ID. Its newest in-stock products fill the slider after the products above.',
+					'wub-shop'
+				),
+			},
+			{
+				key: 'trust_badges',
+				type: 'toggle',
+				label: __( 'Trust badges under Place order', 'wub-shop' ),
+				help: __(
+					'Lists your enabled payment methods, the trust row text, and “Secure checkout” when the site uses HTTPS.',
 					'wub-shop'
 				),
 			},
@@ -458,13 +747,111 @@ const GROUPS = [
 				type: 'toggle',
 				label: __( 'Preload primary font', 'wub-shop' ),
 			},
+			{
+				key: 'blur_placeholder',
+				type: 'toggle',
+				label: __( 'Blurred placeholders for lazy images', 'wub-shop' ),
+				help: __(
+					'Lazy-loaded images show a tiny blurred preview until they load. Previews are built on upload, and for older images a few per page view.',
+					'wub-shop'
+				),
+			},
+			{
+				key: 'remove_jquery_migrate',
+				type: 'toggle',
+				label: __( 'Remove jQuery Migrate', 'wub-shop' ),
+				help: __(
+					'Saves a script on pages that load jQuery. Old plugins may rely on it: check your shop, product, cart and checkout pages after switching it on.',
+					'wub-shop'
+				),
+			},
+			{
+				key: 'block_remote_fonts',
+				type: 'toggle',
+				label: __( 'Block remote font requests', 'wub-shop' ),
+				help: __(
+					'Stops plugins loading fonts from Google Fonts, Bunny, Typekit and similar hosts. The theme’s own fonts are self-hosted and unaffected.',
+					'wub-shop'
+				),
+			},
 		],
 	},
 ];
 
 const TEXT_TYPES = [ 'tel', 'text', 'url', 'email' ];
 
+function ImageField( { field, value, onChange } ) {
+	const [ url, setUrl ] = useState( '' );
+
+	useEffect( () => {
+		if ( ! value ) {
+			setUrl( '' );
+			return;
+		}
+		apiFetch( { path: `/wp/v2/media/${ value }?_fields=source_url` } )
+			.then( ( media ) => setUrl( media?.source_url ?? '' ) )
+			.catch( () => setUrl( '' ) );
+	}, [ value ] );
+
+	const choose = () => {
+		const frame = window.wp?.media?.( {
+			title: field.label,
+			library: { type: 'image' },
+			multiple: false,
+		} );
+		if ( ! frame ) {
+			return;
+		}
+		frame.on( 'select', () => {
+			const picked = frame.state().get( 'selection' ).first()?.toJSON();
+			if ( picked?.id ) {
+				onChange( picked.id );
+			}
+		} );
+		frame.open();
+	};
+
+	return (
+		<div className="wub-options__image">
+			<p className="wub-options__image-label">{ field.label }</p>
+			{ url && <img src={ url } alt="" /> }
+			<div className="wub-options__actions">
+				<Button variant="secondary" onClick={ choose }>
+					{ value
+						? __( 'Replace image', 'wub-shop' )
+						: __( 'Choose image', 'wub-shop' ) }
+				</Button>
+				{ !! value && (
+					<Button
+						variant="tertiary"
+						isDestructive
+						onClick={ () => onChange( 0 ) }
+					>
+						{ __( 'Remove', 'wub-shop' ) }
+					</Button>
+				) }
+			</div>
+		</div>
+	);
+}
+
 function Field( { field, value, onChange } ) {
+	if ( field.type === 'image' ) {
+		return (
+			<ImageField field={ field } value={ value } onChange={ onChange } />
+		);
+	}
+	if ( field.type === 'textarea' ) {
+		return (
+			<TextareaControl
+				__nextHasNoMarginBottom
+				label={ field.label }
+				help={ field.help }
+				value={ value }
+				onChange={ onChange }
+			/>
+		);
+	}
 	if ( field.type === 'toggle' ) {
 		return (
 			<ToggleControl

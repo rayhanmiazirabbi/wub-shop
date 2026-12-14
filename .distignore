@@ -1,0 +1,50 @@
+# Files left out of the distributable theme zip (bin/build-dist.mjs).
+# Patterns: leading "/" anchors to the theme root, trailing "/" matches a
+# directory and everything in it, "*" matches within one path segment.
+# Only git-tracked files plus assets/build/ (and vendor/ when the theme has
+# runtime Composer dependencies) are considered in the first place.
+
+# Development docs and agent notes
+/docs/
+/PLAN.md
+/CLAUDE.md
+/CHANGELOG.md
+
+# Sources and tooling
+/src/
+/bin/
+/tests/
+/benchmarks/
+/node_modules/
+/.github/
+/.claude/
+/dist/
+/coverage/
+/test-results/
+/playwright-report/
+
+# Config files
+/.editorconfig
+/.gitattributes
+/.gitignore
+/.distignore
+/.stylelintrc.json
+/composer.json
+/composer.lock
+/package.json
+/package-lock.json
+/eslint.config.cjs
+/phpcs.xml.dist
+/phpstan.neon.dist
+/phpunit.xml.dist
+/playwright.config.js
+/webpack.config.js
+/tsconfig*.json
+
+# Never ship
+.env
+.env.*
+*.map
+*.log
+.DS_Store
+Thumbs.db

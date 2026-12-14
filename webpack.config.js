@@ -33,11 +33,26 @@ async function moduleEntries() {
 		'product-tabs': path.resolve( __dirname, 'src/js/product-tabs.mjs' ),
 		promo: path.resolve( __dirname, 'src/js/promo.mjs' ),
 		'card-cart': path.resolve( __dirname, 'src/js/card-cart.mjs' ),
+		'catalogue-busy': path.resolve(
+			__dirname,
+			'src/js/catalogue-busy.mjs'
+		),
 		'account-tabs': path.resolve( __dirname, 'src/js/account-tabs.mjs' ),
 		'search-modal': path.resolve( __dirname, 'src/js/search-modal.mjs' ),
 		'product-qty': path.resolve( __dirname, 'src/js/product-qty.mjs' ),
 		'product-qa': path.resolve( __dirname, 'src/js/product-qa.mjs' ),
 		'price-trim': path.resolve( __dirname, 'src/js/price-trim.mjs' ),
+		popup: path.resolve( __dirname, 'src/js/popup.mjs' ),
+		'recent-sales': path.resolve( __dirname, 'src/js/recent-sales.mjs' ),
+		'product-share': path.resolve( __dirname, 'src/js/product-share.mjs' ),
+		'checkout-trust': path.resolve(
+			__dirname,
+			'src/js/checkout-trust.mjs'
+		),
+		'blur-placeholder': path.resolve(
+			__dirname,
+			'src/js/blur-placeholder.mjs'
+		),
 		'variation-guard': path.resolve(
 			__dirname,
 			'src/js/variation-guard.mjs'

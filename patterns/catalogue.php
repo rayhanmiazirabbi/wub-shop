@@ -7,7 +7,9 @@
  * @package WubShop
  */
 
-$wub_shop_view = \WubShop\WooCommerce\Storefront::catalogue_view();
+$wub_shop_view     = \WubShop\WooCommerce\Storefront::catalogue_view();
+$wub_shop_columns  = (int) \WubShop\Core\Options::get( 'shop.columns' );
+$wub_shop_per_page = (int) \WubShop\Core\Options::get( 'shop.per_page' );
 ?>
 <!-- wp:group {"align":"wide","className":"wub-catalogue-layout","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide wub-catalogue-layout">
@@ -79,7 +81,7 @@ $wub_shop_view = \WubShop\WooCommerce\Storefront::catalogue_view();
 		<!-- wp:heading {"className":"screen-reader-text"} -->
 		<h2 class="wp-block-heading screen-reader-text"><?php esc_html_e( 'Products', 'wub-shop' ); ?></h2>
 		<!-- /wp:heading -->
-		<!-- wp:woocommerce/product-collection {"queryId":0,"query":{"inherit":true,"postType":"product","perPage":12,"isProductCollectionBlock":true,"woocommerceStockStatus":["instock","outofstock","onbackorder"]},"displayLayout":{"type":"flex","columns":4,"shrinkColumns":true},"queryContextIncludes":["collection"],"tagName":"div"} -->
+		<!-- wp:woocommerce/product-collection {"queryId":0,"query":{"inherit":true,"postType":"product","perPage":<?php echo (int) $wub_shop_per_page; ?>,"isProductCollectionBlock":true,"woocommerceStockStatus":["instock","outofstock","onbackorder"]},"displayLayout":{"type":"flex","columns":<?php echo (int) $wub_shop_columns; ?>,"shrinkColumns":true},"queryContextIncludes":["collection"],"tagName":"div"} -->
 		<div class="wp-block-woocommerce-product-collection">
 			<!-- wp:woocommerce/product-template -->
 			<!-- wp:woocommerce/product-image {"imageSizing":"thumbnail","isDescendentOfQueryLoop":true,"aspectRatio":"1","className":"wub-catalogue-image"} /-->

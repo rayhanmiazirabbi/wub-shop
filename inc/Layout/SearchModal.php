@@ -104,11 +104,11 @@ final class SearchModal {
 			'placeholder' => wc_placeholder_img_src( 'woocommerce_thumbnail' ),
 			'chips'       => $chips,
 			'i18n'        => array(
-				'products'  => __( 'Products', 'wub-shop' ),
-				'viewAll'   => __( 'View all', 'wub-shop' ),
-				'clear'     => __( 'Clear', 'wub-shop' ),
-				'noResults' => __( 'No matching products found.', 'wub-shop' ),
-				'loading'   => __( 'Searching…', 'wub-shop' ),
+				'products'    => __( 'Products', 'wub-shop' ),
+				'viewAll'     => __( 'View all', 'wub-shop' ),
+				'clear'       => __( 'Clear', 'wub-shop' ),
+				'noResults'   => __( 'No matching products found.', 'wub-shop' ),
+				'loading'     => __( 'Searching…', 'wub-shop' ),
 				/* translators: %d: number of results. */
 				'resultCount' => __( '%d results available', 'wub-shop' ),
 			),

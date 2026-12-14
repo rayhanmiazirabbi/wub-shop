@@ -370,8 +370,9 @@ final class CommerceBlocks {
 			$minor_unit = (int) ( $product['prices']['currency_minor_unit'] ?? 2 );
 			$divisor    = 10 ** $minor_unit;
 			$diff       = ( (float) ( $product['prices']['regular_price'] ?? 0 ) - (float) ( $product['prices']['sale_price'] ?? 0 ) ) / $divisor;
-			if ( $diff > 0 ) {
-				$save_html = sprintf( '<span class="wub-price-save">%s</span>', esc_html( Savings::label( $diff, $percent ) ) );
+			$text       = $diff > 0 ? Savings::formatted( $diff, $percent, (string) \WubShop\Core\Options::get( 'shop.sale_format' ) ) : '';
+			if ( '' !== $text ) {
+				$save_html = sprintf( '<span class="wub-price-save">%s</span>', esc_html( $text ) );
 			}
 		}
 

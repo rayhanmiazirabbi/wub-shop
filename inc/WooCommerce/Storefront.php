@@ -263,7 +263,7 @@ final class Storefront {
 	public function card_image( string $content, array $block, \WP_Block $instance ): string {
 		$is_loop = 'wub-catalogue-image' === ( $block['attrs']['className'] ?? '' ) || ! empty( $block['attrs']['isDescendentOfQueryLoop'] );
 		$content = $this->prioritise_first_cards( $content, $instance );
-		if ( ! $is_loop ) {
+		if ( ! $is_loop || ! Options::get( 'shop.hover_image' ) ) {
 			return $content;
 		}
 		$product = wc_get_product( $instance->context['postId'] ?? 0 );
@@ -307,14 +307,15 @@ final class Storefront {
 		if ( null === $percent || $regular <= $sale ) {
 			return $content;
 		}
-		$badge = ! empty( $block['attrs']['isDescendentOfSingleProductTemplate'] )
+		$format = (string) Options::get( 'shop.sale_format' );
+		$badge  = ! empty( $block['attrs']['isDescendentOfSingleProductTemplate'] ) && in_array( $format, array( 'both', 'percent' ), true )
 			? sprintf( '<span class="wub-price-badge">-%d%%</span>', $percent )
 			: '';
-		$line  = sprintf( '<div class="wub-price-save">%s</div>', esc_html( Savings::label( $regular - $sale, $percent ) ) );
+		$text   = Savings::formatted( $regular - $sale, $percent, $format );
 		if ( '' !== $badge ) {
 			$content = (string) preg_replace( '#(</div>\s*</div>\s*)$#', $badge . '$1', $content, 1 );
 		}
-		return $content . $line;
+		return '' === $text ? $content : $content . sprintf( '<div class="wub-price-save">%s</div>', esc_html( $text ) );
 	}
 
 	/**
@@ -324,7 +325,8 @@ final class Storefront {
 	 */
 	public function gallery_sale_badge( string $content ): string {
 		$product = wc_get_product( get_queried_object_id() );
-		if ( ! $product || ! $product->is_on_sale() ) {
+		// Amount-only or hidden savings keep WooCommerce's own "Sale" badge.
+		if ( ! $product || ! $product->is_on_sale() || ! in_array( Options::get( 'shop.sale_format' ), array( 'both', 'percent' ), true ) ) {
 			return $content;
 		}
 		if ( $product->is_type( 'variable' ) && $product instanceof \WC_Product_Variable ) {
@@ -366,7 +368,14 @@ final class Storefront {
 			return $content;
 		}
 		self::enqueue_video();
-		return $content . ProductVideo::facade( $video, __( 'Play product video', 'wub-shop' ) );
+		// Providers without a public thumbnail use the product's main image as the poster.
+		$poster = '';
+		if ( null === ProductVideo::poster_url( $video ) ) {
+			$product = wc_get_product( get_queried_object_id() );
+			$image   = $product ? wp_get_attachment_image_url( (int) $product->get_image_id(), 'woocommerce_single' ) : false;
+			$poster  = is_string( $image ) ? $image : '';
+		}
+		return $content . ProductVideo::facade( $video, __( 'Play product video', 'wub-shop' ), $poster );
 	}
 
 	/** Shared styles and player for galleries and reels. */
@@ -382,7 +391,7 @@ final class Storefront {
 			array(
 				'id'          => ProductVideo::META_KEY,
 				'label'       => __( 'Product video URL', 'wub-shop' ),
-				'description' => __( 'YouTube or Vimeo link. Shown under the gallery; the player loads only when clicked.', 'wub-shop' ),
+				'description' => __( 'YouTube, Vimeo, TikTok, Instagram, Facebook, Dailymotion, Loom or Streamable link, or a direct .mp4/.webm file URL. Shown under the gallery; the player loads only when clicked.', 'wub-shop' ),
 				'desc_tip'    => true,
 				'type'        => 'url',
 			)

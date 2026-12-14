@@ -71,6 +71,50 @@ final class Savings {
 	}
 
 	/**
+	 * What a savings line shows for the store's sale format.
+	 *
+	 * @param int|null $percent Whole percent saved, or null when under 1%.
+	 * @param string   $format  `both`, `percent`, `amount` or `off`.
+	 * @return array{amount: bool, percent: int|null}|null Null when nothing is shown.
+	 */
+	public static function parts( ?int $percent, string $format ): ?array {
+		return match ( $format ) {
+			'off'     => null,
+			'amount'  => array(
+				'amount'  => true,
+				'percent' => null,
+			),
+			'percent' => null === $percent ? null : array(
+				'amount'  => false,
+				'percent' => $percent,
+			),
+			default   => array(
+				'amount'  => true,
+				'percent' => $percent,
+			),
+		};
+	}
+
+	/**
+	 * Savings line in the store's sale format, or '' when the format hides it.
+	 *
+	 * @param float    $amount  Amount saved.
+	 * @param int|null $percent Whole percent saved.
+	 * @param string   $format  `both`, `percent`, `amount` or `off`.
+	 */
+	public static function formatted( float $amount, ?int $percent, string $format ): string {
+		$parts = self::parts( $percent, $format );
+		if ( null === $parts ) {
+			return '';
+		}
+		if ( ! $parts['amount'] ) {
+			/* translators: %d: percentage saved. */
+			return sprintf( __( 'Save %d%%', 'wub-shop' ), (int) $parts['percent'] );
+		}
+		return self::label( $amount, $parts['percent'] );
+	}
+
+	/**
 	 * Largest saving across variations ("up to N%").
 	 *
 	 * @param array<int|string, mixed> $regular Regular prices keyed by variation ID.

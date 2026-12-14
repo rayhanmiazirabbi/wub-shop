@@ -21,7 +21,9 @@ if ( dialog instanceof window.HTMLDialogElement ) {
 	const viewAllLink = dialog.querySelector( '[data-wub-search-all]' );
 	const liveEl = dialog.querySelector( '[data-wub-search-live]' );
 	const recentEl = dialog.querySelector( '[data-wub-search-recent]' );
-	const recentListEl = dialog.querySelector( '[data-wub-search-recent-list]' );
+	const recentListEl = dialog.querySelector(
+		'[data-wub-search-recent-list]'
+	);
 	const recentClearBtn = dialog.querySelector(
 		'[data-wub-search-recent-clear]'
 	);
@@ -42,16 +44,17 @@ if ( dialog instanceof window.HTMLDialogElement ) {
 			'text/html'
 		).documentElement.textContent || '';
 
-
 	const getRecent = () => {
 		try {
 			const list = JSON.parse(
 				window.localStorage.getItem( RECENT_KEY ) || '[]'
 			);
 			return Array.isArray( list )
-				? list.filter( ( v ) => 'string' === typeof v ).slice( 0, RECENT_MAX )
+				? list
+						.filter( ( v ) => 'string' === typeof v )
+						.slice( 0, RECENT_MAX )
 				: [];
-		} catch ( e ) {
+		} catch {
 			return [];
 		}
 	};
@@ -59,17 +62,22 @@ if ( dialog instanceof window.HTMLDialogElement ) {
 	const setRecent = ( list ) => {
 		try {
 			if ( list.length ) {
-				window.localStorage.setItem( RECENT_KEY, JSON.stringify( list ) );
+				window.localStorage.setItem(
+					RECENT_KEY,
+					JSON.stringify( list )
+				);
 			} else {
 				window.localStorage.removeItem( RECENT_KEY );
 			}
-		} catch ( e ) {
+		} catch {
 			// Storage unavailable (private mode); recent searches are optional.
 		}
 	};
 
 	const saveRecent = ( rawQuery ) => {
-		const query = String( rawQuery || '' ).trim().slice( 0, 80 );
+		const query = String( rawQuery || '' )
+			.trim()
+			.slice( 0, 80 );
 		if ( query.length < 2 ) {
 			return;
 		}
@@ -152,7 +160,9 @@ if ( dialog instanceof window.HTMLDialogElement ) {
 		let m = re.exec( text );
 		while ( m ) {
 			if ( m.index > last ) {
-				el.append( document.createTextNode( text.slice( last, m.index ) ) );
+				el.append(
+					document.createTextNode( text.slice( last, m.index ) )
+				);
 			}
 			const mark = document.createElement( 'mark' );
 			mark.textContent = m[ 0 ];
@@ -289,7 +299,7 @@ if ( dialog instanceof window.HTMLDialogElement ) {
 			? ( i18n.resultCount || '%d results available' ).replace(
 					'%d',
 					String( count )
-			  )
+				)
 			: '';
 
 		if ( query ) {

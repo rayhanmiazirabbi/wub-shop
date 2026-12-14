@@ -65,6 +65,10 @@
 	text-decoration: none;
 }
 
+.wub-blog-list .wp-block-post-title a {
+	text-decoration: none;
+}
+
 .wub-journal-cards .wp-block-post-title a:hover {
 	color: var(--wp--preset--color--accent);
 }
@@ -80,10 +84,6 @@
 	margin-block: 0 var(--wp--preset--spacing--20);
 	font-size: clamp(1.4rem, 2.6vw, 1.8rem);
 	line-height: 1.2;
-}
-
-.wub-blog-list .wp-block-post-title a {
-	text-decoration: none;
 }
 
 .wub-blog-list .wp-block-post-title a:hover {

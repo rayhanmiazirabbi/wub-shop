@@ -67,6 +67,10 @@
 	font-weight: 600;
 }
 
+.wub-login__password input {
+	padding-inline-end: 4.5rem;
+}
+
 .wub-login__body input:is([type="text"], [type="email"], [type="password"]) {
 	inline-size: 100%;
 	box-sizing: border-box;
@@ -96,10 +100,6 @@
 .wub-login__password {
 	position: relative;
 	display: block;
-}
-
-.wub-login__password input {
-	padding-inline-end: 4.5rem;
 }
 
 .wub-login__reveal {

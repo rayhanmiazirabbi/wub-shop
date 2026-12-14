@@ -78,7 +78,7 @@ AI photo / natural-language search is Phase 6, out of scope.
 
 Import Beauty under Theme Options → Tools. Enable the engine Promotions module before import to include the countdown and coupon blocks. If enabled later, insert those patterns manually. Choose a published product with an active scheduled sale and a usable coupon in the respective block controls. Unconfigured promotions stay hidden.
 
-Edit the draft home page before publishing. Add a page heading, choose both banner images and optional mobile crops, populate the gallery, and replace placeholder copy and links. Quick links use populated top-level categories at insertion time. The Video Reel accepts up to twelve YouTube or Vimeo links with optional local posters and product IDs. Visible simple products that are purchasable and in stock also get an add-to-cart action. Use a local poster to avoid a thumbnail request to YouTube.
+Edit the draft home page before publishing. Add a page heading, choose both banner images and optional mobile crops, populate the gallery, and replace placeholder copy and links. Quick links use populated top-level categories at insertion time. The Video Reel accepts up to twelve video links (YouTube, Vimeo, TikTok, Instagram, Facebook, Dailymotion, Loom, Streamable or direct .mp4/.webm files) with optional local posters and product IDs. Visible simple products that are purchasable and in stock also get an add-to-cart action. Use a local poster to avoid a thumbnail request to YouTube.
 
 Brand Logos uses WooCommerce brand thumbnails. Brand logos (manual) and Social gallery use native Gallery blocks. Set the international WhatsApp number in Theme Options → Integrations to enable the chat link.
 

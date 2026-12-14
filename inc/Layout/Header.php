@@ -64,10 +64,10 @@ final class Header {
 		}
 
 		$tags = new \WP_HTML_Tag_Processor( $content );
-		if ( $tags->next_tag( 'li' ) ) {
+		if ( $tags->next_tag( array( 'tag_name' => 'li' ) ) ) {
 			$tags->add_class( 'current-menu-item' );
 		}
-		if ( $tags->next_tag( 'a' ) ) {
+		if ( $tags->next_tag( array( 'tag_name' => 'a' ) ) ) {
 			$tags->set_attribute( 'aria-current', 'page' );
 		}
 		return $tags->get_updated_html();
@@ -84,15 +84,15 @@ final class Header {
 			return is_product_category() && (int) get_queried_object_id() === (int) $attrs['id'];
 		}
 
-		$parts   = wp_parse_url( $url );
-		$shop    = (string) wp_parse_url( (string) wc_get_page_permalink( 'shop' ), PHP_URL_PATH );
-		$path    = untrailingslashit( (string) ( $parts['path'] ?? '' ) );
-		$query   = array();
+		$parts = wp_parse_url( $url );
+		$shop  = (string) wp_parse_url( (string) wc_get_page_permalink( 'shop' ), PHP_URL_PATH );
+		$path  = untrailingslashit( (string) ( $parts['path'] ?? '' ) );
+		$query = array();
 		parse_str( (string) ( $parts['query'] ?? '' ), $query );
 		$orderby = isset( $query['orderby'] ) ? sanitize_key( (string) $query['orderby'] ) : '';
 		$current = isset( $_GET['orderby'] ) ? sanitize_key( wp_unslash( (string) $_GET['orderby'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only display state.
 
-		if ( '' !== $shop && $path === untrailingslashit( $shop ) ) {
+		if ( '' !== $shop && untrailingslashit( $shop ) === $path ) {
 			if ( '' !== $orderby ) {
 				return is_shop() && $current === $orderby;
 			}

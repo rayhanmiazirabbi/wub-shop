@@ -7,7 +7,7 @@
 	min-block-size: 44px;
 	padding-inline: var(--wp--preset--spacing--40);
 	border: 1px solid var(--wp--preset--color--border-strong);
-	border-radius: var(--wp--custom--radius--md);
+	border-radius: 99px;
 }
 
 @media (max-width: 782px) {
@@ -22,10 +22,6 @@
 	.wub-catalogue-layout .wc-block-product-filters__overlay-footer {
 		padding-block-end: max(var(--wp--preset--spacing--30), env(safe-area-inset-bottom));
 	}
-}
-
-.wub-catalogue-layout .wc-block-product-filters__open-overlay {
-	border-radius: 99px;
 }
 
 .wub-catalogue-layout .wc-block-product-filters h2 {

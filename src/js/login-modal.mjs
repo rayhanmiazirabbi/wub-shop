@@ -130,28 +130,39 @@ async function submitForm( form, dialog ) {
 	}
 	form.setAttribute( 'aria-busy', 'true' );
 	try {
-		const response = await window.fetch( form.action || window.location.href, {
-			method: 'POST',
-			body: data,
-			credentials: 'same-origin',
-		} );
+		const response = await window.fetch(
+			form.action || window.location.href,
+			{
+				method: 'POST',
+				body: data,
+				credentials: 'same-origin',
+			}
+		);
 		const doc = new window.DOMParser().parseFromString(
 			await response.text(),
 			'text/html'
 		);
 		const next = doc.querySelector( FORM );
 		if ( ! next ) {
-			window.location.assign( data.get( 'redirect' ) || window.location.href );
+			window.location.assign(
+				data.get( 'redirect' ) || window.location.href
+			);
 			return;
 		}
 		// Keep the typed username; take the fresh nonce and the error text.
-		const nonce = next.querySelector( 'input[name="woocommerce-login-nonce"]' );
-		const own = form.querySelector( 'input[name="woocommerce-login-nonce"]' );
+		const nonce = next.querySelector(
+			'input[name="woocommerce-login-nonce"]'
+		);
+		const own = form.querySelector(
+			'input[name="woocommerce-login-nonce"]'
+		);
 		if ( nonce && own ) {
 			own.value = nonce.value;
 		}
 		form.querySelector( '.wub-login__error' )?.remove();
-		const message = doc.querySelector( '.woocommerce-error, .woocommerce-notices-wrapper [role="alert"]' );
+		const message = doc.querySelector(
+			'.woocommerce-error, .woocommerce-notices-wrapper [role="alert"]'
+		);
 		const note = document.createElement( 'div' );
 		note.className = 'wub-login__error';
 		note.setAttribute( 'role', 'alert' );
@@ -182,7 +193,9 @@ for ( const type of [ 'pointerover', 'focusin' ] ) {
 			event.target.closest( '[data-wub-login-open]' );
 		const dialog =
 			opener &&
-			document.getElementById( opener.getAttribute( 'data-wub-login-open' ) );
+			document.getElementById(
+				opener.getAttribute( 'data-wub-login-open' )
+			);
 		if ( dialog instanceof window.HTMLDialogElement ) {
 			loadForm( dialog );
 		}

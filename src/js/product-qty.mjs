@@ -22,7 +22,10 @@ const text = ( key, fallback ) => data.i18n?.[ key ] ?? fallback;
  */
 function limits( input ) {
 	const min = Math.max( 1, Number( input.min ) || 1 );
-	const max = '' !== input.max && Number( input.max ) >= min ? Number( input.max ) : Infinity;
+	const max =
+		'' !== input.max && Number( input.max ) >= min
+			? Number( input.max )
+			: Infinity;
 	const step = Number( input.step ) > 0 ? Number( input.step ) : 1;
 	return { min, max, step };
 }
@@ -36,7 +39,10 @@ function limits( input ) {
 function clamp( input ) {
 	const { min, max } = limits( input );
 	const raw = Number( input.value );
-	const next = Number.isFinite( raw ) && '' !== input.value ? Math.min( max, Math.max( min, Math.round( raw ) ) ) : min;
+	const next =
+		Number.isFinite( raw ) && '' !== input.value
+			? Math.min( max, Math.max( min, Math.round( raw ) ) )
+			: min;
 	if ( String( next ) === input.value ) {
 		return false;
 	}
@@ -52,10 +58,16 @@ function enhanceQty( wrap ) {
 
 	wrap.classList.add( 'wub-qty-stepper' );
 	wrap.setAttribute( 'role', 'group' );
-	if ( ! wrap.hasAttribute( 'aria-label' ) && ! wrap.hasAttribute( 'aria-labelledby' ) ) {
+	if (
+		! wrap.hasAttribute( 'aria-label' ) &&
+		! wrap.hasAttribute( 'aria-labelledby' )
+	) {
 		wrap.setAttribute( 'aria-label', text( 'group', 'Quantity' ) );
 	}
-	if ( ! input.getAttribute( 'aria-label' ) && ! document.querySelector( `label[for="${ input.id }"]` ) ) {
+	if (
+		! input.getAttribute( 'aria-label' ) &&
+		! document.querySelector( `label[for="${ input.id }"]` )
+	) {
 		input.setAttribute( 'aria-label', text( 'input', 'Product quantity' ) );
 	}
 	input.setAttribute( 'inputmode', 'numeric' );
@@ -88,7 +100,10 @@ function enhanceQty( wrap ) {
 		btn.addEventListener( 'click', () => {
 			const { min, max, step } = limits( input );
 			const current = Number( input.value ) || min;
-			const next = Math.min( max, Math.max( min, current + delta * step ) );
+			const next = Math.min(
+				max,
+				Math.max( min, current + delta * step )
+			);
 			if ( next !== current ) {
 				input.value = String( next );
 				input.dispatchEvent( new Event( 'input', { bubbles: true } ) );
@@ -99,7 +114,10 @@ function enhanceQty( wrap ) {
 		return btn;
 	};
 
-	buttons.push( makeBtn( text( 'decrease', 'Decrease quantity' ), -1 ), makeBtn( text( 'increase', 'Increase quantity' ), 1 ) );
+	buttons.push(
+		makeBtn( text( 'decrease', 'Decrease quantity' ), -1 ),
+		makeBtn( text( 'increase', 'Increase quantity' ), 1 )
+	);
 	wrap.prepend( buttons[ 0 ] );
 	wrap.append( buttons[ 1 ] );
 
@@ -108,16 +126,25 @@ function enhanceQty( wrap ) {
 	input.addEventListener( 'blur', commit );
 	input.addEventListener( 'input', syncState );
 	// WooCommerce changes min/max/value when a variation is found or reset.
-	new MutationObserver( syncState ).observe( input, { attributes: true, attributeFilter: [ 'min', 'max', 'step' ] } );
+	new window.MutationObserver( syncState ).observe( input, {
+		attributes: true,
+		attributeFilter: [ 'min', 'max', 'step' ],
+	} );
 	input.form?.addEventListener( 'submit', () => clamp( input ) );
 	// A submit button click validates before the form's own handlers run.
-	input.form?.addEventListener( 'click', ( event ) => {
-		if ( event.target.closest?.( '[type="submit"]' ) ) {
-			clamp( input );
-		}
-	}, true );
+	input.form?.addEventListener(
+		'click',
+		( event ) => {
+			if ( event.target.closest?.( '[type="submit"]' ) ) {
+				clamp( input );
+			}
+		},
+		true
+	);
 
 	commit();
 }
 
-document.querySelectorAll( '.wub-product-summary .quantity' ).forEach( enhanceQty );
+document
+	.querySelectorAll( '.wub-product-summary .quantity' )
+	.forEach( enhanceQty );

@@ -87,6 +87,9 @@ final class OptionsPage {
 			return;
 		}
 
+		// Media modal for image options (popup banner).
+		wp_enqueue_media();
+
 		$asset = $this->manifest->get( 'admin-options' );
 		$base  = rtrim( $this->build_url, '/' );
 

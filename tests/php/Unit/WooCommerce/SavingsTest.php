@@ -74,4 +74,14 @@ final class SavingsTest extends TestCase {
 		$this->assertStringContainsString( 'Math.floor( ( ( regular - sale ) / regular ) * 100 + 1e-9 )', $js );
 		$this->assertStringContainsString( 'percent >= 1 ? percent : null', $js );
 	}
+
+	public function test_sale_format_parts(): void {
+		$this->assertNull( Savings::parts( 20, 'off' ) );
+		$this->assertSame( array( 'amount' => true, 'percent' => 20 ), Savings::parts( 20, 'both' ) );
+		$this->assertSame( array( 'amount' => true, 'percent' => null ), Savings::parts( null, 'both' ) );
+		$this->assertSame( array( 'amount' => true, 'percent' => null ), Savings::parts( 20, 'amount' ) );
+		$this->assertSame( array( 'amount' => false, 'percent' => 20 ), Savings::parts( 20, 'percent' ) );
+		// Under 1% there is no honest percent to show.
+		$this->assertNull( Savings::parts( null, 'percent' ) );
+	}
 }

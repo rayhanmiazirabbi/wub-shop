@@ -12,7 +12,7 @@ if ( ! function_exists( 'wc_get_page_permalink' ) ) {
 }
 
 $wub_shop_cart_count = ( function_exists( 'WC' ) && WC()->cart ) ? (int) WC()->cart->get_cart_contents_count() : 0;
-$wub_shop_nav_js = <<<'JS'
+$wub_shop_nav_js     = <<<'JS'
 ( function () {
 	// Open the cart drawer when the header Mini-Cart button exists (drawer on, not the cart/checkout page).
 	var cartLink = document.querySelector( '.wub-mobile-shop-nav a[data-wub-nav-cart]' );

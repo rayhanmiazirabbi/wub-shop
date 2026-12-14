@@ -1,0 +1,103 @@
+/* "Someone just bought" toast: fixed, out of flow, so it causes no layout shift. */
+.wub-sales {
+	position: fixed;
+	inset-block-end: max(1rem, env(safe-area-inset-bottom));
+	inset-inline-start: 1rem;
+	z-index: 90;
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+	max-inline-size: min(22rem, calc(100vw - 2rem));
+	padding: 0.5rem;
+	border: 1px solid var(--wp--preset--color--border, rgb(0 0 0 / 0.1));
+	border-radius: var(--wp--custom--radius--md, 8px);
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	box-shadow: var(--wp--preset--shadow--natural, 0 4px 16px rgb(0 0 0 / 0.15));
+	font-size: var(--wp--preset--font-size--small, 0.875rem);
+	opacity: 0;
+	transform: translateY(1rem);
+	transition: opacity 250ms ease, transform 250ms ease;
+	pointer-events: none;
+}
+
+.wub-sales.is-visible {
+	opacity: 1;
+	transform: none;
+	pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.wub-sales {
+		transform: none;
+		transition: opacity 1ms;
+	}
+}
+
+.wub-sales__link {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	min-inline-size: 0;
+	color: inherit;
+	text-decoration: none;
+}
+
+.wub-sales__image {
+	flex: none;
+	inline-size: 3.5rem;
+	block-size: 3.5rem;
+	border-radius: var(--wp--custom--radius--sm, 4px);
+	object-fit: cover;
+}
+
+.wub-sales__body {
+	display: grid;
+	min-inline-size: 0;
+	line-height: 1.35;
+}
+
+.wub-sales__name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.wub-sales__link:hover .wub-sales__name {
+	text-decoration: underline;
+}
+
+.wub-sales__time {
+	color: var(--wp--preset--color--contrast-2, currentcolor);
+	font-size: 0.8em;
+}
+
+.wub-sales__close {
+	flex: none;
+	align-self: flex-start;
+	inline-size: 2rem;
+	block-size: 2rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: inherit;
+	font-size: 1.25rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.wub-sales a:focus-visible,
+.wub-sales__close:focus-visible {
+	outline: 3px solid var(--wp--preset--color--accent, currentcolor);
+	outline-offset: 2px;
+}
+
+/* Keep clear of the mobile sticky add-to-cart and chat buttons. */
+@media (max-width: 781px) {
+
+	.wub-sales {
+		inset-block-end: calc(5rem + env(safe-area-inset-bottom));
+	}
+}

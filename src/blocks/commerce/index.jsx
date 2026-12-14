@@ -426,8 +426,9 @@ function VideoReelEdit( { attributes, setAttributes } ) {
 					{ videos.map( ( clip, index ) => (
 						<fieldset key={ index }>
 							<TextControl
-								label={ __(
-									'YouTube or Vimeo URL',
+								label={ __( 'Video URL', 'wub-shop' ) }
+								help={ __(
+									'YouTube, Vimeo, TikTok, Instagram, Facebook, Dailymotion, Loom, Streamable or a direct .mp4/.webm link.',
 									'wub-shop'
 								) }
 								value={ clip.url || '' }

@@ -93,7 +93,11 @@ if ( results ) {
 		) {
 			busy();
 			remember();
-		} else if ( event.target.closest?.( '.wc-block-product-filters input, .wc-block-product-filters button' ) ) {
+		} else if (
+			event.target.closest?.(
+				'.wc-block-product-filters input, .wc-block-product-filters button'
+			)
+		) {
 			busy();
 		}
 	} );
@@ -101,7 +105,11 @@ if ( results ) {
 	document.addEventListener( 'change', ( event ) => {
 		if ( event.target.closest?.( '.wc-block-product-filters' ) ) {
 			busy();
-		} else if ( event.target.closest?.( '.woocommerce-ordering, .wp-block-woocommerce-catalog-sorting' ) ) {
+		} else if (
+			event.target.closest?.(
+				'.woocommerce-ordering, .wp-block-woocommerce-catalog-sorting'
+			)
+		) {
 			busy();
 			remember();
 		}

@@ -53,3 +53,18 @@
 	outline: 3px solid var(--wp--preset--color--accent, currentcolor);
 	outline-offset: -3px;
 }
+
+/* Portrait players (TikTok, Instagram): narrower, centred, 9:16. */
+.wub-video--vertical {
+	aspect-ratio: 9 / 16;
+	max-inline-size: min(100%, 24rem);
+	margin-inline: auto;
+}
+
+.wub-video video {
+	position: absolute;
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	background: #000;
+}
