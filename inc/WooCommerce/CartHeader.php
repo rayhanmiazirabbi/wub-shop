@@ -26,6 +26,39 @@ final class CartHeader {
 			return;
 		}
 		add_filter( 'render_block_woocommerce/mini-cart', array( $this, 'keep_icon' ), 20 );
+		add_filter( 'render_block_woocommerce/mini-cart-footer-block', array( $this, 'drawer_actions' ), 20 );
+		add_filter( 'render_block_woocommerce/mini-cart-products-table-block', array( $this, 'drawer_controls' ) );
+	}
+
+	/**
+	 * Keep the native controls directly under the total, independent of title length.
+	 *
+	 * @param string $content Mini-cart products table markup.
+	 */
+	public function drawer_controls( string $content ): string {
+		$pattern = '~(<div class="wc-block-cart-item__quantity">.*?</div>)'
+			. '(\s*</div>\s*</td>\s*<td class="wc-block-cart-item__total">.*?)(</td>)~s';
+
+		return preg_replace( $pattern, '$2$1$3', $content ) ?? $content;
+	}
+
+	/**
+	 * Replace the cart link with WooCommerce's close action and omit Cart Extras' shop link.
+	 *
+	 * @param string $content Mini-cart footer markup.
+	 */
+	public function drawer_actions( string $content ): string {
+		if ( ! preg_match( '~<a [^>]*class="([^"]*wc-block-mini-cart__footer-cart[^"]*)"[^>]*>.*?</a>~s', $content, $cart ) ) {
+			return $content;
+		}
+
+		$button = sprintf(
+			'<button type="button" class="%1$s" data-wp-on--click="woocommerce/mini-cart::actions.closeDrawer">%2$s</button>',
+			esc_attr( $cart[1] ),
+			esc_html__( 'Close cart', 'wub-shop' )
+		);
+		$footer = str_replace( $cart[0], $button, $content );
+		return preg_replace( '~<a class="wub-continue"[^>]*>.*?</a>~s', '', $footer ) ?? $footer;
 	}
 
 	/**

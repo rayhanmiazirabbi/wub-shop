@@ -60,6 +60,7 @@
 	}
 
 	.wub-mobile-shop-nav a {
+		position: relative;
 		display: grid;
 		align-content: center;
 		justify-items: center;
@@ -202,7 +203,7 @@
 	order: 2;
 }
 
-.wub-masthead :is(.wub-login__link, .wc-block-mini-cart__button, .wub-cart-link, .wub-product-search > summary, .wp-block-navigation__responsive-container-open) {
+.wub-masthead :is(.wub-login__link, .wc-block-mini-cart__button, .wub-cart-link, .wub-hdr-link, .wub-product-search > summary, .wp-block-navigation__responsive-container-open) {
 	justify-content: center;
 	align-items: center;
 	padding: 0;
@@ -214,7 +215,7 @@
 	transition: background-color var(--wp--custom--duration--fast) ease, border-color var(--wp--custom--duration--fast) ease, transform var(--wp--custom--duration--fast) ease;
 }
 
-.wub-masthead :is(.wub-login__link, .wc-block-mini-cart__button, .wub-cart-link, .wub-product-search > summary):hover {
+.wub-masthead :is(.wub-login__link, .wc-block-mini-cart__button, .wub-cart-link, .wub-hdr-link, .wub-product-search > summary):hover {
 	background: var(--wp--preset--color--base-2);
 	border-color: var(--wp--preset--color--border-strong);
 }
@@ -414,7 +415,7 @@
 		font-size: clamp(1rem, 4vw, 1.6rem);
 	}
 
-	.wub-masthead :is(.wub-login__link, .wc-block-mini-cart__button, .wub-cart-link, .wub-product-search > summary, .wp-block-navigation__responsive-container-open) {
+	.wub-masthead :is(.wub-login__link, .wc-block-mini-cart__button, .wub-cart-link, .wub-hdr-link, .wub-product-search > summary, .wp-block-navigation__responsive-container-open) {
 		display: flex;
 		min-inline-size: 40px;
 		min-block-size: 40px;
@@ -440,6 +441,20 @@
 	.wub-mobile-shop-nav a:is(:hover, :focus-visible) {
 		background: var(--wp--preset--color--base-2);
 		border-radius: 1.5rem;
+	}
+
+	/* Account and cart live in the bottom bar on phones. */
+	.wub-masthead :is(.wub-login, .wub-cart-link) {
+		display: none;
+	}
+
+	/* Keep the Mini-Cart wrapper (it holds the drawer); only its button goes. The bottom bar clicks it. */
+	.wub-masthead .wub-header-cart {
+		display: contents;
+	}
+
+	.wub-masthead .wub-header-cart .wc-block-mini-cart__button {
+		display: none;
 	}
 }
 
@@ -500,4 +515,25 @@
 		visibility: visible;
 		opacity: 1;
 	}
+}
+
+/* Cart count in the mobile bottom bar. */
+.wub-mobile-shop-nav__count {
+	position: absolute;
+	inset-block-start: 0.4rem;
+	inset-inline-start: calc(50% + 0.35rem);
+	min-inline-size: 1.05rem;
+	block-size: 1.05rem;
+	padding-inline: 0.25rem;
+	border-radius: 999px;
+	background: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
+	font-size: 0.65rem;
+	font-weight: 700;
+	line-height: 1.05rem;
+	text-align: center;
+}
+
+.wub-mobile-shop-nav__count[hidden] {
+	display: none;
 }

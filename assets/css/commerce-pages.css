@@ -80,12 +80,6 @@
 	text-decoration: none;
 }
 
-.woocommerce-account .woocommerce-MyAccount-navigation .is-active a {
-	background: var(--wp--preset--color--base-2);
-	color: var(--wp--preset--color--contrast);
-	font-weight: 700;
-}
-
 .woocommerce-account .woocommerce form :is(.input-text, .button) {
 	min-block-size: 44px;
 }
@@ -130,10 +124,6 @@
 		position: sticky;
 		inset-block-start: calc(5.5rem + var(--wp-admin--admin-bar--height, 0px));
 	}
-
-	.woocommerce-account .woocommerce-MyAccount-navigation ul {
-		flex-direction: column;
-	}
 }
 
 /* Empty states: cart page, account with no orders, no products. */
@@ -143,6 +133,10 @@
 	gap: var(--wp--preset--spacing--40);
 	padding: var(--wp--preset--spacing--70) var(--wp--preset--spacing--50);
 	text-align: center;
+}
+
+.wub-commerce-page :is(.wc-block-cart-item__image, .wc-block-components-order-summary-item__image) img {
+	border-radius: 0.8rem;
 }
 
 /* Product tiles in the empty cart match the card style used for the rest of the cart page. */
@@ -219,10 +213,6 @@
 	background: var(--wp--preset--color--accent-hover);
 	color: var(--wp--preset--color--on-accent);
 	transform: translateY(-1px);
-}
-
-.wub-commerce-page :is(.wc-block-cart-item__image, .wc-block-components-order-summary-item__image) img {
-	border-radius: 0.8rem;
 }
 
 .wub-commerce-page .wc-block-components-product-name {

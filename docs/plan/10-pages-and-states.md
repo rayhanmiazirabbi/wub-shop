@@ -30,7 +30,7 @@ Templates: `page-my-account` via WC My Account block/shortcode, styled + light-t
 | Area | Design |
 | --- | --- |
 | Dashboard | Greeting, recent order card(s), quick links (orders, addresses, wishlist, details), reorder button |
-| Navigation | Sidebar on desktop, horizontal scroll tabs / select on mobile; icons from SVG system |
+| Navigation | Scrollable horizontal tabs load account sections in place with browser history. Forms, logout and extension actions retain native navigation. |
 | Orders list | Cards on mobile, table on desktop; status badges; view / pay / cancel / reorder |
 | Single order | Timeline of status, items, totals, addresses, tracking info (if courier integration), invoice download link (if plugin) |
 | Addresses | Card layout, edit inline |

@@ -193,7 +193,7 @@ const GROUPS = [
 				type: 'select',
 				label: __( 'Catalogue pagination', 'wub-shop' ),
 				help: __(
-					'Load more keeps numbered page links in the page for search engines and visitors without JavaScript.',
+					'Scroll to load adds products automatically near the bottom of the list. Without JavaScript, visitors see numbered pages.',
 					'wub-shop'
 				),
 				options: [
@@ -205,6 +205,24 @@ const GROUPS = [
 						value: 'load_more',
 						label: __( 'Load more button', 'wub-shop' ),
 					},
+					{
+						value: 'infinite',
+						label: __( 'Scroll to load', 'wub-shop' ),
+					},
+				],
+			},
+			{
+				key: 'card_glass',
+				type: 'select',
+				label: __( 'Thumbnail overlay glass', 'wub-shop' ),
+				help: __(
+					'Controls the translucency and blur of buttons and badges over product thumbnails.',
+					'wub-shop'
+				),
+				options: [
+					{ value: 'off', label: __( 'Off', 'wub-shop' ) },
+					{ value: 'subtle', label: __( 'Subtle', 'wub-shop' ) },
+					{ value: 'frosted', label: __( 'Frosted', 'wub-shop' ) },
 				],
 			},
 		],

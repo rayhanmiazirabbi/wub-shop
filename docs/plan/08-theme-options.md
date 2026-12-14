@@ -14,7 +14,7 @@ The Site Editor handles **visual design** (colours, typography, spacing, templat
 
 No Customizer usage (classic-theme pattern, heavy, duplicates Site Editor).
 
-With WooCommerce active, the Shop tab controls the starting grid or list layout. The Product page tab toggles native gallery zoom. Cart & checkout controls the header cart drawer, checkout layout and minimal checkout header/footer. Shoppers can change the catalogue view for their current URL.
+With WooCommerce active, the Shop tab controls the starting grid or list layout. **Thumbnail overlay glass** sets the finish for product thumbnail buttons and badges. Choose **Off** for solid surfaces, **Subtle** for light blur, or **Frosted** (the default) for more blur and translucency. The Product page tab toggles native gallery zoom. Cart & checkout controls the header cart drawer, checkout layout and minimal checkout header/footer. Shoppers can change the catalogue view for their current URL.
 
 ## Technical design
 
@@ -47,7 +47,7 @@ With WooCommerce active, the Shop tab controls the starting grid or list layout.
 
 ### Shop / catalogue
 - Products per page, columns (desktop/tablet/mobile)
-- Pagination: numbered / load more / infinite scroll
+- Catalogue pagination offers Numbered pages (default), Load more button and Scroll to load. Scroll to load fetches the next page near the end of the grid and keeps the button available for manual loading.
 - Default view: grid / list; show view switcher
 - Product card: hover image, quick add, rating, short description, badges
 - Badges: new (days threshold), sale (percent / amount / text), sold out, featured

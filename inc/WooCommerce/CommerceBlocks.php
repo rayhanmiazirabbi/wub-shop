@@ -40,6 +40,11 @@ final class CommerceBlocks {
 	public const TABS_MODULE = '@wub-shop/product-tabs';
 
 	/**
+	 * Shared product-card cart module ID.
+	 */
+	private const CARD_CART_MODULE = '@wub-shop/card-cart';
+
+	/**
 	 * Review photo IDs, stored by the commerce engine's review photos module.
 	 */
 	public const PHOTOS_META = '_wub_review_photos';
@@ -74,6 +79,9 @@ final class CommerceBlocks {
 		add_filter( 'render_block_core/group', array( self::class, 'hide_empty_section' ), 10, 2 );
 		add_filter( 'render_block_woocommerce/product-image', array( $this, 'card_wishlist' ), 20, 3 );
 		add_filter( 'render_block_woocommerce/product-button', array( $this, 'card_button_label' ), 10, 3 );
+		add_filter( 'woocommerce_loop_add_to_cart_link', array( $this, 'classic_card_button' ), 20, 2 );
+		add_filter( 'woocommerce_blocks_product_grid_add_to_cart_attributes', array( $this, 'card_action_attributes' ), 20, 2 );
+		add_filter( 'script_module_data_' . self::CARD_CART_MODULE, array( $this, 'card_cart_settings' ) );
 		add_filter( 'render_block_woocommerce/product-rating', array( $this, 'rating_or_none' ), 10, 3 );
 		add_filter( 'render_block_woocommerce/product-filter-taxonomy', array( $this, 'skip_category_filter' ), 10, 2 );
 		add_action( 'wp_update_comment_count', array( self::class, 'flush_summary' ) );
@@ -81,6 +89,33 @@ final class CommerceBlocks {
 
 		Theme::instance()->assets()->add_module( self::TABS_MODULE, 'product-tabs' );
 		Theme::instance()->assets()->add_module( '@wub-shop/catalogue-busy', 'catalogue-busy', static fn(): bool => Storefront::is_catalogue() );
+		Theme::instance()->assets()->add_module( self::CARD_CART_MODULE, 'card-cart', '__return_true' );
+		Theme::instance()->assets()->enqueue_theme_file( 'wub-shop-product-cards', 'assets/css/product-cards.css' );
+	}
+
+	/**
+	 * Store API routes and translated labels for the card controls.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public function card_cart_settings(): array {
+		return array(
+			'cart'     => rest_url( 'wc/store/v1/cart' ),
+			'add'      => rest_url( 'wc/store/v1/cart/add-item' ),
+			'product'  => rest_url( 'wc/store/v1/products/0' ),
+			'products' => rest_url( 'wc/store/v1/products' ),
+			'i18n'     => array(
+				'added'       => __( 'Added to cart.', 'wub-shop' ),
+				'add'         => __( 'Add to cart', 'wub-shop' ),
+				'close'       => __( 'Close', 'wub-shop' ),
+				'details'     => __( 'View product details', 'wub-shop' ),
+				'choose'      => __( 'Choose an option', 'wub-shop' ),
+				'loading'     => __( 'Loading product options…', 'wub-shop' ),
+				'loadError'   => __( 'Product options could not be loaded.', 'wub-shop' ),
+				'cartError'   => __( 'Could not add this item to your cart.', 'wub-shop' ),
+				'chooseItems' => __( 'Choose a quantity for at least one item.', 'wub-shop' ),
+			),
+		);
 	}
 
 	/**
@@ -232,13 +267,13 @@ final class CommerceBlocks {
 	}
 
 	/**
-	 * Add-to-cart link for a Store API product.
+	 * Fallback link for a Store API product.
 	 *
 	 * Store API's own `add_to_cart.url` is built from the request URL, which
 	 * is the API endpoint, so it is not used. Simple products that can be
 	 * bought straight away add to the cart from their product page; anything
 	 * else (options, out of stock) links to the product page.
-	 * Mirrored in src/js/product-tabs.mjs (cartUrl).
+	 * Mirrored in src/js/product-tabs.mjs.
 	 *
 	 * @param array<string, mixed> $product Store API product.
 	 */
@@ -248,11 +283,24 @@ final class CommerceBlocks {
 		if ( '' === $url || $id <= 0 ) {
 			return $url;
 		}
-		$direct = 'simple' === ( $product['type'] ?? '' )
-			&& true === ( $product['is_purchasable'] ?? false )
-			&& true === ( $product['is_in_stock'] ?? false )
-			&& true !== ( $product['has_options'] ?? false );
-		return $direct ? add_query_arg( 'add-to-cart', $id, $url ) : $url;
+		return 'simple' === self::store_card_action( $product ) ? add_query_arg( 'add-to-cart', $id, $url ) : $url;
+	}
+
+	/**
+	 * Supported cart action for a Store API product.
+	 *
+	 * @param array<string, mixed> $product Store API product.
+	 */
+	private static function store_card_action( array $product ): string {
+		if ( true !== ( $product['is_in_stock'] ?? false ) ) {
+			return '';
+		}
+		return match ( $product['type'] ?? '' ) {
+			'simple'   => true === ( $product['is_purchasable'] ?? false ) && true !== ( $product['has_options'] ?? false ) ? 'simple' : '',
+			'variable' => true === ( $product['is_purchasable'] ?? false ) && ! empty( $product['variations'] ) ? 'variable' : '',
+			'grouped'  => ! empty( $product['grouped_products'] ) ? 'grouped' : '',
+			default    => '',
+		};
 	}
 
 	/**
@@ -286,6 +334,7 @@ final class CommerceBlocks {
 		$url     = (string) ( $product['permalink'] ?? '' );
 		$percent = Savings::from_store_api( $product );
 		$on_sale = true === ( $product['on_sale'] ?? false );
+		$action  = self::store_card_action( $product );
 
 		$src = (string) ( $image['thumbnail'] ?? $image['src'] ?? '' );
 		if ( '' === $src && ! $blank ) {
@@ -310,7 +359,7 @@ final class CommerceBlocks {
 		}
 
 		return sprintf(
-			'<li class="wub-product-card"><a class="wub-product-card__media" href="%1$s" tabindex="-1" aria-hidden="true">%2$s</a><span class="wub-product-card__badge"%3$s>%4$s</span><h3 class="wub-product-card__title"><a href="%1$s">%5$s</a></h3><div class="wub-product-card__price">%6$s%10$s</div><a class="wp-element-button wub-product-card__button" href="%7$s" rel="nofollow" aria-label="%8$s">%9$s</a></li>',
+			'<li class="wub-product-card"><a class="wub-product-card__media" href="%1$s" tabindex="-1" aria-hidden="true">%2$s</a><span class="wub-product-card__badge"%3$s>%4$s</span><h3 class="wub-product-card__title"><a href="%1$s">%5$s</a></h3><div class="wub-product-card__price">%6$s%10$s</div><a class="wp-element-button wub-product-card__button" href="%7$s" rel="nofollow" aria-label="%8$s" title="%9$s"%11$s><span class="screen-reader-text">%9$s</span></a></li>',
 			esc_url( $url ),
 			$img,
 			$on_sale ? '' : ' hidden',
@@ -319,8 +368,14 @@ final class CommerceBlocks {
 			wp_kses_post( (string) ( $product['price_html'] ?? '' ) ),
 			esc_url( self::cart_url( $product ) ),
 			esc_attr( wp_specialchars_decode( (string) ( $cart['description'] ?? '' ), ENT_QUOTES ) ),
-			esc_html( (string) ( $cart['text'] ?? '' ) ),
-			$save_html
+			esc_attr( (string) ( $cart['text'] ?? '' ) ),
+			$save_html,
+			'' === $action ? '' : sprintf(
+				' data-wub-card-cart="%1$s" data-product_id="%2$d"%3$s',
+				esc_attr( $action ),
+				(int) ( $product['id'] ?? 0 ),
+				'simple' === $action ? '' : ' aria-haspopup="dialog"'
+			)
 		);
 	}
 
@@ -506,9 +561,7 @@ final class CommerceBlocks {
 	}
 
 	/**
-	 * Give the icon-only card button a tooltip and a state hook. Variable
-	 * products keep WooCommerce's "Select options" label, so CSS can show a
-	 * different icon from the plain add-to-cart "+".
+	 * Enhance Product Collection buttons, using the original WooCommerce action as a fallback.
 	 *
 	 * @param string               $content  Button block markup.
 	 * @param array<string, mixed> $block    Parsed block.
@@ -516,23 +569,81 @@ final class CommerceBlocks {
 	 */
 	public function card_button_label( string $content, array $block, \WP_Block $instance ): string {
 		unset( $block );
+		if ( ! empty( $instance->context['woocommerce/isDescendantOfAddToCartWithOptions'] ) ) {
+			return $content;
+		}
 		$product = wc_get_product( $instance->context['postId'] ?? 0 );
-		if ( ! $product || '' === trim( $content ) ) {
+		if ( ! $product ) {
 			return $content;
 		}
-		$label = wp_strip_all_tags( $product->add_to_cart_text() );
-		$tags  = new \WP_HTML_Tag_Processor( $content );
-		if ( ! $tags->next_tag( array( 'class_name' => 'add_to_cart_button' ) ) ) {
+		$tags = new \WP_HTML_Tag_Processor( $content );
+		if ( ! $tags->next_tag( array( 'class_name' => 'wc-block-components-product-button' ) ) ) {
 			return $content;
 		}
-		$tags->set_attribute( 'title', $label );
-		if ( ! $product->is_type( 'simple' ) || ! $product->is_purchasable() ) {
-			$tags->add_class( 'wub-card-options' );
-			$tags->set_attribute(
-				'aria-label',
-				/* translators: 1: button label such as "Select options", 2: product name. */
-				sprintf( __( '%1$s: %2$s', 'wub-shop' ), $label, wp_strip_all_tags( $product->get_name() ) )
-			);
+		$context = json_decode( (string) $tags->get_attribute( 'data-wp-context' ), true );
+		if ( ! $tags->next_tag( array( 'class_name' => 'wc-block-components-product-button__button' ) ) ) {
+			return $content;
+		}
+		if ( is_numeric( $context['quantityToAdd'] ?? null ) ) {
+			$tags->set_attribute( 'data-quantity', (string) $context['quantityToAdd'] );
+		}
+		return $this->set_card_action( $tags, $product );
+	}
+
+	/**
+	 * Enhance classic WooCommerce loop links (the block filter handles wrapped buttons).
+	 *
+	 * @param string      $content Loop button markup.
+	 * @param \WC_Product $product Product for the current card.
+	 */
+	public function classic_card_button( string $content, \WC_Product $product ): string {
+		$tags = new \WP_HTML_Tag_Processor( $content );
+		if ( ! $tags->next_tag() || 'A' !== $tags->get_tag() || ! $tags->has_class( 'product_type_' . $product->get_type() ) ) {
+			return $content;
+		}
+		return $this->set_card_action( $tags, $product );
+	}
+
+	/**
+	 * Add purchase action attributes to native and legacy grid buttons.
+	 *
+	 * @param array<string, mixed> $attributes Existing WooCommerce attributes.
+	 * @param \WC_Product          $product    Product for the current card.
+	 * @return array<string, mixed>
+	 */
+	public function card_action_attributes( array $attributes, \WC_Product $product ): array {
+		$action = '';
+		if ( $product->is_in_stock() ) {
+			if ( $product->is_type( 'simple' ) && $product->is_purchasable() && ! $product->has_options() ) {
+				$action = 'simple';
+			} elseif ( $product->is_type( 'variable' ) && $product->is_purchasable() ) {
+				$action = 'variable';
+			} elseif ( $product->is_type( 'grouped' ) && $product->get_children() ) {
+				$action = 'grouped';
+			}
+		}
+		if ( '' !== $action ) {
+			$attributes['data-wub-card-cart'] = $action;
+			$attributes['data-product_id']    = (string) $product->get_id();
+			if ( 'simple' !== $action ) {
+				$attributes['aria-haspopup'] = 'dialog';
+			}
+		}
+		return $attributes;
+	}
+
+	/**
+	 * Tag a card's purchase action while keeping its underlying WooCommerce link or button.
+	 *
+	 * @param \WP_HTML_Tag_Processor $tags    Processor positioned on the control.
+	 * @param \WC_Product            $product Product for the current card.
+	 */
+	private function set_card_action( \WP_HTML_Tag_Processor $tags, \WC_Product $product ): string {
+		$attributes = $this->card_action_attributes( array( 'title' => wp_strip_all_tags( $product->add_to_cart_text() ) ), $product );
+		foreach ( $attributes as $name => $value ) {
+			if ( is_string( $value ) ) {
+				$tags->set_attribute( $name, $value );
+			}
 		}
 		return $tags->get_updated_html();
 	}

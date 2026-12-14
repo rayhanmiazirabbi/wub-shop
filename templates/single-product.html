@@ -41,7 +41,19 @@
 	<!-- wp:wub-engine/review-filters {"align":"wide"} /-->
 	<!-- wp:woocommerce/product-details {"align":"wide","className":"is-style-minimal"} /-->
 	<!-- wp:wub-engine/product-qa {"align":"wide"} /-->
-	<!-- wp:pattern {"slug":"woocommerce-blocks/related-products"} /-->
+	<!-- wp:woocommerce/product-collection {"align":"wide","queryId":0,"query":{"perPage":4,"pages":1,"offset":0,"postType":"product","order":"asc","orderBy":"title","search":"","exclude":[],"inherit":false,"taxQuery":{},"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[],"filterable":false,"relatedBy":{"categories":true,"tags":true}},"tagName":"div","displayLayout":{"type":"flex","columns":4,"shrinkColumns":true},"dimensions":{"widthType":"fill"},"collection":"woocommerce/product-collection/related","hideControls":["inherit"],"queryContextIncludes":["collection"],"className":"wub-related"} -->
+	<div class="wp-block-woocommerce-product-collection alignwide wub-related">
+		<!-- wp:heading -->
+		<h2 class="wp-block-heading">Related products</h2>
+		<!-- /wp:heading -->
+		<!-- wp:woocommerce/product-template -->
+		<!-- wp:woocommerce/product-image {"imageSizing":"thumbnail","isDescendentOfQueryLoop":true,"aspectRatio":"1"} /-->
+		<!-- wp:post-title {"level":3,"isLink":true,"fontSize":"medium","__woocommerceNamespace":"woocommerce/product-collection/product-title"} /-->
+		<!-- wp:woocommerce/product-price {"isDescendentOfQueryLoop":true} /-->
+		<!-- wp:woocommerce/product-button {"isDescendentOfQueryLoop":true,"fontSize":"small"} /-->
+		<!-- /wp:woocommerce/product-template -->
+	</div>
+	<!-- /wp:woocommerce/product-collection -->
 	<!-- wp:wub-engine/recently-viewed {"align":"wide"} /-->
 </main>
 <!-- /wp:group -->

@@ -36,24 +36,31 @@ function savings( product ) {
 }
 
 /**
- * Add-to-cart link. Store API's `add_to_cart.url` is built from the API
- * request URL, so it is not used. Mirrors CommerceBlocks::cart_url().
+ * Cart action. Mirrors CommerceBlocks::store_card_action().
  *
  * @param {Object} product Store API product.
- * @return {string} URL.
+ * @return {string} Supported action, or an empty string for a details link.
  */
-function cartUrl( product ) {
-	const direct =
-		'simple' === product.type &&
-		true === product.is_purchasable &&
-		true === product.is_in_stock &&
-		true !== product.has_options;
-	if ( ! direct || ! product.permalink ) {
-		return product.permalink || '';
+function cartAction( product ) {
+	if ( ! product.is_in_stock ) {
+		return '';
 	}
-	const url = new URL( product.permalink, window.location.href );
-	url.searchParams.set( 'add-to-cart', String( product.id ) );
-	return url.href;
+	if (
+		'simple' === product.type &&
+		product.is_purchasable &&
+		! product.has_options
+	) {
+		return 'simple';
+	}
+	if (
+		( 'variable' === product.type &&
+			product.is_purchasable &&
+			product.variations?.length ) ||
+		( 'grouped' === product.type && product.grouped_products?.length )
+	) {
+		return product.type;
+	}
+	return '';
 }
 
 /**
@@ -105,8 +112,7 @@ function card( template, product, i18n ) {
 	const badge = node.querySelector( '.wub-product-card__badge' );
 	if ( product.on_sale ) {
 		const percent = savings( product );
-		badge.textContent =
-			null === percent ? i18n.sale : `-${ percent }%`;
+		badge.textContent = null === percent ? i18n.sale : `-${ percent }%`;
 		badge.hidden = false;
 	}
 
@@ -115,8 +121,20 @@ function card( template, product, i18n ) {
 		product.price_html || '';
 
 	const button = node.querySelector( '.wub-product-card__button' );
-	button.href = cartUrl( product );
-	button.textContent = decode( cart.text );
+	const action = cartAction( product );
+	const url = new URL( product.permalink, window.location.href );
+	if ( action ) {
+		button.dataset.wubCardCart = action;
+		button.dataset.product_id = product.id;
+		if ( 'simple' === action ) {
+			url.searchParams.set( 'add-to-cart', String( product.id ) );
+		} else {
+			button.setAttribute( 'aria-haspopup', 'dialog' );
+		}
+	}
+	button.href = url.href;
+	button.title = decode( cart.text );
+	button.querySelector( 'span' ).textContent = button.title;
 	button.setAttribute( 'aria-label', decode( cart.description ) );
 
 	return node;
@@ -144,18 +162,52 @@ function enhance( root ) {
 
 	const panelOf = ( tab ) => root.querySelector( `#${ tab.dataset.panel }` );
 
+	// One persistent live region announces loading and the result. Loading
+	// text is never left in a panel, so screen readers do not keep reading
+	// "Loading products…" after the products arrive or the tab changes.
+	const live = document.createElement( 'p' );
+	live.className = 'screen-reader-text';
+	live.setAttribute( 'role', 'status' );
+	root.append( live );
+
 	/**
-	 * @param {HTMLElement} panel Panel.
-	 * @param {string}      text  Status text.
+	 * @param {HTMLElement} panel  Panel.
+	 * @param {string}      text   Status text.
+	 * @param {boolean}     hidden Announce to screen readers only.
 	 */
-	function status( panel, text ) {
+	function status( panel, text, hidden = false ) {
 		let node = panel.querySelector( '.wub-product-tabs__status' );
 		if ( ! node ) {
 			node = document.createElement( 'p' );
 			node.className = 'wub-product-tabs__status';
 			panel.prepend( node );
 		}
+		node.classList.toggle( 'screen-reader-text', hidden );
 		node.textContent = text;
+	}
+
+	/**
+	 * Placeholder grid the same shape as a loaded one, so the panel keeps
+	 * its height while products load. Purely visual; `aria-busy` and the
+	 * hidden status carry the loading state.
+	 *
+	 * @param {HTMLElement} panel Panel.
+	 * @param {number}      count Cards to draw (server caps at the limit).
+	 */
+	function skeleton( panel, count ) {
+		const grid = document.createElement( 'ul' );
+		grid.className = 'wub-product-tabs__grid wub-product-tabs__skeleton';
+		grid.setAttribute( 'aria-hidden', 'true' );
+		for ( let i = 0; i < count; i++ ) {
+			const item = document.createElement( 'li' );
+			item.className = 'wub-product-card is-skeleton';
+			item.innerHTML =
+				'<span class="wub-product-card__media"></span>' +
+				'<span class="wub-product-card__title"><span class="wub-skeleton-line"></span></span>' +
+				'<span class="wub-product-card__price"><span class="wub-skeleton-line is-price"></span></span>';
+			grid.append( item );
+		}
+		panel.prepend( grid );
 	}
 
 	/**
@@ -165,7 +217,12 @@ function enhance( root ) {
 	async function load( tab, panel ) {
 		panel.dataset.loaded = '';
 		panel.setAttribute( 'aria-busy', 'true' );
-		status( panel, i18n.loading || '' );
+		panel.querySelector( '.wub-product-tabs__status' )?.remove();
+		skeleton(
+			panel,
+			Math.min( 24, Math.max( 1, Number( tab.dataset.skeleton ) || 4 ) )
+		);
+		live.textContent = i18n.loading || '';
 		try {
 			const response = await window.fetch( tab.dataset.src, {
 				headers: { Accept: 'application/json' },
@@ -174,8 +231,10 @@ function enhance( root ) {
 				throw new Error( String( response.status ) );
 			}
 			const products = await response.json();
+			panel.querySelector( '.wub-product-tabs__skeleton' )?.remove();
 			panel.querySelector( '.wub-product-tabs__status' )?.remove();
 			if ( ! Array.isArray( products ) || 0 === products.length ) {
+				live.textContent = '';
 				status( panel, i18n.empty || '' );
 			} else {
 				const grid = document.createElement( 'ul' );
@@ -184,10 +243,16 @@ function enhance( root ) {
 					grid.append( card( template, product, i18n ) )
 				);
 				panel.prepend( grid );
+				live.textContent = ( i18n.loaded || '' ).replace(
+					'%d',
+					String( products.length )
+				);
 			}
 		} catch {
 			// Allow another try next time the tab opens.
 			delete panel.dataset.loaded;
+			panel.querySelector( '.wub-product-tabs__skeleton' )?.remove();
+			live.textContent = '';
 			status( panel, i18n.error || '' );
 		} finally {
 			panel.removeAttribute( 'aria-busy' );
@@ -205,6 +270,7 @@ function enhance( root ) {
 			panelOf( tab ).hidden = ! on;
 		} );
 		const panel = panelOf( active );
+		live.textContent = '';
 		if ( ! ( 'loaded' in panel.dataset ) ) {
 			load( active, panel );
 		}

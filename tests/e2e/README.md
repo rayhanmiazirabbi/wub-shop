@@ -22,6 +22,8 @@ The card case expects a test provider with Stripe-style fields. For a local simu
 
 Run `npm run typecheck:e2e` and `npx playwright test front-page` with a static Beauty homepage containing two configured slides. Set `WUB_E2E_RTL_PATH` to the RTL version of the home route. When a reel is present, player requests are intercepted during the click test.
 
+The card-cart test needs an in-stock simple product in each of the first two homepage product tabs and in a homepage Product Collection. It uses a fresh guest cart and checks both the header Mini-Cart and the mobile cart shortcut.
+
 For the state and accessibility suites, enable `WUB_E2E_STATES=1`. Use English fixture copy and the following paths and variables.
 
 - Publish products at `product/daily-wash/`, `product/test-sold-out/`, `product/test-low/` (one unit), `product/test-backorder/` and `product/test-variable/` (Size L out of stock). Set `WUB_E2E_SIMPLE_ID` and `WUB_E2E_OUT_ID` to the daily wash and sold-out IDs. The checkout fixture needs a default district and a valid shipping method for physical products.

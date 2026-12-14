@@ -31,11 +31,15 @@ async function moduleEntries() {
 		slider: path.resolve( __dirname, 'src/js/slider.mjs' ),
 		scroller: path.resolve( __dirname, 'src/js/scroller.mjs' ),
 		'product-tabs': path.resolve( __dirname, 'src/js/product-tabs.mjs' ),
+		'card-cart': path.resolve( __dirname, 'src/js/card-cart.mjs' ),
 		'account-tabs': path.resolve( __dirname, 'src/js/account-tabs.mjs' ),
 		'search-modal': path.resolve( __dirname, 'src/js/search-modal.mjs' ),
 		'product-qty': path.resolve( __dirname, 'src/js/product-qty.mjs' ),
 		'price-trim': path.resolve( __dirname, 'src/js/price-trim.mjs' ),
-		'variation-guard': path.resolve( __dirname, 'src/js/variation-guard.mjs' ),
+		'variation-guard': path.resolve(
+			__dirname,
+			'src/js/variation-guard.mjs'
+		),
 	};
 }
 

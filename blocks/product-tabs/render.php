@@ -62,6 +62,8 @@ $wub_shop_i18n  = array(
 	'loading' => __( 'Loading products…', 'wub-shop' ),
 	'error'   => __( 'Products could not be loaded. Use the link below to see them.', 'wub-shop' ),
 	'empty'   => $wub_shop_empty,
+	/* translators: %d: number of products shown. */
+	'loaded'  => __( '%d products shown.', 'wub-shop' ),
 	/* translators: %d: percent saved. */
 	'save'    => __( 'Save %d%%', 'wub-shop' ),
 	'sale'    => __( 'Sale', 'wub-shop' ),
@@ -77,13 +79,15 @@ foreach ( $wub_shop_terms as $wub_shop_index => $wub_shop_term ) {
 	$wub_shop_panel = $wub_shop_id . '-panel-' . ( $wub_shop_index + 1 );
 
 	$wub_shop_tabs .= sprintf(
-		'<a class="wub-product-tabs__tab" id="%1$s" href="%2$s" data-panel="%3$s" data-src="%4$s"%5$s>%6$s</a>',
+		'<a class="wub-product-tabs__tab" id="%1$s" href="%2$s" data-panel="%3$s" data-src="%4$s" data-skeleton="%7$d"%5$s>%6$s</a>',
 		esc_attr( $wub_shop_tab ),
 		esc_url( $wub_shop_link ),
 		esc_attr( $wub_shop_panel ),
 		esc_attr( add_query_arg( $wub_shop_query, $wub_shop_endpoint ) ),
 		$wub_shop_first ? ' aria-current="true"' : '',
-		esc_html( $wub_shop_term->name )
+		esc_html( $wub_shop_term->name ),
+		// Placeholder cards while the panel loads: the term's product count, capped at the limit.
+		max( 1, min( $wub_shop_limit, (int) $wub_shop_term->count ) )
 	);
 
 	$wub_shop_grid = '';

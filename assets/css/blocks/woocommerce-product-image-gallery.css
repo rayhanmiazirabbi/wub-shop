@@ -217,6 +217,7 @@
 }
 
 .wub-product-summary form.cart:not(.variations_form, .grouped_form),
+.wub-product-summary .wp-block-woocommerce-add-to-cart-form .woocommerce-variation-add-to-cart,
 .wub-product-summary .woocommerce-variation-add-to-cart {
 	display: flex;
 	align-items: center;
@@ -402,6 +403,24 @@
 	opacity: 1;
 	cursor: pointer;
 	pointer-events: auto;
+}
+
+/* Variable products: "choose an option" is guidance, not a dead button. Keep the primary look
+   (the click guard explains what is missing) so it matches simple products. */
+html body .wub-product-summary form.cart .single_add_to_cart_button.wc-variation-selection-needed:not(:disabled) {
+	background: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--on-accent);
+	border: 0;
+}
+
+html body .wub-product-summary form.cart .wub-buy-now.wc-variation-selection-needed:not(:disabled) {
+	background: #eba938;
+	color: #292919;
+}
+
+/* Variable products: quantity on its own row, buttons full width like simple products. */
+.wub-product-summary form.cart .woocommerce-variation-add-to-cart .single_add_to_cart_button {
+	flex: 1 1 100%;
 }
 
 /* One visible price: the chosen variation's price replaces the summary price. The

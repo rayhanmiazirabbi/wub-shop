@@ -1,5 +1,5 @@
 /**
- * Login / register tabs for small screens. Loaded only on the My Account page for guests
+ * Account navigation and small-screen login / register tabs for guests
  * when registration is enabled.
  *
  * Without this module both forms stack. With it, below the desktop breakpoint a tablist
@@ -106,3 +106,161 @@ document
 			enhance( el );
 		}
 	} );
+
+// WooCommerce binds visibility buttons only once, on document ready.
+function passwordButtons( panel ) {
+	const labels = window.woocommerce_params;
+	if ( ! labels ) {
+		return;
+	}
+	panel
+		.querySelectorAll( '.edit-account input[type=password]' )
+		.forEach( ( input ) => {
+			const wrapper = document.createElement( 'span' );
+			wrapper.className = 'password-input';
+			const button = document.createElement( 'button' );
+			button.type = 'button';
+			button.className = 'show-password-input';
+			button.setAttribute( 'aria-describedby', input.id );
+			button.setAttribute( 'aria-label', labels.i18n_password_show );
+			button.onclick = () => {
+				const show = button.classList.toggle( 'display-password' );
+				input.type = show ? 'text' : 'password';
+				button.setAttribute(
+					'aria-label',
+					show ? labels.i18n_password_hide : labels.i18n_password_show
+				);
+			};
+			input.replaceWith( wrapper );
+			wrapper.append( input, button );
+		} );
+}
+
+function accountNavigation( account ) {
+	const nav = '.woocommerce-MyAccount-navigation';
+	const content = '.woocommerce-MyAccount-content';
+	const routes = new Set(
+		Array.from(
+			account.querySelectorAll(
+				`${ nav } li:not(.woocommerce-MyAccount-navigation-link--customer-logout) a[href]`
+			),
+			( link ) => link.href
+		)
+	);
+	let request;
+	let current = window.location.href;
+
+	function reveal() {
+		account
+			.querySelector( `${ nav } .is-active a` )
+			?.scrollIntoView( { block: 'nearest', inline: 'nearest' } );
+	}
+
+	async function load( href, push ) {
+		request?.abort();
+		request = new AbortController();
+		const { signal } = request;
+		account.setAttribute( 'aria-busy', 'true' );
+		try {
+			const response = await fetch( href, { signal, cache: 'no-store' } );
+			const doc = new window.DOMParser().parseFromString(
+				await response.text(),
+				'text/html'
+			);
+			const next = doc.querySelector( nav )?.closest( '.woocommerce' );
+			const panel = next?.querySelector( content );
+			if ( signal.aborted ) {
+				return;
+			}
+			if ( ! response.ok || ! panel || response.redirected ) {
+				window.location.assign( href );
+				return;
+			}
+			// The footer sprite contains only the icons used on the original page.
+			doc.querySelectorAll( 'symbol[id^="wub-icon-"]' ).forEach(
+				( icon ) => {
+					if ( ! document.getElementById( icon.id ) ) {
+						document
+							.querySelector( 'symbol[id^="wub-icon-"]' )
+							?.parentNode.append( icon );
+					}
+				}
+			);
+			if ( push ) {
+				window.history.pushState(
+					{ ...window.history.state, wubAccount: true },
+					'',
+					href
+				);
+			}
+			current = href;
+			document.title = doc.title;
+			passwordButtons( panel );
+			account.replaceChildren( ...next.childNodes );
+			panel.tabIndex = -1;
+			panel.focus( { preventScroll: true } );
+			reveal();
+		} catch {
+			if ( ! signal.aborted ) {
+				window.location.assign( href );
+			}
+		} finally {
+			if ( ! signal.aborted ) {
+				account.removeAttribute( 'aria-busy' );
+			}
+		}
+	}
+
+	account.addEventListener( 'click', ( event ) => {
+		const link = event.target.closest( 'a[href]' );
+		if (
+			! link ||
+			link.target ||
+			link.origin !== window.location.origin ||
+			event.defaultPrevented ||
+			event.button ||
+			event.metaKey ||
+			event.ctrlKey ||
+			event.shiftKey ||
+			event.altKey
+		) {
+			return;
+		}
+		if (
+			! routes.has( link.href ) &&
+			! link.matches(
+				'.woocommerce-pagination a, .woocommerce-orders-table a.view, .woocommerce-orders-table__cell-order-number a'
+			)
+		) {
+			return;
+		}
+		event.preventDefault();
+		load( link.href, true );
+	} );
+
+	// Handle our own history entries before the WordPress router reloads unknown URLs.
+	window.history.replaceState(
+		{ ...window.history.state, wubAccount: true },
+		''
+	);
+	window.addEventListener(
+		'popstate',
+		( event ) => {
+			if (
+				event.state?.wubAccount &&
+				( window.location.href !== current ||
+					account.hasAttribute( 'aria-busy' ) )
+			) {
+				event.stopImmediatePropagation();
+				load( window.location.href, false );
+			}
+		},
+		true
+	);
+}
+const accountRoot = document
+	.querySelector( '.woocommerce-MyAccount-navigation' )
+	?.closest( '.woocommerce' );
+if ( accountRoot ) {
+	accountNavigation( accountRoot );
+}

@@ -91,11 +91,14 @@
 }
 
 .wc-block-mini-cart__drawer .wub-fs__text {
+	margin-block: 0 0.45rem;
 	font-size: 0.85rem;
 	line-height: 1.4;
 }
 
 .wc-block-mini-cart__drawer .wub-fs__bar {
+	display: block;
+	inline-size: 100%;
 	block-size: 0.35rem;
 	border-radius: 999px;
 	accent-color: var(--wp--preset--color--accent);
@@ -139,6 +142,29 @@
 
 .wc-block-mini-cart__drawer .wc-block-cart-item__prices del {
 	color: var(--wp--preset--color--contrast-2);
+}
+
+.wc-block-mini-cart__drawer table.wc-block-cart-items .wc-block-cart-items__row {
+	grid-template-columns: 52px minmax(0, 1fr) auto;
+	column-gap: 10px;
+}
+
+.wc-block-mini-cart__drawer table.wc-block-cart-items .wc-block-cart-items__row .wc-block-cart-item__product {
+	grid-column: 2;
+	overflow-wrap: anywhere;
+}
+
+.wc-block-mini-cart__drawer table.wc-block-cart-items .wc-block-cart-items__row .wc-block-cart-item__total {
+	grid-column: 3;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	justify-content: flex-start;
+	gap: 6px;
+}
+
+.wc-block-mini-cart__drawer table.wc-block-cart-items .wc-block-cart-items__row .wc-block-cart-item__quantity {
+	gap: 6px;
 }
 
 .wc-block-mini-cart__drawer .wc-block-components-quantity-selector,
@@ -203,32 +229,6 @@
 	border-radius: 0.65rem;
 	border: 1px solid var(--wp--preset--color--border);
 	background: var(--wp--preset--color--base-2);
-}
-
-.wc-block-mini-cart__drawer .wub-fs__text {
-	margin-block: 0 0.45rem;
-}
-
-.wc-block-mini-cart__drawer .wub-fs__bar {
-	display: block;
-	inline-size: 100%;
-}
-
-/* Keeps the footer below the items and fills the space with something useful. */
-.wc-block-mini-cart__drawer .wub-continue {
-	display: block;
-	margin-block-start: 0.85rem;
-	padding-block: 0.35rem;
-	color: var(--wp--preset--color--contrast-2);
-	font-size: 0.9rem;
-	font-weight: 500;
-	text-align: center;
-	text-decoration: underline;
-	text-underline-offset: 0.2em;
-}
-
-.wc-block-mini-cart__drawer .wub-continue:hover {
-	color: var(--wp--preset--color--accent);
 }
 
 /* The subtotal shows the new amount straight away; no loading shimmer over it while the request runs. */

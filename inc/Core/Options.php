@@ -174,7 +174,12 @@ final class Options {
 				'pagination' => array(
 					'type'    => 'string',
 					'default' => 'numbered',
-					'enum'    => array( 'numbered', 'load_more' ),
+					'enum'    => array( 'numbered', 'load_more', 'infinite' ),
+				),
+				'card_glass' => array(
+					'type'    => 'string',
+					'default' => 'frosted',
+					'enum'    => array( 'off', 'subtle', 'frosted' ),
 				),
 			),
 			'product'      => array(

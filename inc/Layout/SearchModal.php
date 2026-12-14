@@ -125,7 +125,7 @@ final class SearchModal {
 		?>
 		<dialog id="wub-search-modal" class="wub-search-modal" aria-label="<?php esc_attr_e( 'Search products', 'wub-shop' ); ?>">
 			<div class="wub-search-modal__shell">
-				<form class="wub-search-modal__header" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+				<form class="wub-search-modal__header" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>" data-wub-instant="1">
 					<span class="wub-search-modal__icon" aria-hidden="true">
 						<?php wub_shop_the_icon( 'search', array( 'size' => 18 ) ); ?>
 					</span>

@@ -16,7 +16,7 @@ const data = JSON.parse(
 );
 const text = ( key, fallback ) => data.i18n?.[ key ] ?? fallback;
 
-const ROOT = '.wp-block-woocommerce-product-collection';
+const ROOT = '.wub-catalogue .wp-block-woocommerce-product-collection';
 const LIST = '.wc-block-product-template';
 const PAGER = '.wp-block-query-pagination';
 const NEXT = '.wp-block-query-pagination-next';
@@ -65,11 +65,14 @@ function enhance( root ) {
 	let url = nextUrl( root );
 	let busy = false;
 
-	button.addEventListener( 'click', async () => {
+	let observer;
+
+	async function loadPage( automatic ) {
 		if ( busy || ! url ) {
 			return;
 		}
 		busy = true;
+		observer?.disconnect();
 		button.setAttribute( 'aria-disabled', 'true' );
 		button.textContent = text( 'loading', 'Loading…' );
 
@@ -85,8 +88,9 @@ function enhance( root ) {
 				await response.text(),
 				'text/html'
 			);
-			const incoming = doc.querySelector( `${ ROOT } ${ LIST }` );
-			if ( ! incoming ) {
+			const collection = doc.querySelector( ROOT );
+			const incoming = collection?.querySelector( LIST );
+			if ( ! incoming?.children.length ) {
 				throw new Error( 'No product list in response' );
 			}
 
@@ -94,16 +98,19 @@ function enhance( root ) {
 				document.importNode( item, true )
 			);
 			list.append( ...items );
-			items[ 0 ]?.querySelector( 'a' )?.focus( { preventScroll: false } );
+			if ( ! automatic ) {
+				items[ 0 ].querySelector( 'a' )?.focus();
+			}
 
-			url = nextUrl( doc );
+			url = nextUrl( collection );
 			status.textContent = text( 'loaded', 'More products loaded.' );
 
 			if ( url ) {
 				button.removeAttribute( 'aria-disabled' );
 				button.textContent = text( 'more', 'Load more products' );
+				observer?.observe( button );
 			} else {
-				wrap.hidden = true;
+				button.remove();
 			}
 		} catch {
 			// Leave the numbered links usable as the fallback.
@@ -112,7 +119,20 @@ function enhance( root ) {
 		} finally {
 			busy = false;
 		}
-	} );
+	}
+
+	button.addEventListener( 'click', () => loadPage( false ) );
+	if ( data.scroll && window.IntersectionObserver ) {
+		observer = new window.IntersectionObserver(
+			( [ entry ] ) => {
+				if ( entry.isIntersecting && button.isConnected ) {
+					loadPage( true );
+				}
+			},
+			{ rootMargin: '0px 0px 300px' }
+		);
+		observer.observe( button );
+	}
 }
 
 document.querySelectorAll( ROOT ).forEach( enhance );

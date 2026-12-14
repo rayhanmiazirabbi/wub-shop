@@ -38,7 +38,8 @@
 @media (max-width: 560px) {
 
 	.wub-store-footer .wub-footer-cols {
-		grid-template-columns: minmax(0, 1fr);
+		column-gap: 1rem;
+		overflow-wrap: anywhere;
 	}
 }
 
@@ -87,13 +88,6 @@
 	text-decoration: none;
 }
 
-.wub-store-footer a:focus-visible,
-.wub-footer-newsletter input:focus-visible,
-.wub-footer-newsletter button:focus-visible {
-	outline: 2px solid #eba938;
-	outline-offset: 2px;
-}
-
 /* Newsletter. */
 .wub-footer-newsletter__hp {
 	position: absolute;
@@ -105,11 +99,12 @@
 
 .wub-footer-newsletter__row {
 	display: flex;
+	flex-wrap: wrap;
 	gap: 0.5rem;
 }
 
 .wub-footer-newsletter input[type="email"] {
-	flex: 1;
+	flex: 1 1 9rem;
 	min-inline-size: 0;
 	padding: 0.7rem 0.9rem;
 	border: 1px solid rgb(255 255 255 / 0.25);
@@ -137,6 +132,13 @@
 
 .wub-footer-newsletter button:hover {
 	background: #f6c065;
+}
+
+.wub-store-footer a:focus-visible,
+.wub-footer-newsletter input:focus-visible,
+.wub-footer-newsletter button:focus-visible {
+	outline: 2px solid #eba938;
+	outline-offset: 2px;
 }
 
 .wub-footer-newsletter__note,

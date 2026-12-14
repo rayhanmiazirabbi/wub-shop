@@ -22,6 +22,7 @@ final class Storefront {
 		}
 		add_action( 'after_setup_theme', array( $this, 'setup' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue' ) );
+		add_action( 'woocommerce_account_dashboard', array( $this, 'account_links' ) );
 		add_filter( 'page_template_hierarchy', array( $this, 'account_template' ) );
 		add_filter( 'body_class', array( $this, 'body_class' ) );
 		add_filter( 'pre_render_block', array( $this, 'cart_link' ), 10, 2 );
@@ -36,24 +37,25 @@ final class Storefront {
 		add_action( 'woocommerce_admin_process_product_object', array( $this, 'save_video' ) );
 
 		Theme::instance()->assets()->add_module( '@wub-shop/video-facade', 'video-facade' );
-		Theme::instance()->assets()->add_module( '@wub-shop/account-tabs', 'account-tabs', static fn(): bool => is_account_page() && ! is_user_logged_in() && 'yes' === get_option( 'woocommerce_enable_myaccount_registration' ) );
+		Theme::instance()->assets()->add_module( '@wub-shop/account-tabs', 'account-tabs', static fn(): bool => is_account_page() && ( is_user_logged_in() || 'yes' === get_option( 'woocommerce_enable_myaccount_registration' ) ) );
 		Theme::instance()->assets()->add_module( '@wub-shop/product-qty', 'product-qty', static fn(): bool => is_product() );
 		Theme::instance()->assets()->add_module( '@wub-shop/variation-guard', 'variation-guard', static fn(): bool => is_product() );
 		add_filter( 'script_module_data_@wub-shop/variation-guard', array( $this, 'variation_guard_strings' ) );
 		add_filter( 'script_module_data_@wub-shop/product-qty', array( $this, 'product_qty_strings' ) );
 
 		// The module loads only on catalogue pages when the store opts in.
-		Theme::instance()->assets()->add_module( '@wub-shop/load-more', 'load-more', static fn(): bool => self::is_catalogue() && 'load_more' === Options::get( 'shop.pagination' ) );
+		Theme::instance()->assets()->add_module( '@wub-shop/load-more', 'load-more', static fn(): bool => self::is_catalogue() && 'numbered' !== Options::get( 'shop.pagination' ) );
 	}
 
 	/**
 	 * Translated labels for the load-more module.
 	 *
-	 * @return array<string, array<string, string>>
+	 * @return array{scroll: bool, i18n: array<string, string>}
 	 */
 	public function load_more_strings(): array {
 		return array(
-			'i18n' => array(
+			'scroll' => 'infinite' === Options::get( 'shop.pagination' ),
+			'i18n'   => array(
 				'more'    => __( 'Load more products', 'wub-shop' ),
 				'loading' => __( 'Loading…', 'wub-shop' ),
 				'loaded'  => __( 'More products loaded.', 'wub-shop' ),
@@ -106,14 +108,41 @@ final class Storefront {
 		}
 	}
 
+	/** Dashboard shortcuts follow the enabled WooCommerce menu items. */
+	public function account_links(): void {
+		$icons = array(
+			'orders'       => 'bag',
+			'edit-address' => 'map-pin',
+			'edit-account' => 'user',
+		);
+		echo '<div class="wub-account-links">';
+		foreach ( wc_get_account_menu_items() as $endpoint => $label ) {
+			if ( isset( $icons[ $endpoint ] ) ) {
+				echo '<a href="' . esc_url( wc_get_account_endpoint_url( $endpoint ) ) . '">';
+				wub_shop_the_icon( $icons[ $endpoint ] );
+				echo esc_html( $label );
+				wub_shop_the_icon( 'arrow-right', array( 'size' => 18 ) );
+				echo '</a>';
+			}
+		}
+		echo '</div>';
+	}
+
 	/** Load the account/legacy-checkout stylesheet only on those routes. */
 	public function enqueue(): void {
+		$rows = 'assets/css/product-rows.css';
+		wp_enqueue_style( 'wub-shop-product-rows', get_theme_file_uri( $rows ), array(), (string) filemtime( get_theme_file_path( $rows ) ) );
+
 		if ( is_account_page() || is_cart() || is_checkout() ) {
 			$file = 'assets/css/commerce-pages.css';
 			wp_enqueue_style( 'wub-shop-commerce-pages', get_theme_file_uri( $file ), array(), (string) filemtime( get_theme_file_path( $file ) ) );
 		}
 
 		if ( is_account_page() ) {
+			if ( is_user_logged_in() ) {
+				// The details form can also arrive through in-page navigation.
+				wp_enqueue_script( 'wc-password-strength-meter' );
+			}
 			$file = 'assets/css/account.css';
 			wp_enqueue_style( 'wub-shop-account', get_theme_file_uri( $file ), array( 'wub-shop-commerce-pages' ), (string) filemtime( get_theme_file_path( $file ) ) );
 		}
@@ -140,6 +169,10 @@ final class Storefront {
 	 * @return string[]
 	 */
 	public function body_class( array $classes ): array {
+		$glass = Options::get( 'shop.card_glass' );
+		if ( 'off' !== $glass ) {
+			$classes[] = 'wub-card-glass--' . $glass;
+		}
 		if ( self::is_catalogue() ) {
 			$classes[] = 'wub-catalogue--' . self::catalogue_view();
 		}

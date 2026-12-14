@@ -2,6 +2,8 @@
 
 Default search is WooCommerce's own lookup (title, content, excerpt, SKU). For large catalogues the engine plugin can send instant search to Meilisearch, Typesense or OpenSearch. It is optional: with no configuration nothing changes.
 
+The theme's header search modal uses its own WooCommerce Store API previews. Its form is marked as already handled so the engine's Instant search module does not add a second results list; the module can still enhance other product search forms.
+
 Status: the request shapes for all three engines are checked by `tests/smoke/search.php` in the engine plugin against stubbed HTTP. None has been run against a live server yet; run the checklist below on your engine before relying on it.
 
 ## Configure
