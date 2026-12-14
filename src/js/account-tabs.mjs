@@ -1,12 +1,4 @@
-/**
- * Account navigation and small-screen login / register tabs for guests
- * when registration is enabled.
- *
- * Without this module both forms stack. With it, below the desktop breakpoint a tablist
- * shows one form at a time; at desktop width the forms sit side by side and the tabs go away.
- */
-
-const desktop = window.matchMedia( '(min-width: 783px)' );
+/** Account navigation and guest tabs. Both forms remain available without JS. */
 
 /**
  * @param {HTMLElement} columns `.u-columns` wrapper holding both forms.
@@ -52,7 +44,7 @@ function enhance( columns ) {
 			const on = i === index;
 			tab.setAttribute( 'aria-selected', String( on ) );
 			tab.tabIndex = on ? 0 : -1;
-			panels[ i ].hidden = ! on && ! desktop.matches;
+			panels[ i ].hidden = ! on;
 		} );
 		if ( focus ) {
 			tabs[ index ].focus();
@@ -61,7 +53,7 @@ function enhance( columns ) {
 
 	// A failed registration reloads the page with the register form's errors: open it.
 	const start = panels[ 1 ].querySelector(
-		'.woocommerce-error, .woocommerce-invalid'
+		'.woocommerce-error, .woocommerce-invalid, #reg_email[value]:not([value=""])'
 	)
 		? 1
 		: 0;
@@ -87,25 +79,14 @@ function enhance( columns ) {
 		} );
 	} );
 
-	columns.before( list );
-	const current = () =>
-		Math.max(
-			0,
-			tabs.findIndex(
-				( t ) => 'true' === t.getAttribute( 'aria-selected' )
-			)
-		);
+	columns.prepend( list );
 	select( start, false );
-	desktop.addEventListener( 'change', () => select( current(), false ) );
 }
 
-document
-	.querySelectorAll( '.woocommerce-account .u-columns' )
-	.forEach( ( el ) => {
-		if ( ! el.classList.contains( 'woocommerce-Addresses' ) ) {
-			enhance( el );
-		}
-	} );
+const login = document.querySelector( '.woocommerce-account #customer_login' );
+if ( login ) {
+	enhance( login );
+}
 
 // WooCommerce binds visibility buttons only once, on document ready.
 function passwordButtons( panel ) {

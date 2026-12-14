@@ -48,21 +48,9 @@
 	margin-block: 0 var(--wp--preset--spacing--40);
 }
 
-/* Login and register: stacked on mobile, side by side on desktop. */
-.woocommerce-account .woocommerce .u-columns:not(.woocommerce-Addresses) {
-	display: grid;
-	gap: var(--wp--preset--spacing--60);
-	max-inline-size: 60rem;
-	margin-inline: auto;
-}
-
 .woocommerce-account .woocommerce:not(:has(.woocommerce-MyAccount-navigation)) :is(form.login, form.register, form.lost_reset_password) {
 	max-inline-size: 30rem;
 	margin-inline: auto;
-}
-
-.woocommerce-account .woocommerce .u-columns:not(.woocommerce-Addresses) :is(form.login, form.register) {
-	max-inline-size: none;
 }
 
 .woocommerce-account .woocommerce .lost_password {
@@ -342,7 +330,6 @@
 
 @media (min-width: 783px) {
 
-	.woocommerce-account .woocommerce .u-columns:not(.woocommerce-Addresses),
 	.woocommerce-account .woocommerce-Addresses {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
@@ -358,22 +345,74 @@
 	border-radius: 1.5rem;
 }
 
-/* Login/register tabs, added by the account-tabs module on small screens. */
+.woocommerce-account .entry-content > .woocommerce:has([id="customer_login"]) {
+	margin-inline: auto;
+}
+
+/* Override WooCommerce's floated columns and clearfix for guest forms. */
+.woocommerce-account .woocommerce [id="customer_login"] {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.5rem;
+	max-inline-size: 30rem;
+	margin-inline: auto;
+}
+
+.woocommerce-account [id="customer_login"]::before,
+.woocommerce-account [id="customer_login"]::after {
+	content: none;
+}
+
+.woocommerce-account [id="customer_login"] > :is(.col-1, .col-2) {
+	float: none;
+	width: 100%;
+}
+
+.woocommerce-account [id="customer_login"] > [role="tabpanel"] > h2 {
+	display: none;
+}
+
+.woocommerce-account [id="customer_login"]:has(.wub-account-tabs) {
+	gap: 0;
+	padding: clamp(1rem, 4vw, 2rem);
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: 1.5rem;
+	background: var(--wp--preset--color--base-2);
+	box-sizing: border-box;
+}
+
+.woocommerce-account [id="customer_login"] [role="tabpanel"] form {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.woocommerce-account [id="customer_login"] form .button {
+	width: 100%;
+	min-height: 46px;
+	margin: 0;
+}
+
+.woocommerce-account [id="customer_login"] .lost_password {
+	text-align: center;
+	margin: 0;
+}
+
 .wub-account-tabs {
 	display: flex;
-	gap: var(--wp--preset--spacing--20);
-	max-inline-size: 30rem;
-	margin: 0 auto var(--wp--preset--spacing--40);
-	border-block-end: 1px solid var(--wp--preset--color--border, currentcolor);
+	padding: 4px;
+	margin-bottom: 1.5rem;
+	background: var(--wp--preset--color--base);
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: 3rem;
 }
 
 .wub-account-tabs__tab {
 	flex: 1;
 	min-block-size: 44px;
-	padding: 0 var(--wp--preset--spacing--30);
 	border: 0;
-	border-block-end: 3px solid transparent;
-	background: none;
+	border-radius: inherit;
+	background: transparent;
 	color: inherit;
 	font: inherit;
 	font-weight: 600;
@@ -381,26 +420,11 @@
 }
 
 .wub-account-tabs__tab[aria-selected="true"] {
-	border-block-end-color: var(--wp--preset--color--accent);
+	background: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--base);
 }
 
 .wub-account-tabs__tab:focus-visible {
-	outline: 2px solid var(--wp--preset--color--accent);
-	outline-offset: -2px;
+	outline: 2px solid currentcolor;
+	outline-offset: -4px;
 }
-
-.woocommerce-account .woocommerce .u-columns > [role="tabpanel"] > h2 {
-	display: none;
-}
-
-@media (min-width: 783px) {
-
-	.wub-account-tabs {
-		display: none;
-	}
-
-	.woocommerce-account .woocommerce .u-columns > [role="tabpanel"] > h2 {
-		display: block;
-	}
-}
-

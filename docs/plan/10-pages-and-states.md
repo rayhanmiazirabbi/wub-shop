@@ -39,7 +39,7 @@ Templates: `page-my-account` via WC My Account block/shortcode, styled + light-t
 | Engine tabs | Wishlist, recently viewed, back-in-stock subscriptions (when modules enabled) |
 
 ### Login / register / lost password
-- Combined tabbed login + register on one screen (mobile), side-by-side on desktop.
+- Login and registration share one tabbed form area at all widths. Without JavaScript both forms stack.
 - Lost/reset password pages styled consistently.
 - Optional modal/drawer login from header account icon (`<dialog>`), falls back to page link.
 - Social login / OTP plugin compatibility (style hooks, no built-in auth).
