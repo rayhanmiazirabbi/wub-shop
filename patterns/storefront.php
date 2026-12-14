@@ -16,6 +16,7 @@
 	<!-- wp:pattern {"slug":"wub-shop/banner-slider"} /-->
 	<!-- wp:pattern {"slug":"wub-shop/category-grid"} /-->
 	<!-- wp:pattern {"slug":"wub-shop/product-tabs"} /-->
+	<!-- wp:pattern {"slug":"wub-shop/category-slider"} /-->
 	<!-- wp:pattern {"slug":"wub-shop/product-carousel"} /-->
 	<!-- wp:pattern {"slug":"wub-shop/countdown"} /-->
 	<!-- wp:pattern {"slug":"wub-shop/video-reel"} /-->

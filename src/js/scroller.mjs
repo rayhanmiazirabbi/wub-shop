@@ -1,3 +1,5 @@
+import { autoplay } from './autoplay.mjs';
+
 /**
  * Scroll row buttons. Loaded only on pages that render a `.wub-scroller`.
  *
@@ -24,9 +26,22 @@ function enhance( root ) {
 	const sign = () =>
 		'rtl' === window.getComputedStyle( track ).direction ? -1 : 1;
 
+	const schedule = autoplay( root, track, () => {
+		const atEnd =
+			Math.abs( track.scrollLeft ) >=
+			track.scrollWidth - track.clientWidth - 1;
+		const [ first, second ] = track.children;
+		if ( atEnd ) {
+			track.scrollTo( { left: 0 } );
+		} else if ( second ) {
+			track.scrollBy( { left: second.offsetLeft - first.offsetLeft } );
+		}
+	} );
+
 	function update() {
 		const max = track.scrollWidth - track.clientWidth;
 		controls.hidden = max <= 1;
+		schedule();
 		const at = Math.abs( track.scrollLeft );
 		prev.setAttribute( 'aria-disabled', String( at <= 1 ) );
 		next.setAttribute( 'aria-disabled', String( at >= max - 1 ) );

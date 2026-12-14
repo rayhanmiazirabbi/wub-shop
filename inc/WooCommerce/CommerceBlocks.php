@@ -133,6 +133,7 @@ final class CommerceBlocks {
 		wp_set_script_translations( self::EDITOR_SCRIPT, 'wub-shop' );
 
 		register_block_type( WUB_SHOP_DIR . '/blocks/category-cards' );
+		register_block_type( WUB_SHOP_DIR . '/blocks/category-slider' );
 		register_block_type( WUB_SHOP_DIR . '/blocks/product-tabs' );
 		register_block_type( WUB_SHOP_DIR . '/blocks/review-highlights' );
 		register_block_type( WUB_SHOP_DIR . '/blocks/video-reel' );

@@ -39,5 +39,6 @@ if ( ! empty( $attributes['productInquiry'] ) ) {
 }
 ?>
 <a <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by core. ?> href="<?php echo esc_url( $wub_shop_chat_url ); ?>" rel="noreferrer">
-	<?php esc_html_e( 'Chat on WhatsApp', 'wub-shop' ); ?>
+	<?php echo block_core_social_link_get_icon( 'whatsapp' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG from WordPress core. ?>
+	<span class="screen-reader-text"><?php esc_html_e( 'Chat on WhatsApp', 'wub-shop' ); ?></span>
 </a>

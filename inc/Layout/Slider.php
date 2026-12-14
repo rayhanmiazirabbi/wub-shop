@@ -17,7 +17,7 @@ use WubShop\Core\Theme;
  *
  * Slides sit in a CSS scroll-snap track, so the slider works without
  * JavaScript (swipe, trackpad, keyboard scroll). The `@wub-shop/slider`
- * module adds arrows, dots, optional autoplay with a pause button and
+ * module adds arrows, dots, optional autoplay and
  * `inert` on hidden slides; it loads only on pages that render the block.
  *
  * The first image of the first prioritised slider on a request gets

@@ -31,7 +31,7 @@ $wub_shop_slides = array(
 	),
 );
 ?>
-<!-- wp:wub-shop/slider {"align":"wide","mobileRatio":"21/9","className":"wub-hero"} -->
+<!-- wp:wub-shop/slider {"align":"wide","autoplay":true,"mobileRatio":"21/9","className":"wub-hero"} -->
 <?php foreach ( $wub_shop_slides as $wub_shop_slide ) : ?>
 	<?php
 	$wub_shop_attrs = array(

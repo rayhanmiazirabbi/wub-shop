@@ -15,6 +15,7 @@
 declare( strict_types=1 );
 
 use WubShop\Layout\Scroller;
+use WubShop\Layout\Slider;
 use WubShop\WooCommerce\CommerceBlocks;
 
 defined( 'ABSPATH' ) || exit;
@@ -101,10 +102,12 @@ if ( '' === $wub_shop_items ) {
 	return;
 }
 
-$wub_shop_wrapper = get_block_wrapper_attributes(
+$wub_shop_autoplay = $wub_shop_scroll && true === ( $attributes['autoplay'] ?? false );
+$wub_shop_wrapper  = get_block_wrapper_attributes(
 	array(
-		'class' => 'wub-category-cards is-layout-' . ( $wub_shop_scroll ? 'scroll wub-scroller' : 'grid' ),
-		'style' => sprintf( '--wub-columns:%1$d;--wub-cards-ratio:%2$s;', $wub_shop_columns, $wub_shop_ratio ),
+		'data-autoplay' => $wub_shop_autoplay ? (string) Slider::interval_ms( $attributes['interval'] ?? 6 ) : '',
+		'class'         => 'wub-category-cards is-layout-' . ( $wub_shop_scroll ? 'scroll wub-scroller' : 'grid' ),
+		'style'         => sprintf( '--wub-columns:%1$d;--wub-cards-ratio:%2$s;', $wub_shop_columns, $wub_shop_ratio ),
 	)
 );
 ?>

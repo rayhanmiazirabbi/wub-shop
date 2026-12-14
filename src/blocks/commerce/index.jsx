@@ -125,7 +125,7 @@ const LAYOUTS = [
 	{ label: __( 'Scrolling row', 'wub-shop' ), value: 'scroll' },
 ];
 
-function CategoryCardsEdit( { attributes, setAttributes } ) {
+function CategoryCardsEdit( { name, attributes, setAttributes } ) {
 	const { categories, limit, layout, columns, ratio, showCount, hideEmpty } =
 		attributes;
 	const terms = useStoreList( `${ STORE }/categories` );
@@ -176,16 +176,41 @@ function CategoryCardsEdit( { attributes, setAttributes } ) {
 					/>
 				</PanelBody>
 				<PanelBody title={ __( 'Layout', 'wub-shop' ) }>
-					<SelectControl
-						__next40pxDefaultSize
-						__nextHasNoMarginBottom
-						label={ __( 'Layout', 'wub-shop' ) }
-						value={ layout }
-						options={ LAYOUTS }
-						onChange={ ( value ) =>
-							setAttributes( { layout: value } )
-						}
-					/>
+					{ name === 'wub-shop/category-cards' && (
+						<SelectControl
+							__next40pxDefaultSize
+							__nextHasNoMarginBottom
+							label={ __( 'Layout', 'wub-shop' ) }
+							value={ layout }
+							options={ LAYOUTS }
+							onChange={ ( value ) =>
+								setAttributes( { layout: value } )
+							}
+						/>
+					) }
+					{ layout === 'scroll' && (
+						<ToggleControl
+							__nextHasNoMarginBottom
+							label={ __( 'Auto-scroll categories', 'wub-shop' ) }
+							checked={ attributes.autoplay }
+							onChange={ ( autoplay ) =>
+								setAttributes( { autoplay } )
+							}
+						/>
+					) }
+					{ layout === 'scroll' && attributes.autoplay && (
+						<RangeControl
+							__next40pxDefaultSize
+							__nextHasNoMarginBottom
+							label={ __( 'Seconds per scroll', 'wub-shop' ) }
+							min={ 3 }
+							max={ 15 }
+							value={ attributes.interval }
+							onChange={ ( interval ) =>
+								setAttributes( { interval: interval ?? 6 } )
+							}
+						/>
+					) }
 					<RangeControl
 						__next40pxDefaultSize
 						__nextHasNoMarginBottom
@@ -216,7 +241,7 @@ function CategoryCardsEdit( { attributes, setAttributes } ) {
 			</InspectorControls>
 			<div { ...useBlockProps() }>
 				<Preview
-					block="wub-shop/category-cards"
+					block={ name }
 					attributes={ attributes }
 					empty={ __(
 						'No product categories to show yet.',
@@ -475,6 +500,10 @@ function ReviewHighlightsEdit( { attributes, setAttributes } ) {
 const save = () => null;
 
 registerBlockType( 'wub-shop/category-cards', {
+	edit: CategoryCardsEdit,
+	save,
+} );
+registerBlockType( 'wub-shop/category-slider', {
 	edit: CategoryCardsEdit,
 	save,
 } );

@@ -91,28 +91,6 @@ if ( $wub_shop_autoplay ) {
 				<?php wub_shop_the_icon( 'chevron-right', array( 'size' => 20 ) ); ?>
 			</button>
 			<div class="wub-slider__nav">
-				<?php if ( $wub_shop_autoplay ) : ?>
-					<button type="button" class="wub-slider__pause" data-label-pause="<?php esc_attr_e( 'Pause slideshow', 'wub-shop' ); ?>" data-label-play="<?php esc_attr_e( 'Play slideshow', 'wub-shop' ); ?>" aria-label="<?php esc_attr_e( 'Pause slideshow', 'wub-shop' ); ?>">
-						<?php
-						wub_shop_the_icon(
-							'pause',
-							array(
-								'size'  => 16,
-								'class' => 'wub-slider__icon-pause',
-							)
-						);
-						?>
-						<?php
-						wub_shop_the_icon(
-							'play',
-							array(
-								'size'  => 16,
-								'class' => 'wub-slider__icon-play',
-							)
-						);
-						?>
-					</button>
-				<?php endif; ?>
 				<div class="wub-slider__dots" role="group" aria-label="<?php esc_attr_e( 'Choose slide', 'wub-shop' ); ?>">
 					<?php for ( $wub_shop_i = 1; $wub_shop_i <= $wub_shop_count; $wub_shop_i++ ) : ?>
 						<button type="button" class="wub-slider__dot" aria-label="<?php echo esc_attr( sprintf( /* translators: 1: slide number, 2: number of slides. */ __( 'Slide %1$d of %2$d', 'wub-shop' ), $wub_shop_i, $wub_shop_count ) ); ?>"<?php echo 1 === $wub_shop_i ? ' aria-current="true"' : ''; ?>></button>

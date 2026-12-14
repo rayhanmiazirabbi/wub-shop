@@ -39,7 +39,6 @@
 :where(
 	.wub-slider__dot,
 	.wub-slider__arrow,
-	.wub-slider__pause,
 	.wub-scroller__button,
 	.wub-login__close,
 	.wub-search-modal__close,
@@ -60,7 +59,6 @@
 
 	:where(
 		.wub-slider__arrow,
-		.wub-slider__pause,
 		.wub-scroller__button,
 		.wub-login__close,
 		.wub-search-modal__close,

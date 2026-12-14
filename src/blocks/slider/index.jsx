@@ -110,7 +110,7 @@ function SliderEdit( { attributes, setAttributes } ) {
 						__nextHasNoMarginBottom
 						label={ __( 'Play automatically', 'wub-shop' ) }
 						help={ __(
-							'Adds a pause button. Stops on hover, focus, when off screen and for visitors who prefer reduced motion.',
+							'Stops on hover, focus, when off screen and for visitors who prefer reduced motion.',
 							'wub-shop'
 						) }
 						checked={ autoplay }
