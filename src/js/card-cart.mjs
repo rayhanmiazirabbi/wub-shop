@@ -442,6 +442,30 @@ async function openOptions( trigger, id, action ) {
 	}
 }
 
+/**
+ * Share pending state and feedback across controls for the same item.
+ *
+ * @param {HTMLElement} trigger Product or card button.
+ * @param {Object}      item    Store API item.
+ * @param {HTMLElement} sticky  Optional floating button.
+ */
+async function submitItem( trigger, item, sticky ) {
+	if ( trigger.getAttribute( 'aria-busy' ) === 'true' ) {
+		return;
+	}
+	trigger.setAttribute( 'aria-busy', 'true' );
+	sticky?.setAttribute( 'aria-busy', 'true' );
+	try {
+		await enqueueItem( item );
+		added( trigger );
+	} catch ( error ) {
+		announce( ( error.code && error.message ) || labels.cartError );
+	} finally {
+		trigger.removeAttribute( 'aria-busy' );
+		sticky?.removeAttribute( 'aria-busy' );
+	}
+}
+
 if ( config.add ) {
 	const region = element( 'div', {
 		className: 'wub-toast-region wub-card-cart-status',
@@ -450,6 +474,49 @@ if ( config.add ) {
 	status.setAttribute( 'role', 'status' );
 	region.append( status );
 	document.body.append( region );
+
+	// Quick Buy forwards sticky clicks to this same WooCommerce submit button.
+	document.addEventListener( 'submit', ( event ) => {
+		const form = event.target;
+		const button = event.submitter;
+		if (
+			event.defaultPrevented ||
+			! form.matches( '.wub-product-summary form.cart' ) ||
+			! button?.matches( '.single_add_to_cart_button:not(.wub-buy-now)' )
+		) {
+			return;
+		}
+		const data = new window.FormData( form, button );
+		const id = Number(
+			data.get( 'variation_id' ) || data.get( 'add-to-cart' )
+		);
+		const quantity = Number( data.get( 'quantity' ) );
+		if ( ! id || ! quantity ) {
+			return;
+		}
+		// Leave grouped products and extension-specific fields to WooCommerce.
+		const variation = [];
+		for ( const [ name, value ] of data ) {
+			if ( name.startsWith( 'attribute_' ) ) {
+				variation.push( { attribute: name.slice( 10 ), value } );
+			} else if (
+				! [
+					'quantity',
+					'add-to-cart',
+					'product_id',
+					'variation_id',
+				].includes( name )
+			) {
+				return;
+			}
+		}
+		event.preventDefault();
+		submitItem(
+			button,
+			{ id, quantity, variation },
+			document.querySelector( '.wub-sticky__btn' )
+		);
+	} );
 
 	// Capture before WooCommerce's link, Interactivity API or classic AJAX handler.
 	document.addEventListener(
@@ -497,17 +564,8 @@ if ( config.add ) {
 				return;
 			}
 
-			trigger.setAttribute( 'aria-busy', 'true' );
-			try {
-				const quantity =
-					Number( trigger.dataset.quantity ) || undefined;
-				await enqueueItem( { id, quantity } );
-				added( trigger );
-			} catch ( error ) {
-				announce( ( error.code && error.message ) || labels.cartError );
-			} finally {
-				trigger.removeAttribute( 'aria-busy' );
-			}
+			const quantity = Number( trigger.dataset.quantity ) || undefined;
+			await submitItem( trigger, { id, quantity } );
 		},
 		true
 	);

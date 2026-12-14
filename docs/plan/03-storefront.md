@@ -64,7 +64,7 @@ Foundation: WooCommerce **Product Collection** and **Product Filters** blocks (I
 | Variation gallery | Multiple images per variation | E |
 | Product videos | Facade; load player on click | T |
 | 360° viewer | Optional | E |
-| Sticky add to cart | Desktop + mobile | E |
+| Sticky add to cart | Desktop + mobile, above mobile navigation. Both buttons use the Store API for simple and selected variable products. Grouped and custom forms retain native submission. | E |
 | Buy now | Straight to checkout | E |
 | Size guide | Product/category specific | E |
 | Dynamic stock status | Real availability | WC/T |

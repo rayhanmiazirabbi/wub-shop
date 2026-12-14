@@ -339,9 +339,9 @@
 	border-block-start: 1px solid var(--wp--preset--color--border);
 }
 
-/* Floating sticky add-to-cart bar styled like Auroveil's centered pill bar. */
-.wub-product ~ .wub-sticky,
-.wub-sticky {
+/* Keep the product bar above navigation and confirmations above the bar. */
+body .wub-sticky {
+	box-sizing: border-box;
 	inset-inline: 1rem;
 	inset-block-end: 1.25rem;
 	max-inline-size: 42rem;
@@ -352,9 +352,56 @@
 	box-shadow: 0 12px 36px rgb(47 53 36 / 0.16);
 }
 
-.wub-sticky .button {
+.wub-sticky .wub-sticky__btn {
+	flex: none;
+	min-block-size: 2.75rem;
+	background: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--base);
+	font: inherit;
+	font-weight: 600;
+	border: 0;
+	cursor: pointer;
 	border-radius: 999px;
 	padding-inline: 1.35rem;
+}
+
+.wub-sticky .wub-sticky__btn:hover {
+	background: var(--wp--preset--color--contrast);
+}
+
+.wub-sticky__price ins {
+	color: var(--wp--preset--color--sale);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.wub-sticky__price del {
+	font-size: 0.8em;
+	opacity: 0.75;
+}
+
+:is(.wub-sticky__btn, .single_add_to_cart_button)[aria-busy="true"] {
+	cursor: progress;
+	opacity: 0.65;
+}
+
+body:has(.wub-sticky:not([hidden])) .wub-card-cart-status {
+	inset-block-end: 7rem;
+}
+
+@media (max-width: 599px) {
+	body:has(.wub-mobile-shop-nav) .wub-sticky {
+		inset-inline: 0.75rem;
+		inset-block-end: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+		gap: 0.5rem;
+		border-radius: 1.5rem;
+		padding: 0.5rem 0.5rem 0.5rem 1rem;
+		font-size: 0.875rem;
+	}
+
+	body:has(.wub-mobile-shop-nav):has(.wub-sticky:not([hidden])) .wub-card-cart-status {
+		inset-block-end: calc(11rem + env(safe-area-inset-bottom, 0px));
+	}
 }
 
 @media (min-width: 782px) {
