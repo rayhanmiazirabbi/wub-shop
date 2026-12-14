@@ -26,7 +26,7 @@ if ( ! class_exists( 'WooCommerce' ) && '' === $wub_shop_switchers ) {
 	<?php if ( class_exists( 'WooCommerce' ) ) : ?>
 	<!-- wp:search {"label":"<?php echo esc_attr_x( 'Search', 'product search', 'wub-shop' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search products…', 'wub-shop' ); ?>","buttonUseIcon":true,"query":{"post_type":"product"},"className":"wub-desktop-search"} /-->
 	<!-- wp:details {"className":"wub-product-search"} -->
-	<details class="wp-block-details wub-product-search"><summary title="<?php echo esc_attr_x( 'Search', 'product search', 'wub-shop' ); ?>" aria-label="<?php echo esc_attr_x( 'Search', 'product search', 'wub-shop' ); ?>"><?php wub_shop_the_icon( 'search', array( 'size' => 20 ) ); ?><span class="screen-reader-text"><?php esc_html_e( 'Search', 'wub-shop' ); ?></span></summary>
+	<details class="wp-block-details wub-product-search"><summary><?php echo esc_html_x( 'Search', 'product search', 'wub-shop' ); ?></summary>
 		<!-- wp:pattern {"slug":"woocommerce/product-search-form"} /-->
 	</details>
 	<!-- /wp:details -->

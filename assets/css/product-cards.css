@@ -305,3 +305,18 @@
 	font: 1.5rem/1 sans-serif;
 	cursor: pointer;
 }
+
+/*
+ * Editor canvas: each block sits in a positioned wrapper (plus a
+ * `components-disabled` wrapper for the button), which would anchor the
+ * absolutely placed cart button to itself instead of the card.
+ */
+.editor-styles-wrapper .wc-block-product > .wp-block-woocommerce-product-button,
+.editor-styles-wrapper .wc-block-product > .wp-block-woocommerce-product-button > .components-disabled {
+	position: static;
+}
+
+/* The editor button has bare text (no inner span to hide); the icon comes from ::before. */
+.editor-styles-wrapper .wp-block-woocommerce-product-collection:not(.wub-catalogue--list *) .wc-block-product .wc-block-components-product-button__button.add_to_cart_button {
+	font-size: 0 !important;
+}

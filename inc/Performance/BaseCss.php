@@ -39,6 +39,26 @@ final class BaseCss {
 	 */
 	public function register(): void {
 		add_action( 'wp_head', array( $this, 'print_style' ), 2 );
+		add_action( 'enqueue_block_assets', array( $this, 'editor_style' ) );
+	}
+
+	/**
+	 * Give the editor canvas the same resets (box-sizing, media sizing, screen
+	 * reader text) so blocks lay out as they do on the front end. Device
+	 * visibility rules are left out so hidden blocks stay editable.
+	 */
+	public function editor_style(): void {
+		if ( ! is_admin() ) {
+			return;
+		}
+		$css = apply_filters( 'wub_shop_base_css', self::load( WUB_SHOP_DIR . '/' . self::FILE ) );
+		$css = is_string( $css ) ? self::minify( $css ) : '';
+		if ( '' === $css ) {
+			return;
+		}
+		wp_register_style( 'wub-shop-base-editor', false, array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Inline only.
+		wp_add_inline_style( 'wub-shop-base-editor', $css );
+		wp_enqueue_style( 'wub-shop-base-editor' );
 	}
 
 	/**

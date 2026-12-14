@@ -527,3 +527,28 @@
 		gap: 0.6rem;
 	}
 }
+
+/*
+ * Editor canvas: the carousel classes are added by PHP on render, so mirror
+ * the scroll row for the Product Collection "Carousel" style here.
+ */
+.editor-styles-wrapper .wp-block-woocommerce-product-collection.is-style-carousel .wc-block-product-template {
+	display: flex;
+	gap: var(--wp--preset--spacing--40);
+	padding-block-end: var(--wp--preset--spacing--20);
+	overflow-x: auto;
+	scrollbar-width: thin;
+}
+
+.editor-styles-wrapper .wp-block-woocommerce-product-collection.is-style-carousel .wc-block-product-template > * {
+	flex: 0 0 calc((100% - 4 * var(--wp--preset--spacing--40)) / 4.25);
+	min-inline-size: 0;
+	margin: 0;
+}
+
+@media (max-width: 781px) {
+
+	.editor-styles-wrapper .wp-block-woocommerce-product-collection.is-style-carousel .wc-block-product-template > * {
+		flex-basis: calc((100% - 2 * var(--wp--preset--spacing--40)) / 2.3);
+	}
+}

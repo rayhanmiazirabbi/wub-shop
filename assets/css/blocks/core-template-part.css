@@ -23,6 +23,24 @@
 	cursor: pointer;
 }
 
+/*
+ * Mobile search toggle. The summary holds plain "Search" text so core/details
+ * markup stays valid in the editor; the text is hidden visually (still read by
+ * screen readers) and the magnifier is drawn with a mask.
+ */
+.wub-product-search > summary {
+	font-size: 0;
+}
+
+.wub-product-search > summary::before {
+	content: "";
+	inline-size: 20px;
+	block-size: 20px;
+	background-color: currentcolor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m16.5 16.5 4.5 4.5'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m16.5 16.5 4.5 4.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
 .wub-product-search > form {
 	position: absolute;
 	z-index: var(--wp--custom--z-index--modal);

@@ -22,7 +22,11 @@ $wub_shop_view = \WubShop\WooCommerce\Storefront::catalogue_view();
 			<div class="wp-block-woocommerce-product-filter-removable-chips wc-block-product-filter-removable-chips"></div>
 			<!-- /wp:woocommerce/product-filter-removable-chips -->
 			<!-- wp:woocommerce/product-filter-clear-button -->
-			<div class="wp-block-woocommerce-product-filter-clear-button wp-block-button"><a class="wp-block-button__link wp-element-button"><?php esc_html_e( 'Clear filters', 'wub-shop' ); ?></a></div>
+			<!-- wp:buttons {"layout":{"type":"flex","verticalAlignment":"stretched"}} -->
+			<div class="wp-block-buttons"><!-- wp:button {"className":"wc-block-product-filter-clear-button is-style-outline"} -->
+			<div class="wp-block-button wc-block-product-filter-clear-button is-style-outline"><a class="wp-block-button__link wp-element-button"><?php esc_html_e( 'Clear filters', 'wub-shop' ); ?></a></div>
+			<!-- /wp:button --></div>
+			<!-- /wp:buttons -->
 			<!-- /wp:woocommerce/product-filter-clear-button -->
 		</div>
 		<!-- /wp:woocommerce/product-filter-active -->

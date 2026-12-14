@@ -136,18 +136,29 @@ final class AssetManager {
 
 	/**
 	 * Enqueue a plain stylesheet shipped in the theme (not built by webpack)
-	 * on every front-end request. Versioned by file modification time.
+	 * on every front-end request and inside the block editor canvas, so the
+	 * editor matches the front end. Versioned by file modification time.
 	 *
 	 * @param string $handle   Style handle.
 	 * @param string $relative Theme-relative path, e.g. `assets/css/a11y.css`.
 	 */
 	public function enqueue_theme_file( string $handle, string $relative ): void {
+		$enqueue = static function () use ( $handle, $relative ): void {
+			$path = WUB_SHOP_DIR . '/' . $relative;
+			if ( is_readable( $path ) ) {
+				wp_enqueue_style( $handle, get_theme_file_uri( $relative ), array(), (string) filemtime( $path ) );
+			}
+		};
+
+		// Front end: priority 20 keeps these after block styles in the cascade.
+		add_action( 'wp_enqueue_scripts', $enqueue, 20 );
+
+		// Editor: `enqueue_block_assets` styles are copied into the iframed canvas.
 		add_action(
-			'wp_enqueue_scripts',
-			static function () use ( $handle, $relative ): void {
-				$path = WUB_SHOP_DIR . '/' . $relative;
-				if ( is_readable( $path ) ) {
-					wp_enqueue_style( $handle, get_theme_file_uri( $relative ), array(), (string) filemtime( $path ) );
+			'enqueue_block_assets',
+			static function () use ( $enqueue ): void {
+				if ( is_admin() ) {
+					$enqueue();
 				}
 			},
 			20
