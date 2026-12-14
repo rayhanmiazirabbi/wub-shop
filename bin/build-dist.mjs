@@ -17,7 +17,7 @@
  * Windows backslashes, and timestamps come from the commit for reproducible
  * archives.
  */
-/* eslint-disable no-console */
+/* eslint-disable no-console, no-bitwise -- CLI output; the zip writer packs binary headers. */
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import {
@@ -27,7 +27,7 @@ import {
 	readdirSync,
 	writeFileSync,
 } from 'node:fs';
-import { join, relative, sep } from 'node:path';
+import { join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { crc32, deflateRawSync } from 'node:zlib';
 
@@ -135,7 +135,9 @@ function walk( dir ) {
 		if ( entry.isDirectory() ) {
 			return walk( full );
 		}
-		return entry.isFile() ? [ relative( ROOT, full ).split( sep ).join( '/' ) ] : [];
+		return entry.isFile()
+			? [ relative( ROOT, full ).split( sep ).join( '/' ) ]
+			: [];
 	} );
 }
 
@@ -146,7 +148,9 @@ function walk( dir ) {
  * @return {boolean} Include vendor/.
  */
 function vendorNeeded() {
-	const composer = JSON.parse( readFileSync( join( ROOT, 'composer.json' ), 'utf8' ) );
+	const composer = JSON.parse(
+		readFileSync( join( ROOT, 'composer.json' ), 'utf8' )
+	);
 	const runtime = Object.keys( composer.require ?? {} ).filter(
 		( name ) => name !== 'php' && ! name.startsWith( 'ext-' )
 	);
@@ -155,10 +159,14 @@ function vendorNeeded() {
 	}
 	const installed = join( ROOT, 'vendor/composer/installed.json' );
 	if ( ! existsSync( installed ) ) {
-		fail( `runtime dependencies (${ runtime.join( ', ' ) }) need "composer install --no-dev" first` );
+		fail(
+			`runtime dependencies (${ runtime.join( ', ' ) }) need "composer install --no-dev" first`
+		);
 	}
 	if ( JSON.parse( readFileSync( installed, 'utf8' ) ).dev !== false ) {
-		fail( 'vendor/ contains dev packages; run "composer install --no-dev" first' );
+		fail(
+			'vendor/ contains dev packages; run "composer install --no-dev" first'
+		);
 	}
 	return true;
 }
@@ -182,7 +190,9 @@ function changelogSection( version ) {
 	if ( start < 0 ) {
 		return '';
 	}
-	const end = lines.findIndex( ( line, i ) => i > start && /^## /.test( line ) );
+	const end = lines.findIndex(
+		( line, i ) => i > start && /^## /.test( line )
+	);
 	return lines
 		.slice( start + 1, end < 0 ? undefined : end )
 		.join( '\n' )
@@ -245,7 +255,7 @@ function changelogHtml( version, markdown ) {
  * Build a zip archive in memory.
  *
  * @param {{name:string,data:Buffer|null}[]} entries Sorted entries; data null = directory.
- * @param {Date}                              date    Timestamp for every entry.
+ * @param {Date}                             date    Timestamp for every entry.
  * @return {Buffer} Zip bytes.
  */
 function zip( entries, date ) {
@@ -297,7 +307,9 @@ function zip( entries, date ) {
 		central.writeUInt32LE( raw.length, 24 );
 		central.writeUInt16LE( nameBuf.length, 28 );
 		central.writeUInt32LE(
-			data ? ( 0o100644 << 16 ) >>> 0 : ( ( 0o40755 << 16 ) | 0x10 ) >>> 0,
+			data
+				? ( 0o100644 << 16 ) >>> 0
+				: ( ( 0o40755 << 16 ) | 0x10 ) >>> 0,
 			38
 		);
 		central.writeUInt32LE( offset, 42 );
@@ -327,9 +339,13 @@ const version = header( style, 'Version' );
 if ( ! /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/.test( version ) ) {
 	fail( `style.css Version "${ version }" is not SemVer` );
 }
-const pkgVersion = JSON.parse( readFileSync( join( ROOT, 'package.json' ), 'utf8' ) ).version;
+const pkgVersion = JSON.parse(
+	readFileSync( join( ROOT, 'package.json' ), 'utf8' )
+).version;
 if ( pkgVersion !== version ) {
-	fail( `package.json version ${ pkgVersion } does not match style.css ${ version }` );
+	fail(
+		`package.json version ${ pkgVersion } does not match style.css ${ version }`
+	);
 }
 if ( args.tag !== undefined && args.tag !== `v${ version }` ) {
 	fail( `tag "${ args.tag }" does not match style.css Version ${ version }` );
@@ -374,7 +390,9 @@ for ( const path of REQUIRED ) {
 }
 const leaked = files.filter( ( path ) => FORBIDDEN.test( path ) );
 if ( leaked.length ) {
-	fail( `development files would ship: ${ leaked.slice( 0, 10 ).join( ', ' ) }` );
+	fail(
+		`development files would ship: ${ leaked.slice( 0, 10 ).join( ', ' ) }`
+	);
 }
 
 // Every module/style the PHP registers must exist in the build, or the page
@@ -382,7 +400,10 @@ if ( leaked.length ) {
 const missingBuild = new Set();
 const registration = /->add_(module|style)\(\s*'[^']+',\s*'([^']+)'/g;
 for ( const path of files.filter( ( p ) => p.endsWith( '.php' ) ) ) {
-	for ( const [ , kind, entry ] of readFileSync( join( ROOT, path ), 'utf8' ).matchAll( registration ) ) {
+	for ( const [ , kind, entry ] of readFileSync(
+		join( ROOT, path ),
+		'utf8'
+	).matchAll( registration ) ) {
 		const built = `assets/build/${ entry }.${ kind === 'module' ? 'js' : 'css' }`;
 		if ( ! files.includes( built ) ) {
 			missingBuild.add( `${ built } (${ path })` );
@@ -390,7 +411,9 @@ for ( const path of files.filter( ( p ) => p.endsWith( '.php' ) ) ) {
 	}
 }
 if ( missingBuild.size ) {
-	fail( `registered assets missing from the build: ${ [ ...missingBuild ].join( ', ' ) }` );
+	fail(
+		`registered assets missing from the build: ${ [ ...missingBuild ].join( ', ' ) }`
+	);
 }
 
 // --- Archive --------------------------------------------------------------
@@ -408,7 +431,9 @@ const entries = [
 		name: `${ SLUG }/${ path }`,
 		data: readFileSync( join( ROOT, path ) ),
 	} ) ),
-].sort( ( a, b ) => ( a.name < b.name ? -1 : a.name > b.name ? 1 : 0 ) );
+].sort( ( a, b ) =>
+	Buffer.compare( Buffer.from( a.name ), Buffer.from( b.name ) )
+);
 
 const commitTime = Number( git( 'log', '-1', '--format=%ct' ).trim() ) * 1000;
 const date = new Date( commitTime );
@@ -443,10 +468,13 @@ const manifest = {
 	changelog_html: notes ? changelogHtml( version, notes ) : '',
 };
 
-const out = join( ROOT, args.out || 'dist' );
+const out = resolve( ROOT, args.out || 'dist' );
 mkdirSync( out, { recursive: true } );
 writeFileSync( join( out, zipName ), archive );
-writeFileSync( join( out, `${ zipName }.sha256` ), `${ sha256 }  ${ zipName }\n` );
+writeFileSync(
+	join( out, `${ zipName }.sha256` ),
+	`${ sha256 }  ${ zipName }\n`
+);
 writeFileSync(
 	join( out, prerelease ? 'info-beta.json' : 'info.json' ),
 	`${ JSON.stringify( manifest, null, '\t' ) }\n`
@@ -459,10 +487,14 @@ for ( const path of files ) {
 	top[ key ] = ( top[ key ] ?? 0 ) + 1;
 }
 console.log( `Built ${ relative( ROOT, join( out, zipName ) ) }` );
-console.log( `  ${ files.length } files, ${ ( archive.length / 1024 ).toFixed( 1 ) } KiB, sha256 ${ sha256 }` );
+console.log(
+	`  ${ files.length } files, ${ ( archive.length / 1024 ).toFixed( 1 ) } KiB, sha256 ${ sha256 }`
+);
 console.log(
 	`  ${ Object.entries( top )
 		.map( ( [ k, n ] ) => ( n > 1 ? `${ k } (${ n })` : k ) )
 		.join( ', ' ) }`
 );
-console.log( `  manifest ${ prerelease ? 'info-beta.json' : 'info.json' } for ${ repo }` );
+console.log(
+	`  manifest ${ prerelease ? 'info-beta.json' : 'info.json' } for ${ repo }`
+);
