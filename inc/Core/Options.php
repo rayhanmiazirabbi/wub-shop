@@ -74,12 +74,12 @@ final class Options {
 				),
 			),
 			'footer'       => array(
-				'variant' => array(
+				'variant'   => array(
 					'type'    => 'string',
 					'default' => 'default',
 					'enum'    => array( 'default', 'minimal' ),
 				),
-				'facebook' => array(
+				'facebook'  => array(
 					'type'    => 'string',
 					'default' => '',
 					'pattern' => '^https?:\\/\\/[^\\s]+$',
@@ -89,17 +89,17 @@ final class Options {
 					'default' => '',
 					'pattern' => '^https?:\\/\\/[^\\s]+$',
 				),
-				'youtube' => array(
+				'youtube'   => array(
 					'type'    => 'string',
 					'default' => '',
 					'pattern' => '^https?:\\/\\/[^\\s]+$',
 				),
-				'tiktok' => array(
+				'tiktok'    => array(
 					'type'    => 'string',
 					'default' => '',
 					'pattern' => '^https?:\\/\\/[^\\s]+$',
 				),
-				'x' => array(
+				'x'         => array(
 					'type'    => 'string',
 					'default' => '',
 					'pattern' => '^https?:\\/\\/[^\\s]+$',
@@ -194,18 +194,40 @@ final class Options {
 				),
 			),
 			'checkout'     => array(
-				'cart_drawer' => array(
+				'cart_drawer'         => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
-				'layout'      => array(
+				'layout'              => array(
 					'type'    => 'string',
 					'default' => 'two-column',
 					'enum'    => array( 'two-column', 'one-column', 'express-first' ),
 				),
-				'focused'     => array(
+				'focused'             => array(
 					'type'    => 'boolean',
 					'default' => true,
+				),
+				'sticky_place_order'  => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'editable_summary'    => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'cross_sells'         => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'cross_sell_products' => array(
+					'type'    => 'string',
+					'default' => '',
+					'pattern' => '^[0-9,\s]*$',
+				),
+				'cross_sell_category' => array(
+					'type'    => 'string',
+					'default' => '',
+					'pattern' => '^[^<>"\'&]*$',
 				),
 			),
 			'performance'  => array(

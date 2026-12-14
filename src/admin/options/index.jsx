@@ -292,6 +292,49 @@ const GROUPS = [
 					'wub-shop'
 				),
 			},
+			{
+				key: 'sticky_place_order',
+				type: 'toggle',
+				label: __(
+					'Keep the Place order button at the bottom on mobile',
+					'wub-shop'
+				),
+			},
+			{
+				key: 'editable_summary',
+				type: 'toggle',
+				label: __(
+					'Let shoppers change quantities in the checkout summary',
+					'wub-shop'
+				),
+			},
+			{
+				key: 'cross_sells',
+				type: 'toggle',
+				label: __( 'Show add-on products at checkout', 'wub-shop' ),
+				help: __(
+					'Uses the products or category below. When both are empty, shows the cross-sells set on the products in the cart.',
+					'wub-shop'
+				),
+			},
+			{
+				key: 'cross_sell_products',
+				type: 'text',
+				label: __( 'Add-on product IDs', 'wub-shop' ),
+				help: __(
+					'Comma-separated, shown in this order. Example: 12, 48, 103',
+					'wub-shop'
+				),
+			},
+			{
+				key: 'cross_sell_category',
+				type: 'text',
+				label: __( 'Add-on product category', 'wub-shop' ),
+				help: __(
+					'Category slug or ID. Its newest in-stock products fill the slider after the products above.',
+					'wub-shop'
+				),
+			},
 		],
 	},
 	{

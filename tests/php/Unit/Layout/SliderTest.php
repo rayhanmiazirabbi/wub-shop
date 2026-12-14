@@ -47,6 +47,19 @@ final class SliderTest extends TestCase {
 		$this->assertSame( '(min-width: 1360px) 1360px, 100vw', Slider::sizes( null ) );
 	}
 
+	public function test_ratio_value_parses_offered_values(): void {
+		$this->assertEqualsWithDelta( 21 / 9, Slider::ratio_value( '21/9', '4/5' ), 0.0001 );
+		$this->assertEqualsWithDelta( 0.8, Slider::ratio_value( '7/1', '4/5' ), 0.0001 );
+	}
+
+	public function test_cover_sizes_grow_mobile_width_for_narrow_frames(): void {
+		$desktop = Slider::sizes( 'wide' );
+		// Wide frame matching the image: no change.
+		$this->assertSame( $desktop, Slider::cover_sizes( $desktop, 21 / 9, 21 / 9 ) );
+		// Square frame: cover scales a 21:9 image to about 2.34x the viewport.
+		$this->assertSame( '(max-width: 781px) 234vw, ' . $desktop, Slider::cover_sizes( $desktop, 21 / 9, 1.0 ) );
+	}
+
 	public function test_only_one_slider_claims_priority_per_request(): void {
 		$this->assertTrue( Slider::claim_priority() );
 		$this->assertFalse( Slider::claim_priority() );

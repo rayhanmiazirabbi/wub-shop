@@ -50,8 +50,12 @@ while ( $wub_shop_tags->next_tag() ) {
 	if ( $wub_shop_priority && $wub_shop_first ) {
 		$wub_shop_tags->remove_attribute( 'loading' );
 		$wub_shop_tags->set_attribute( 'fetchpriority', 'high' );
-		$wub_shop_sizes = preg_replace( '/^auto,\s*/', '', (string) $wub_shop_tags->get_attribute( 'sizes' ) );
-		$wub_shop_tags->set_attribute( 'sizes', $wub_shop_sizes );
+		$wub_shop_sizes = (string) preg_replace( '/^auto,\s*/', '', (string) $wub_shop_tags->get_attribute( 'sizes' ) );
+		if ( '' !== $wub_shop_sizes ) {
+			$wub_shop_tags->set_attribute( 'sizes', $wub_shop_sizes );
+		} else {
+			$wub_shop_tags->remove_attribute( 'sizes' );
+		}
 		Slider::preload( (string) $wub_shop_tags->get_attribute( 'src' ), (string) $wub_shop_tags->get_attribute( 'srcset' ), (string) $wub_shop_sizes, $wub_shop_mobile );
 	} else {
 		$wub_shop_tags->set_attribute( 'loading', 'lazy' );

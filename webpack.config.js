@@ -69,6 +69,10 @@ module.exports = [
 				__dirname,
 				'src/blocks/commerce/index.jsx'
 			),
+			'checkout-extras': path.resolve(
+				__dirname,
+				'src/checkout/index.jsx'
+			),
 		},
 	},
 	...( moduleConfig

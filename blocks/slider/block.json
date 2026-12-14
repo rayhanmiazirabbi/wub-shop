@@ -35,7 +35,8 @@
 		}
 	},
 	"providesContext": {
-		"wub-shop/sliderAlign": "align"
+		"wub-shop/sliderAlign": "align",
+		"wub-shop/sliderMobileRatio": "mobileRatio"
 	},
 	"supports": {
 		"html": false,

@@ -42,6 +42,11 @@ final class Slider {
 	public const RATIOS = array( '3/1', '21/9', '16/9', '3/2', '4/3', '1/1', '4/5', '3/4', '2/3', '9/16' );
 
 	/**
+	 * Widths of the smaller copies shipped beside bundled slide artwork.
+	 */
+	public const BUNDLED_WIDTHS = array( 768, 1280 );
+
+	/**
 	 * Whether a slider already took the high-priority image this request.
 	 *
 	 * @var bool
@@ -88,6 +93,37 @@ final class Slider {
 	}
 
 	/**
+	 * Numeric width / height of a ratio attribute.
+	 *
+	 * @param mixed  $value    Attribute value, e.g. `21/9`.
+	 * @param string $fallback Ratio used when the value is not offered.
+	 */
+	public static function ratio_value( mixed $value, string $fallback ): float {
+		$ratio = is_string( $value ) && in_array( $value, self::RATIOS, true ) ? $value : $fallback;
+		$parts = array_map( 'floatval', explode( '/', $ratio ) ) + array( 1.0, 1.0 );
+		return $parts[1] > 0 ? $parts[0] / $parts[1] : 1.0;
+	}
+
+	/**
+	 * `sizes` for bundled artwork, accounting for `object-fit: cover` on mobile.
+	 *
+	 * When the mobile frame is narrower than the image, cover scales the image
+	 * past the viewport width; the mobile `sizes` grows by the same factor so
+	 * the browser never picks a copy too small to stay sharp.
+	 *
+	 * @param string $desktop      Desktop sizes from sizes().
+	 * @param float  $image_ratio  Image width / height.
+	 * @param float  $mobile_ratio Mobile frame width / height.
+	 */
+	public static function cover_sizes( string $desktop, float $image_ratio, float $mobile_ratio ): string {
+		$scale = $mobile_ratio > 0 ? $image_ratio / $mobile_ratio : 1.0;
+		if ( $scale <= 1.05 ) {
+			return $desktop;
+		}
+		return sprintf( '(max-width: 781px) %dvw, %s', (int) ceil( 100 * $scale ), $desktop );
+	}
+
+	/**
 	 * Autoplay delay in milliseconds, clamped to 3–15 seconds.
 	 *
 	 * @param mixed $seconds Attribute value.
@@ -114,6 +150,66 @@ final class Slider {
 	 */
 	public static function sizes( mixed $align ): string {
 		return 'full' === $align ? '100vw' : '(min-width: 1360px) 1360px, 100vw';
+	}
+
+	/**
+	 * Responsive candidates for bundled slide artwork.
+	 *
+	 * Bundled images have no Media Library attachment, so core cannot build a
+	 * `srcset`. Smaller copies ship beside the original as `{name}-{width}.{ext}`
+	 * (see BUNDLED_WIDTHS); every copy found on disk becomes a candidate. An
+	 * optional `{name}-mobile.{ext}` is a centre crop for the 4:5 mobile frame.
+	 *
+	 * @param string $url Image URL from the slide's `imageUrl` attribute.
+	 * @return array{srcset: string, width: int, height: int, mobile: array{url: string, width: int, height: int}|null}|null
+	 *         Null when the URL is not bundled artwork.
+	 */
+	public static function bundled_image( string $url ): ?array {
+		$base = get_theme_file_uri( 'assets/images/' );
+		if ( ! str_starts_with( $url, $base ) ) {
+			return null;
+		}
+
+		$file = rawurldecode( substr( (string) strtok( $url, '?#' ), strlen( $base ) ) );
+		if ( '' === $file || str_contains( $file, '..' ) || str_contains( $file, '/' ) ) {
+			return null;
+		}
+
+		$path = WUB_SHOP_DIR . '/assets/images/' . $file;
+		$size = is_readable( $path ) ? wp_getimagesize( $path ) : false;
+		if ( ! is_array( $size ) || empty( $size[0] ) || empty( $size[1] ) ) {
+			return null;
+		}
+
+		$name       = pathinfo( $file, PATHINFO_FILENAME );
+		$ext        = pathinfo( $file, PATHINFO_EXTENSION );
+		$candidates = array();
+		foreach ( self::BUNDLED_WIDTHS as $width ) {
+			$copy = $name . '-' . $width . '.' . $ext;
+			if ( $width < (int) $size[0] && is_readable( WUB_SHOP_DIR . '/assets/images/' . $copy ) ) {
+				$candidates[] = $base . $copy . ' ' . $width . 'w';
+			}
+		}
+		$candidates[] = $url . ' ' . (int) $size[0] . 'w';
+
+		$mobile      = null;
+		$mobile_file = $name . '-mobile.' . $ext;
+		$mobile_path = WUB_SHOP_DIR . '/assets/images/' . $mobile_file;
+		$mobile_size = is_readable( $mobile_path ) ? wp_getimagesize( $mobile_path ) : false;
+		if ( is_array( $mobile_size ) && ! empty( $mobile_size[0] ) && ! empty( $mobile_size[1] ) ) {
+			$mobile = array(
+				'url'    => $base . $mobile_file,
+				'width'  => (int) $mobile_size[0],
+				'height' => (int) $mobile_size[1],
+			);
+		}
+
+		return array(
+			'srcset' => implode( ', ', $candidates ),
+			'width'  => (int) $size[0],
+			'height' => (int) $size[1],
+			'mobile' => $mobile,
+		);
 	}
 
 	/**

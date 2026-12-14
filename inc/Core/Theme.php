@@ -32,12 +32,16 @@ use WubShop\Performance\BaseCss;
 use WubShop\Performance\FontPreload;
 use WubShop\Performance\HeadCleanup;
 use WubShop\Performance\ImageSizes;
+use WubShop\Performance\InlineStyles;
 use WubShop\Performance\LcpImage;
 use WubShop\Performance\LegacyWooStyles;
 use WubShop\Performance\MiniCartStyles;
+use WubShop\Performance\ProductStoreData;
 use WubShop\Performance\SpeculationRules;
 use WubShop\Performance\StorefrontScripts;
 use WubShop\WooCommerce\CartHeader;
+use WubShop\WooCommerce\CategoryList;
+use WubShop\WooCommerce\CheckoutExtras;
 use WubShop\WooCommerce\CommerceBlocks;
 use WubShop\WooCommerce\PriceFormat;
 use WubShop\WooCommerce\Storefront;
@@ -106,6 +110,8 @@ final class Theme {
 		( new LegacyWooStyles() )->register();
 		( new StorefrontScripts() )->register();
 		( new MiniCartStyles() )->register();
+		( new InlineStyles() )->register();
+		( new ProductStoreData() )->register();
 		( new SpeculationRules() )->register();
 		( new Header() )->register();
 		( new MegaMenu() )->register();
@@ -123,9 +129,11 @@ final class Theme {
 		( new Rest() )->register();
 		( new BlockStyles() )->register();
 		( new Storefront() )->register();
+		( new CategoryList() )->register();
 		( new CommerceBlocks() )->register();
 		( new PriceFormat() )->register();
 		( new CartHeader() )->register();
+		( new CheckoutExtras() )->register();
 		( new StoreNotice() )->register();
 
 		// Load core block CSS only for blocks present on the page.
