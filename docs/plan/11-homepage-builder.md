@@ -55,6 +55,7 @@ AI photo / natural-language search is Phase 6, out of scope.
 - Brand logos grid/marquee (marquee off under reduced motion).
 - Social gallery and Journal patterns.
 - `chat-button`: WhatsApp link from theme option, no third-party script.
+  The single product template uses `productInquiry` to prefill the product name, optional SKU and permalink beside Compare. Customers send the message in WhatsApp.
 
 ### E. Promotions placement
 - Patterns wrapping engine countdown and popup, with fallback when engine inactive.

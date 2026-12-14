@@ -3,6 +3,12 @@
 	"apiVersion": 3,
 	"name": "wub-shop/chat-button",
 	"title": "Chat Button",
+	"attributes": {
+		"productInquiry": {
+			"type": "boolean",
+			"default": false
+		}
+	},
 	"category": "woocommerce",
 	"textdomain": "wub-shop",
 	"supports": {

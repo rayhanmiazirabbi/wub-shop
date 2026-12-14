@@ -313,7 +313,14 @@
 	display: none;
 }
 
-.wub-product-actions :is(.wub-wl-btn, .wub-cmp-btn, .wub-sg button) {
+.wub-product-actions .wp-block-wub-shop-chat-button {
+	position: static;
+	box-shadow: none;
+	color: #117441;
+	text-decoration: none;
+}
+
+.wub-product-actions :is(.wub-wl-btn, .wub-cmp-btn, .wub-sg button, .wp-block-wub-shop-chat-button) {
 	border: 1px solid var(--wp--preset--color--border);
 	border-radius: 99px;
 	padding: 0.5rem 1rem;
@@ -322,7 +329,7 @@
 	transition: background-color 150ms ease, border-color 150ms ease;
 }
 
-.wub-product-actions :is(.wub-wl-btn, .wub-cmp-btn, .wub-sg button):hover {
+.wub-product-actions :is(.wub-wl-btn, .wub-cmp-btn, .wub-sg button, .wp-block-wub-shop-chat-button):hover {
 	background: var(--wp--preset--color--base-2);
 	border-color: var(--wp--preset--color--border-strong);
 }
