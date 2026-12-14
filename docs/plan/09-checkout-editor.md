@@ -16,10 +16,11 @@ Select a preset in **Appearance → WUB Shop → Cart & checkout**. The theme ap
 
 | Preset | Description |
 | --- | --- |
-| Classic two-column | Fields left, sticky order summary right (default) |
+| Classic two-column | Single page with fields left and sticky summary right in equal columns from 960px (default) |
 | One column | Mobile-like on all screens, summary collapsible on top |
-| Multistep | Contact → Shipping → Payment steps with progress bar (engine module, progressive enhancement over single-page block) |
-| Express first | Express payment buttons prominent at top, then compact form |
+| Express first | Same single-page split with express payment buttons at the top |
+
+The theme skips the engine's step navigation script while retaining its field adjustments. To restore step navigation with the engine module enabled, use `add_filter( 'wub_shop_multistep_checkout', '__return_true' );`.
 
 Common to all:
 - Distraction-free header (logo + secure-checkout note + help link) and minimal footer.

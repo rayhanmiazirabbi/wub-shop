@@ -126,6 +126,29 @@
 	}
 }
 
+@media (min-width: 960px) {
+
+	:is(.wub-checkout--two-column, .wub-checkout--express-first) .wc-block-checkout.wc-block-components-sidebar-layout {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: clamp(2rem, 4vw, 4rem);
+	}
+
+	:is(.wub-checkout--two-column, .wub-checkout--express-first) .wc-block-checkout > :is(.wc-block-components-main, .wc-block-components-sidebar) {
+		width: 100%;
+		min-width: 0;
+		margin: 0;
+	}
+
+	.wub-commerce-page .wc-block-checkout > .wc-block-components-main {
+		padding-inline: 0;
+	}
+
+	.wub-commerce-page .wc-block-checkout .wp-block-woocommerce-checkout-order-summary-block {
+		border: 0;
+	}
+}
+
 /* Empty states: cart page, account with no orders, no products. */
 .wub-commerce-page .wp-block-woocommerce-empty-cart-block {
 	display: grid;

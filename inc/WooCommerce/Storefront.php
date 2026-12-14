@@ -15,6 +15,13 @@ use WubShop\Core\Theme;
 /** Registers the theme's WooCommerce templates, options, and assets. */
 final class Storefront {
 
+	/** Keep the engine's address tweaks and styles, but show all checkout sections together. */
+	public function single_page_checkout(): void {
+		if ( is_checkout() && ! is_order_received_page() && ! apply_filters( 'wub_shop_multistep_checkout', false ) ) {
+			wp_dequeue_script( 'wub-engine-multistep-checkout' );
+		}
+	}
+
 	/** Register the storefront only when WooCommerce is active. */
 	public function register(): void {
 		if ( ! class_exists( 'WooCommerce' ) ) {
@@ -22,6 +29,7 @@ final class Storefront {
 		}
 		add_action( 'after_setup_theme', array( $this, 'setup' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue' ) );
+		add_action( 'wp_enqueue_scripts', array( $this, 'single_page_checkout' ), 100 );
 		add_action( 'woocommerce_account_dashboard', array( $this, 'account_links' ) );
 		add_filter( 'page_template_hierarchy', array( $this, 'account_template' ) );
 		add_filter( 'body_class', array( $this, 'body_class' ) );
