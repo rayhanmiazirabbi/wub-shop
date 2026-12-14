@@ -474,6 +474,12 @@
 	.wub-masthead .wub-header-cart .wc-block-mini-cart__button {
 		display: none;
 	}
+
+	/* Nothing left on the right once account and cart move to the bottom bar: put search
+	   there so menu | title | search stays balanced and the title sits centred. */
+	.wub-masthead:not(:has(:is(.wub-hdr-link, .wub-dark-toggle, .wp-block-wub-shop-language-switcher, .wp-block-wub-shop-currency-switcher))) .wub-product-search {
+		order: 3;
+	}
 }
 
 /* ==== Header audit: compact sticky state + current-page nav (wub-header-audit) ==== */

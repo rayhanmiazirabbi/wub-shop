@@ -65,7 +65,27 @@
 	list-style: none;
 }
 
+/*
+ * WooCommerce core floats each thumb at width: 25%, which inside this grid shrinks it to
+ * a quarter of its cell. Five classes (0,5,1) outrank core's (0,4,3)
+ * `.woocommerce div.product div.images .flex-control-thumbs li`.
+ */
+.wub-product-layout .woocommerce-product-gallery.images .flex-control-thumbs.flex-control-thumbs > li {
+	float: none;
+	clear: none;
+	inline-size: auto;
+	min-inline-size: 0;
+	margin: 0;
+}
+
 .wub-product-layout .flex-control-thumbs img {
+	display: block;
+	box-sizing: border-box;
+	inline-size: 100%;
+	block-size: auto;
+	aspect-ratio: 1;
+	object-fit: cover;
+	background: #f8f7f3;
 	border: 2px solid transparent;
 	border-radius: 0.75rem;
 	opacity: 0.65;
