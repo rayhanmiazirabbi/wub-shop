@@ -1,0 +1,197 @@
+/*
+ * Promo banners: one to four tiles. `is-layout-1-2` puts a large tile
+ * first with two stacked beside it; `is-layout-2-1` mirrors it.
+ */
+
+.wub-promo-banners {
+	--wub-promo-height: 20rem;
+	--wub-promo-gap: clamp(0.75rem, 1.65vw, 1.5rem);
+
+	display: grid;
+	grid-template-columns: repeat(var(--wub-promo-columns, 1), minmax(0, 1fr));
+	grid-auto-rows: minmax(var(--wub-promo-height), auto);
+	gap: var(--wub-promo-gap);
+}
+
+.wub-promo-banners.is-height-small {
+	--wub-promo-height: 14rem;
+}
+
+.wub-promo-banners.is-height-large {
+	--wub-promo-height: 28rem;
+}
+
+.wub-promo-banners.is-layout-2 {
+	--wub-promo-columns: 2;
+}
+
+.wub-promo-banners.is-layout-3 {
+	--wub-promo-columns: 3;
+}
+
+.wub-promo-banners.is-layout-4 {
+	--wub-promo-columns: 4;
+}
+
+.wub-promo-banners:is(.is-layout-1-2, .is-layout-2-1) {
+	grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+	grid-auto-rows: minmax(calc((var(--wub-promo-height) * 1.5 - var(--wub-promo-gap)) / 2), auto);
+}
+
+.wub-promo-banners.is-layout-2-1 {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+}
+
+.wub-promo-banners:is(.is-layout-1-2, .is-layout-2-1) > .is-large {
+	grid-row: span 2;
+}
+
+.wub-promo-banners.is-layout-2-1 > .is-large {
+	grid-column: 2;
+}
+
+.wub-promo-banners .wub-promo-tile {
+	position: relative;
+	display: flex;
+	overflow: hidden;
+	border-radius: 1rem;
+	color: var(--wp--preset--color--contrast);
+	text-decoration: none;
+	isolation: isolate;
+}
+
+.wub-promo-banners .wub-promo-tile:is(.has-accent-background-color, .has-contrast-background-color, .has-sale-background-color, .has-image) {
+	color: #fff;
+}
+
+.wub-promo-banners.is-text-top .wub-promo-tile {
+	align-items: flex-start;
+}
+
+.wub-promo-banners.is-text-center .wub-promo-tile {
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+}
+
+.wub-promo-banners.is-text-bottom .wub-promo-tile {
+	align-items: flex-end;
+}
+
+.wub-promo-tile__image {
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: cover;
+	transition: scale 450ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Shade behind the text so it stays readable on any photo. */
+.wub-promo-tile.has-image::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: linear-gradient(to top, rgb(0 0 0 / 0.62), rgb(0 0 0 / 0.05) 70%);
+}
+
+.wub-promo-banners.is-text-top .wub-promo-tile.has-image::after {
+	background: linear-gradient(to bottom, rgb(0 0 0 / 0.62), rgb(0 0 0 / 0.05) 70%);
+}
+
+.wub-promo-banners.is-text-center .wub-promo-tile.has-image::after {
+	background: rgb(0 0 0 / 0.38);
+}
+
+a.wub-promo-tile:hover .wub-promo-tile__image {
+	scale: 1.04;
+}
+
+a.wub-promo-tile:focus-visible {
+	outline: 3px solid var(--wp--preset--color--accent);
+	outline-offset: 3px;
+}
+
+.wub-promo-tile__content {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.45rem;
+	max-inline-size: 34rem;
+	padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.wub-promo-banners.is-text-center .wub-promo-tile__content {
+	align-items: center;
+}
+
+.wub-promo-tile__eyebrow {
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.wub-promo-tile__heading {
+	font-size: var(--wp--preset--font-size--x-large);
+	font-weight: 700;
+	line-height: 1.15;
+	text-wrap: balance;
+}
+
+.wub-promo-tile.is-large .wub-promo-tile__heading {
+	font-size: var(--wp--preset--font-size--xxx-large);
+}
+
+.wub-promo-tile__text {
+	font-size: 0.95rem;
+	line-height: 1.45;
+	opacity: 0.92;
+}
+
+.wub-promo-tile__button {
+	margin-block-start: 0.5rem;
+}
+
+.wub-promo-tile:is(.has-accent-background-color, .has-sale-background-color, .has-image) .wub-promo-tile__button {
+	background: #fff;
+	color: var(--wp--preset--color--contrast);
+}
+
+a.wub-promo-tile:hover .wub-promo-tile__button {
+	text-decoration: underline;
+}
+
+@media (max-width: 1023px) {
+
+	.wub-promo-banners.is-layout-4 {
+		--wub-promo-columns: 2;
+	}
+}
+
+@media (max-width: 781px) {
+
+	.wub-promo-banners,
+	.wub-promo-banners:is(.is-layout-1-2, .is-layout-2-1) {
+		grid-template-columns: minmax(0, 1fr);
+		grid-auto-rows: minmax(min(var(--wub-promo-height), 16rem), auto);
+	}
+
+	.wub-promo-banners:is(.is-layout-1-2, .is-layout-2-1) > .is-large {
+		grid-row: auto;
+		grid-column: auto;
+	}
+
+	.wub-promo-banners.is-layout-4 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.wub-promo-tile__image {
+		transition: none;
+	}
+}

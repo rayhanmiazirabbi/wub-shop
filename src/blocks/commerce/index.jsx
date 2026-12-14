@@ -6,7 +6,6 @@
  * sidebar edits the attributes. Term lists come from the Store API, the
  * same source the front end uses.
  */
-import apiFetch from '@wordpress/api-fetch';
 import {
 	InspectorControls,
 	MediaUpload,
@@ -16,109 +15,17 @@ import {
 import { registerBlockType } from '@wordpress/blocks';
 import {
 	Button,
-	Disabled,
-	FormTokenField,
 	PanelBody,
 	Placeholder,
 	RangeControl,
 	SelectControl,
-	Spinner,
 	TextControl,
 	ToggleControl,
 } from '@wordpress/components';
-import { useEffect, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
-import ServerSideRender from '@wordpress/server-side-render';
-
-const STORE = '/wc/store/v1/products';
-
-/**
- * Store API list, fetched once per path.
- *
- * @param {string|null} path Store API path, or null to skip.
- * @return {Array|null} Items, or null while loading.
- */
-function useStoreList( path ) {
-	const [ items, setItems ] = useState( null );
-	useEffect( () => {
-		if ( ! path ) {
-			setItems( [] );
-			return undefined;
-		}
-		let live = true;
-		setItems( null );
-		apiFetch( { path } )
-			.then(
-				( data ) =>
-					live && setItems( Array.isArray( data ) ? data : [] )
-			)
-			.catch( () => live && setItems( [] ) );
-		return () => {
-			live = false;
-		};
-	}, [ path ] );
-	return items;
-}
-
-/**
- * Pick terms by name; stores IDs in the chosen order.
- *
- * @param {Object}                  props
- * @param {string}                  props.label    Field label.
- * @param {string}                  props.help     Help text.
- * @param {Array}                   props.terms    Store API terms ({ id, name }).
- * @param {number[]}                props.value    Selected IDs.
- * @param {(ids: number[]) => void} props.onChange Receives IDs.
- */
-function TermPicker( { label, help, terms, value, onChange } ) {
-	if ( null === terms ) {
-		return <Spinner />;
-	}
-	const byId = new Map( terms.map( ( term ) => [ term.id, term.name ] ) );
-	const byName = new Map( terms.map( ( term ) => [ term.name, term.id ] ) );
-	return (
-		<FormTokenField
-			__next40pxDefaultSize
-			__nextHasNoMarginBottom
-			__experimentalExpandOnFocus
-			label={ label }
-			value={ value.map( ( id ) => byId.get( id ) ).filter( Boolean ) }
-			suggestions={ terms.map( ( term ) => term.name ) }
-			onChange={ ( names ) =>
-				onChange(
-					names
-						.map( ( name ) => byName.get( name ) )
-						.filter( ( id ) => undefined !== id )
-				)
-			}
-			__experimentalShowHowTo={ false }
-			help={ help }
-		/>
-	);
-}
-
-/**
- * Live server preview.
- *
- * @param {Object} props
- * @param {string} props.block      Block name.
- * @param {Object} props.attributes Attributes.
- * @param {string} props.empty      Shown when the block renders nothing.
- */
-function Preview( { block, attributes, empty } ) {
-	return (
-		<Disabled>
-			<ServerSideRender
-				block={ block }
-				attributes={ attributes }
-				skipBlockSupportAttributes
-				EmptyResponsePlaceholder={ () => (
-					<Placeholder label={ empty } />
-				) }
-			/>
-		</Disabled>
-	);
-}
+import { ORDERS, Preview, STORE, TermPicker, useStoreList } from './shared';
+import './showcase';
+import './promo';
 
 const LAYOUTS = [
 	{ label: __( 'Grid', 'wub-shop' ), value: 'grid' },
@@ -252,15 +159,6 @@ function CategoryCardsEdit( { name, attributes, setAttributes } ) {
 		</>
 	);
 }
-
-const ORDERS = [
-	{ label: __( 'Best selling', 'wub-shop' ), value: 'popularity' },
-	{ label: __( 'Newest', 'wub-shop' ), value: 'date' },
-	{ label: __( 'Top rated', 'wub-shop' ), value: 'rating' },
-	{ label: __( 'Price: low to high', 'wub-shop' ), value: 'price' },
-	{ label: __( 'Price: high to low', 'wub-shop' ), value: 'price-desc' },
-	{ label: __( 'Store order', 'wub-shop' ), value: 'menu_order' },
-];
 
 function ProductTabsEdit( { attributes, setAttributes } ) {
 	const { label, taxonomy, terms, limit, columns, order, inStockOnly } =

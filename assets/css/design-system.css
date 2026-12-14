@@ -97,8 +97,12 @@ html body :is(.wp-element-button, .wp-block-button__link, .wc-block-components-b
 	border-radius: 50%;
 }
 
-/* ---- Text links: one underline style (offset, thin) ---- */
-:is(.entry-content, .wp-block-post-content, .wp-block-paragraph, .wp-block-list, .wp-block-table) a:not(.wp-element-button, .wp-block-button__link) {
+/*
+ * ---- Text links: one underline style (offset, thin) ----
+ * Card-style promo and product blocks style their own links; `:where()` keeps
+ * the exclusion from raising this rule's specificity.
+ */
+:is(.entry-content, .wp-block-post-content, .wp-block-paragraph, .wp-block-list, .wp-block-table) a:not(.wp-element-button, .wp-block-button__link):where(:not(:is(.wub-showcase, .wub-promo-banners, .wub-deal, .wub-coupon) *)) {
 	text-decoration-line: underline;
 	text-decoration-thickness: 1px;
 	text-underline-offset: 0.2em;

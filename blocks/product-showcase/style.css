@@ -1,0 +1,216 @@
+/*
+ * Product showcase (and the banner variant). Cards come from the product
+ * tabs stylesheet; the slider layout uses the shared scroll row
+ * (assets/css/scroller.css).
+ */
+
+.wub-showcase__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--wp--preset--spacing--20) var(--wp--preset--spacing--40);
+	margin-block-end: var(--wp--preset--spacing--50);
+}
+
+.wub-showcase__heading {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--xx-large);
+}
+
+.wub-showcase .wub-showcase__more {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	color: var(--wp--preset--color--contrast);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.wub-showcase .wub-showcase__more:hover {
+	color: var(--wp--preset--color--accent);
+}
+
+.wub-showcase__more svg {
+	transition: translate 200ms ease-out;
+}
+
+.wub-showcase__more:hover svg {
+	translate: 0.2rem 0;
+}
+
+.wub-showcase__more:dir(rtl) svg {
+	transform: scaleX(-1);
+}
+
+.wub-showcase__list,
+.wub-showcase__slides {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.wub-showcase.is-layout-grid .wub-showcase__list {
+	display: grid;
+	grid-template-columns: repeat(var(--wub-columns, 4), minmax(0, 1fr));
+	gap: clamp(1rem, 1.65vw, 1.5rem);
+}
+
+@media (max-width: 781px) {
+
+	.wub-showcase.is-layout-grid .wub-showcase__list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--wp--preset--spacing--30);
+	}
+}
+
+/* Banner beside the products. */
+
+.wub-showcase.has-banner .wub-showcase__body {
+	display: grid;
+	grid-template-columns: var(--wub-banner-width, 22%) minmax(0, 1fr);
+	gap: clamp(1rem, 1.65vw, 1.5rem);
+}
+
+.wub-showcase.is-banner-right .wub-showcase__body {
+	grid-template-columns: minmax(0, 1fr) var(--wub-banner-width, 22%);
+}
+
+.wub-showcase__products {
+	min-inline-size: 0;
+}
+
+/* The banner takes the height of the products beside it. */
+.wub-showcase__banner {
+	position: relative;
+	display: flex;
+	min-block-size: 18rem;
+}
+
+.wub-showcase.is-banner-right .wub-showcase__banner {
+	order: 2;
+}
+
+.wub-showcase__banner > .wub-showcase__slides {
+	flex: 1;
+	display: flex;
+}
+
+.wub-showcase__banner.wub-scroller .wub-scroller__track {
+	padding: 0;
+	scrollbar-width: none;
+}
+
+.wub-showcase__banner.wub-scroller .wub-scroller__track::-webkit-scrollbar {
+	display: none;
+}
+
+.wub-showcase__banner > .wub-showcase__slides > * {
+	flex: 0 0 100%;
+}
+
+.wub-showcase__banner.wub-scroller .wub-scroller__track > * {
+	flex: 0 0 100%;
+}
+
+.wub-showcase__banner .wub-scroller__controls {
+	inset-block-start: 50%;
+}
+
+.wub-showcase__banner .wub-scroller__button {
+	inline-size: 2.25rem;
+	block-size: 2.25rem;
+}
+
+.wub-showcase-banner {
+	position: relative;
+	margin: 0;
+	overflow: hidden;
+	border-radius: 1rem;
+	background: var(--wp--preset--color--base-2);
+}
+
+.wub-showcase .wub-showcase-banner__link {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: flex-end;
+	color: #fff;
+	text-decoration: none;
+}
+
+.wub-showcase-banner__image {
+	position: absolute;
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: cover;
+	transition: scale 400ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+a.wub-showcase-banner__link:hover .wub-showcase-banner__image {
+	scale: 1.03;
+}
+
+a.wub-showcase-banner__link:focus-visible {
+	outline: 3px solid var(--wp--preset--color--accent);
+	outline-offset: -3px;
+}
+
+.wub-showcase-banner__content {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.4rem;
+	inline-size: 100%;
+	padding: var(--wp--preset--spacing--60) var(--wp--preset--spacing--40) var(--wp--preset--spacing--40);
+	background: linear-gradient(to top, rgb(0 0 0 / 0.68), rgb(0 0 0 / 0));
+}
+
+.wub-showcase-banner__heading {
+	font-size: var(--wp--preset--font-size--x-large);
+	font-weight: 700;
+	line-height: 1.15;
+}
+
+.wub-showcase-banner__text {
+	font-size: 0.9rem;
+	line-height: 1.4;
+	opacity: 0.92;
+}
+
+.wub-showcase-banner__button {
+	margin-block-start: 0.35rem;
+	padding: 0.55rem 1rem;
+	font-size: 0.85rem;
+}
+
+@media (max-width: 781px) {
+
+	.wub-showcase.has-banner .wub-showcase__body,
+	.wub-showcase.is-banner-right .wub-showcase__body {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.wub-showcase__banner {
+		min-block-size: 0;
+	}
+
+	.wub-showcase.is-banner-right .wub-showcase__banner {
+		order: 0;
+	}
+
+	.wub-showcase-banner {
+		aspect-ratio: 4 / 5;
+		max-block-size: 70vh;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.wub-showcase-banner__image,
+	.wub-showcase__more svg {
+		transition: none;
+	}
+}

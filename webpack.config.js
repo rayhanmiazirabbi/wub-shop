@@ -31,6 +31,7 @@ async function moduleEntries() {
 		slider: path.resolve( __dirname, 'src/js/slider.mjs' ),
 		scroller: path.resolve( __dirname, 'src/js/scroller.mjs' ),
 		'product-tabs': path.resolve( __dirname, 'src/js/product-tabs.mjs' ),
+		promo: path.resolve( __dirname, 'src/js/promo.mjs' ),
 		'card-cart': path.resolve( __dirname, 'src/js/card-cart.mjs' ),
 		'account-tabs': path.resolve( __dirname, 'src/js/account-tabs.mjs' ),
 		'search-modal': path.resolve( __dirname, 'src/js/search-modal.mjs' ),

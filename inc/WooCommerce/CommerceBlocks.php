@@ -24,6 +24,11 @@ use WubShop\Layout\Scroller;
  *   API URL when their tab is opened.
  * - `wub-shop/review-highlights`: approved product reviews plus a summary
  *   computed from every approved review.
+ * - `wub-shop/product-showcase` (and `-banner`): chosen products, categories
+ *   or tags from the Store API as a grid or slider, optionally beside a
+ *   portrait banner slider.
+ * - `wub-shop/promo-banners`, `deal-spotlight`, `coupon-banner`: promotions
+ *   built from real sale dates, prices and coupon settings.
  * - Product Collection: a `carousel` block style, and sale badges that show
  *   the real saving ("Save 20%") whenever the product is on sale.
  */
@@ -38,6 +43,11 @@ final class CommerceBlocks {
 	 * Product tabs module ID.
 	 */
 	public const TABS_MODULE = '@wub-shop/product-tabs';
+
+	/**
+	 * Deal countdown and coupon copy module ID.
+	 */
+	public const PROMO_MODULE = '@wub-shop/promo';
 
 	/**
 	 * Shared product-card cart module ID.
@@ -88,6 +98,7 @@ final class CommerceBlocks {
 		add_action( 'edit_comment', array( self::class, 'flush_summary' ) );
 
 		Theme::instance()->assets()->add_module( self::TABS_MODULE, 'product-tabs' );
+		Theme::instance()->assets()->add_module( self::PROMO_MODULE, 'promo' );
 		Theme::instance()->assets()->add_module( '@wub-shop/catalogue-busy', 'catalogue-busy', static fn(): bool => Storefront::is_catalogue() );
 		Theme::instance()->assets()->add_module( self::CARD_CART_MODULE, 'card-cart', '__return_true' );
 		Theme::instance()->assets()->enqueue_theme_file( 'wub-shop-product-cards', 'assets/css/product-cards.css' );
@@ -139,6 +150,11 @@ final class CommerceBlocks {
 		register_block_type( WUB_SHOP_DIR . '/blocks/video-reel' );
 		register_block_type( WUB_SHOP_DIR . '/blocks/brand-logos' );
 		register_block_type( WUB_SHOP_DIR . '/blocks/chat-button' );
+		register_block_type( WUB_SHOP_DIR . '/blocks/product-showcase' );
+		register_block_type( WUB_SHOP_DIR . '/blocks/product-showcase-banner' );
+		register_block_type( WUB_SHOP_DIR . '/blocks/promo-banners' );
+		register_block_type( WUB_SHOP_DIR . '/blocks/deal-spotlight' );
+		register_block_type( WUB_SHOP_DIR . '/blocks/coupon-banner' );
 
 		register_block_style(
 			'woocommerce/product-collection',

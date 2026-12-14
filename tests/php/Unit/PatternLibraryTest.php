@@ -48,14 +48,14 @@ final class PatternLibraryTest extends TestCase {
 	}
 
 	public function test_patterns_invent_no_numbers_or_scarcity(): void {
-		foreach ( glob( self::ROOT . '/patterns/{hero,usp-bar,testimonials,newsletter,category-grid,product-tabs,product-carousel,review-highlights,page-*}.php', GLOB_BRACE ) ?: array() as $file ) {
+		foreach ( glob( self::ROOT . '/patterns/{hero,usp-bar,testimonials,newsletter,category-grid,product-tabs,product-carousel,review-highlights,promo-banners,product-showcase,product-showcase-banner,deal-spotlight,page-*}.php', GLOB_BRACE ) ?: array() as $file ) {
 			$source = (string) file_get_contents( $file );
 			$this->assertDoesNotMatchRegularExpression( '/\b(only \d+ left|\d+ people|\d+% off|limited time|sold \d+)/i', $source, basename( $file ) );
 		}
 	}
 
 	public function test_server_blocks_have_valid_metadata(): void {
-		foreach ( array( 'dark-mode-toggle', 'login-modal', 'language-switcher', 'currency-switcher', 'mega-menu', 'slider', 'category-cards', 'product-tabs', 'review-highlights', 'brand-logos', 'video-reel', 'chat-button' ) as $block ) {
+		foreach ( array( 'dark-mode-toggle', 'login-modal', 'language-switcher', 'currency-switcher', 'mega-menu', 'slider', 'category-cards', 'product-tabs', 'review-highlights', 'brand-logos', 'video-reel', 'chat-button', 'product-showcase', 'promo-banners', 'deal-spotlight', 'coupon-banner' ) as $block ) {
 			$dir  = self::ROOT . '/blocks/' . $block;
 			$meta = json_decode( (string) file_get_contents( $dir . '/block.json' ), true, 512, JSON_THROW_ON_ERROR );
 

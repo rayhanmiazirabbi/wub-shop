@@ -68,7 +68,7 @@ final class CommerceBlocksTest extends TestCase {
 		$this->assertSame( array_keys( CommerceBlocks::ORDERS ), $meta['attributes']['order']['enum'] );
 		$this->assertArrayHasKey( $meta['attributes']['order']['default'], CommerceBlocks::ORDERS );
 
-		$js = (string) file_get_contents( self::ROOT . '/src/blocks/commerce/index.jsx' );
+		$js = (string) file_get_contents( self::ROOT . '/src/blocks/commerce/shared.jsx' );
 		preg_match( '/const ORDERS = \[(.*?)\];/s', $js, $match );
 		preg_match_all( "/value: '([a-z_-]+)'/", $match[1] ?? '', $values );
 		$this->assertEqualsCanonicalizing( array_keys( CommerceBlocks::ORDERS ), $values[1] );
@@ -92,7 +92,7 @@ final class CommerceBlocksTest extends TestCase {
 	}
 
 	public function test_blocks_have_valid_metadata(): void {
-		foreach ( array( 'category-cards', 'product-tabs', 'review-highlights' ) as $name ) {
+		foreach ( array( 'category-cards', 'product-tabs', 'review-highlights', 'product-showcase', 'promo-banners', 'deal-spotlight', 'coupon-banner' ) as $name ) {
 			$meta = json_decode( (string) file_get_contents( self::ROOT . '/blocks/' . $name . '/block.json' ), true, 512, JSON_THROW_ON_ERROR );
 			$this->assertSame( 'wub-shop/' . $name, $meta['name'] );
 			$this->assertSame( CommerceBlocks::EDITOR_SCRIPT, $meta['editorScript'] );

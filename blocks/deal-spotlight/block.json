@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wub-shop/deal-spotlight",
+	"title": "Deal Spotlight",
+	"category": "woocommerce",
+	"description": "One product on sale with its real saving. A countdown shows only when the sale has a scheduled end date.",
+	"keywords": [ "deal", "sale", "offer", "countdown", "promotion" ],
+	"textdomain": "wub-shop",
+	"attributes": {
+		"productId": { "type": "number", "default": 0 },
+		"eyebrow": { "type": "string", "default": "" },
+		"showCountdown": { "type": "boolean", "default": true },
+		"showStock": { "type": "boolean", "default": true },
+		"showDescription": { "type": "boolean", "default": true },
+		"inStockOnly": { "type": "boolean", "default": true },
+		"imagePosition": {
+			"type": "string",
+			"enum": [ "left", "right" ],
+			"default": "left"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": {
+			"margin": [ "top", "bottom" ]
+		}
+	},
+	"editorScript": "wub-shop-commerce-editor",
+	"viewScriptModule": "@wub-shop/promo",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}
