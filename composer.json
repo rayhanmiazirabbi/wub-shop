@@ -4,7 +4,8 @@
 	"type": "wordpress-theme",
 	"license": "GPL-2.0-or-later",
 	"require": {
-		"php": ">=8.2"
+		"php": ">=8.2",
+		"wub/updater": "^1.0"
 	},
 	"require-dev": {
 		"wp-coding-standards/wpcs": "^3.1",
@@ -42,5 +43,11 @@
 		"lint:fix": "phpcbf",
 		"analyse": "phpstan analyse --memory-limit=1G",
 		"test": "phpunit"
+	},
+	"repositories": {
+		"wub-updater": {
+			"type": "vcs",
+			"url": "https://github.com/rayhanmiazirabbi/wub-updater"
+		}
 	}
 }

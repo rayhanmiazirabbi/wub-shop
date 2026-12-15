@@ -26,6 +26,7 @@ jobs:
       contents: write
     env:
       TAG: ${{ github.ref_name }}
+      COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ secrets.GITHUB_TOKEN }}"}}'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -88,6 +89,7 @@ jobs:
           wp theme install "$GITHUB_WORKSPACE/dist/wub-shop-${TAG#v}.zip" --activate
           test "$(wp theme list --status=active --field=name)" = "wub-shop"
           test "$(wp theme get wub-shop --field=version)" = "${TAG#v}"
+          wp eval 'exit( has_filter( "update_themes_github.com" ) ? 0 : 1 );' || { echo "::error::GitHub updater not registered"; exit 1; }
           product=$(wp post create --post_type=product --post_status=publish --post_title='Smoke product' --porcelain)
           wp post meta update "$product" _regular_price 100
           wp post meta update "$product" _price 100

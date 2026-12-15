@@ -4,8 +4,63 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e157f63ab2043d201cc4bbd3c10b7b35",
-    "packages": [],
+    "content-hash": "205c68d6847e05b0ad2de84a9bb8c267",
+    "packages": [
+        {
+            "name": "wub/updater",
+            "version": "v1.0.0",
+            "source": {
+                "type": "git",
+                "url": "git@github.com:rayhanmiazirabbi/wub-updater.git",
+                "reference": "ea08204b917d086b1eb154be8bcfbd436fb3ac8a"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/rayhanmiazirabbi/wub-updater/zipball/ea08204b917d086b1eb154be8bcfbd436fb3ac8a",
+                "reference": "ea08204b917d086b1eb154be8bcfbd436fb3ac8a",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.2"
+            },
+            "require-dev": {
+                "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+                "phpcompatibility/phpcompatibility-wp": "^2.1",
+                "phpstan/extension-installer": "^1.4",
+                "phpstan/phpstan": "^2.1",
+                "phpunit/phpunit": "^11.5",
+                "szepeviktor/phpstan-wordpress": "^2.0",
+                "wp-coding-standards/wpcs": "^3.1"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "WubUpdater\\V1\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "WubUpdater\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "lint": [
+                    "phpcs"
+                ],
+                "analyse": [
+                    "phpstan analyse --memory-limit=1G"
+                ],
+                "test": [
+                    "phpunit"
+                ]
+            },
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "description": "Updates a WordPress theme or plugin from its GitHub releases through WordPress's own update screens.",
+            "time": "2026-12-15T04:01:19+00:00"
+        }
+    ],
     "packages-dev": [
         {
             "name": "dealerdirect/phpcodesniffer-composer-installer",

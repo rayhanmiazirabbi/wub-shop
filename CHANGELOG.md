@@ -13,6 +13,9 @@ the GitHub release notes and the "View details" changelog in WordPress.
 - Release pipeline: `bin/build-dist.mjs` packages the theme zip, update
   manifest and checksum; `release.yml` tests, smoke-installs and publishes it
   on version tags.
+- Updates from GitHub releases in Dashboard → Updates via `wub/updater`
+  (`Update URI` header, SHA-256 verified downloads). Release zips now ship
+  `vendor/` from `composer install --no-dev`.
 
 ## [0.1.0] - 2026-12-07
 
