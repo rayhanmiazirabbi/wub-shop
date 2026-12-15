@@ -498,7 +498,21 @@ if ( config.add ) {
 		const variation = [];
 		for ( const [ name, value ] of data ) {
 			if ( name.startsWith( 'attribute_' ) ) {
-				variation.push( { attribute: name.slice( 10 ), value } );
+				// Store API matches custom (non-taxonomy) attributes by their
+				// label, not the sanitized form field slug (`choose-size`).
+				const slug = name.slice( 10 );
+				const select = form.elements.namedItem( name );
+				const label = select?.id
+					? form.querySelector(
+							`label[for="${ window.CSS.escape( select.id ) }"]`
+						)?.textContent
+					: '';
+				variation.push( {
+					attribute: slug.startsWith( 'pa_' )
+						? slug
+						: label?.replace( /[:\s]+$/, '' ).trim() || slug,
+					value,
+				} );
 			} else if (
 				! [
 					'quantity',
