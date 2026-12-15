@@ -9,6 +9,13 @@ the GitHub release notes and the "View details" changelog in WordPress.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-15
+
+### Fixed
+- Add to cart on a variable product page failed with "Missing variation data"
+  when the product uses a custom (non-taxonomy) attribute. The Store API
+  request now sends the attribute label it expects instead of the field slug.
+
 ## [0.1.0] - 2026-12-15
 
 ### Added
