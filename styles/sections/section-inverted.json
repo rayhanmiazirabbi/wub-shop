@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+	"version": 3,
+	"title": "Section: inverted",
+	"slug": "section-inverted",
+	"blockTypes": [ "core/group", "core/columns" ],
+	"styles": {
+		"color": {
+			"background": "var:preset|color|contrast",
+			"text": "var:preset|color|base"
+		},
+		"elements": {
+			"link": {
+				"color": { "text": "var:preset|color|base" },
+				":hover": { "color": { "text": "var:preset|color|base" } },
+				":focus-visible": {
+					"outline": { "color": "var:preset|color|base", "offset": "2px", "style": "solid", "width": "2px" }
+				}
+			},
+			"button": {
+				"color": {
+					"background": "var:preset|color|base",
+					"text": "var:preset|color|contrast"
+				},
+				":hover": {
+					"color": {
+						"background": "var:preset|color|base-2",
+						"text": "var:preset|color|contrast"
+					}
+				}
+			}
+		}
+	}
+}

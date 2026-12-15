@@ -2,6 +2,15 @@
 
 Column **Owner** = where it is built: **T** theme, **E** engine plugin, **WC** native WooCommerce block/feature (theme styles it).
 
+## Commerce theme foundation
+
+- WooCommerce serves the catalogue, product search, product detail, cart, checkout, account and order confirmation through editable block templates. Product taxonomies share the catalogue template. The Cart, Checkout and My Account templates render the page content assigned in WooCommerce settings, including existing shortcode content.
+- Product Collection supplies pagination and product results. Native Product Filters handles price, category, availability and active filters. The Grid and List links update the layout and preserve the current URL's search and filter parameters.
+- Add-to-cart controls in Product Collections, homepage category tabs and classic loops use WooCommerce's Store API in place. Variable product buttons open the same Quick View as the eye icon and reuse the matching card preview. Cards without a preview use the Quick View endpoint. The standalone option picker remains available when Quick Buy is disabled. Grouped products show quantities for directly purchasable items. A successful add updates the cart and animates the product image toward the visible cart control when reduced motion is off.
+- Product cards reserve one line for the title and show an ellipsis when the name overflows. Quick View opens from a server-rendered preview on each card. Skeletons cover pending images and the fallback REST request for older cards. Variable products show their choices immediately. WooCommerce checks price and availability once all options are selected. Eligible simple products and matched variations support quantity selection. Quick View uses a round eye button that scales with the wishlist and cart actions in grids. The thumbnail buttons and sale and sold-out badges use the glass preset under Appearance → WUB Shop → Shop.
+- The header uses WooCommerce's Mini-Cart and a product-only search form. The mobile shortcuts link to the store's configured Shop, My Account and Cart pages. The theme hides commerce controls when WooCommerce is inactive.
+- WooCommerce processes all orders, including with HPOS enabled. The theme has no order persistence code. The HPOS compatibility API accepts plugins and belongs in the companion plugin when it is implemented.
+
 ## 1. Header
 
 | Feature | Capability | Owner |
@@ -40,7 +49,7 @@ Foundation: WooCommerce **Product Collection** and **Product Filters** blocks (I
 | Category navigation | Category cards and scroll-snap carousels | T |
 | Variation swatches | Colour, image, text | E |
 | Quick view | Product modal | E |
-| Quick add to cart | Add from card (variable → swatch picker) | E |
+| Quick add to cart | Add from card, with an option picker for variable products | T/WC |
 | Recently viewed | Previously browsed | E |
 | Wishlist | Save for later | E |
 | Product comparison | Compare attributes/prices | E |
@@ -55,7 +64,7 @@ Foundation: WooCommerce **Product Collection** and **Product Filters** blocks (I
 | Variation gallery | Multiple images per variation | E |
 | Product videos | Facade; load player on click | T |
 | 360° viewer | Optional | E |
-| Sticky add to cart | Desktop + mobile | E |
+| Sticky add to cart | Desktop + mobile, above mobile navigation. Both buttons use the Store API for simple and selected variable products. Grouped and custom forms retain native submission. | E |
 | Buy now | Straight to checkout | E |
 | Size guide | Product/category specific | E |
 | Dynamic stock status | Real availability | WC/T |
@@ -79,7 +88,7 @@ Use native **Cart** and **Checkout** blocks — never rebuild payment processing
 | Feature | Capability | Owner |
 | --- | --- | --- |
 | AJAX cart | Add without refresh (Store API) | WC |
-| Side cart drawer | Mini-Cart drawer from any page | WC/T |
+| Side cart drawer | Right-aligned quantity and remove controls below item totals. Close cart and Checkout share the footer. | WC/T |
 | Instant quantity updates | Recalculate totals | WC |
 | Undo removal | Restore removed item | E |
 | Free shipping progress | Threshold bar | E |

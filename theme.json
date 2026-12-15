@@ -6,7 +6,7 @@
 		"useRootPaddingAwareAlignments": true,
 		"layout": {
 			"contentSize": "720px",
-			"wideSize": "1280px"
+			"wideSize": "1360px"
 		},
 		"color": {
 			"defaultPalette": false,
@@ -14,21 +14,21 @@
 			"defaultDuotone": false,
 			"palette": [
 				{ "slug": "base", "name": "Base", "color": "#ffffff" },
-				{ "slug": "base-2", "name": "Base 2", "color": "#f6f5f2" },
-				{ "slug": "contrast", "name": "Contrast", "color": "#141414" },
-				{ "slug": "contrast-2", "name": "Contrast 2", "color": "#575757" },
-				{ "slug": "border", "name": "Border", "color": "#e4e2dd" },
+				{ "slug": "base-2", "name": "Base 2", "color": "#f9f4e7" },
+				{ "slug": "contrast", "name": "Contrast", "color": "#2f3524" },
+				{ "slug": "contrast-2", "name": "Contrast 2", "color": "#626659" },
+				{ "slug": "border", "name": "Border", "color": "#e6e0cb" },
 				{ "slug": "border-strong", "name": "Border strong", "color": "#86837c" },
-				{ "slug": "accent", "name": "Accent", "color": "#1a56db" },
-				{ "slug": "accent-hover", "name": "Accent hover", "color": "#1541b0" },
+				{ "slug": "accent", "name": "Accent", "color": "#4d593b" },
+				{ "slug": "accent-hover", "name": "Accent hover", "color": "#323c26" },
 				{ "slug": "on-accent", "name": "On accent", "color": "#ffffff" },
-				{ "slug": "sale", "name": "Sale", "color": "#b42318" },
+				{ "slug": "sale", "name": "Sale", "color": "#a3261a" },
 				{ "slug": "success", "name": "Success", "color": "#1b6e3a" },
 				{ "slug": "warning", "name": "Warning", "color": "#8a4b00" }
 			],
 			"duotone": [
-				{ "slug": "contrast-base", "name": "Contrast and base", "colors": [ "#141414", "#ffffff" ] },
-				{ "slug": "contrast-accent", "name": "Contrast and accent", "colors": [ "#141414", "#1a56db" ] }
+				{ "slug": "contrast-base", "name": "Contrast and base", "colors": [ "#2f3524", "#ffffff" ] },
+				{ "slug": "contrast-accent", "name": "Contrast and accent", "colors": [ "#2f3524", "#4d593b" ] }
 			]
 		},
 		"typography": {
@@ -41,7 +41,7 @@
 				{
 					"slug": "inter",
 					"name": "Inter",
-					"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans Bengali\", \"Nirmala UI\", \"Bangla Sangam MN\", sans-serif",
+					"fontFamily": "\"Wub Taka\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans Bengali\", \"Nirmala UI\", \"Bangla Sangam MN\", sans-serif",
 					"fontFace": [
 						{
 							"fontFamily": "Inter",
@@ -70,9 +70,23 @@
 					]
 				},
 				{
+					"slug": "work-sans",
+					"name": "Work Sans",
+					"fontFamily": "\"Wub Taka\", Work Sans, Inter, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Work Sans",
+							"fontStyle": "normal",
+							"fontWeight": "100 900",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/work-sans/work-sans-latin-wght-normal.woff2" ]
+						}
+					]
+				},
+				{
 					"slug": "system",
 					"name": "System",
-					"fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans Bengali\", \"Nirmala UI\", \"Bangla Sangam MN\", sans-serif"
+					"fontFamily": "\"Wub Taka\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans Bengali\", \"Nirmala UI\", \"Bangla Sangam MN\", sans-serif"
 				},
 				{
 					"slug": "mono",
@@ -137,6 +151,19 @@
 				"modal": "400",
 				"toast": "500"
 			},
+			"section": {
+				"gap": "clamp(2.5rem, 1.5217rem + 4.3478vw, 5rem)",
+				"gap-sm": "clamp(1.5rem, 1.1087rem + 1.7391vw, 2.5rem)",
+				"head-gap": "var(--wp--preset--spacing--50)"
+			},
+			"badge": {
+				"padding": "0.2rem 0.65rem",
+				"font-size": "0.75rem",
+				"font-weight": "700"
+			},
+			"toast": {
+				"offset": "1rem"
+			},
 			"line-height": {
 				"tight": "1.15",
 				"heading": "1.25",
@@ -157,8 +184,8 @@
 		"spacing": {
 			"blockGap": "var:preset|spacing|40",
 			"padding": {
-				"left": "var:preset|spacing|40",
-				"right": "var:preset|spacing|40"
+				"left": "clamp(1rem, 2.8vw, 2.5rem)",
+				"right": "clamp(1rem, 2.8vw, 2.5rem)"
 			}
 		},
 		"elements": {
@@ -166,6 +193,7 @@
 				"color": { "text": "var:preset|color|accent" },
 				"typography": { "textDecoration": "underline" },
 				":hover": {
+					"typography": { "textDecoration": "underline" },
 					"color": { "text": "var:preset|color|accent-hover" }
 				},
 				":focus-visible": {
@@ -179,7 +207,9 @@
 			},
 			"heading": {
 				"typography": {
-					"fontWeight": "700",
+					"fontFamily": "var:preset|font-family|work-sans",
+					"fontWeight": "600",
+					"letterSpacing": "-0.02em",
 					"lineHeight": "var(--wp--custom--line-height--heading)"
 				}
 			},
@@ -195,7 +225,7 @@
 					"text": "var:preset|color|on-accent"
 				},
 				"border": {
-					"radius": "var(--wp--custom--radius--md)"
+					"radius": "var(--wp--custom--radius--pill)"
 				},
 				"spacing": {
 					"padding": {
@@ -208,7 +238,8 @@
 				"typography": {
 					"fontSize": "var:preset|font-size|medium",
 					"fontWeight": "600",
-					"lineHeight": "1.25"
+					"lineHeight": "1.25",
+					"textDecoration": "none"
 				},
 				":hover": {
 					"color": {
@@ -235,6 +266,16 @@
 				"color": { "text": "var:preset|color|contrast-2" },
 				"typography": { "fontSize": "var:preset|font-size|small" }
 			},
+			"core/button": {
+				"variations": {
+					"outline": {
+						"border": { "color": "var:preset|color|accent", "width": "1.5px", "style": "solid", "radius": "var(--wp--custom--radius--pill)" },
+						"color": { "background": "transparent", "text": "var:preset|color|accent" },
+						"spacing": { "padding": { "top": "0.75rem", "bottom": "0.75rem", "left": "1.25rem", "right": "1.25rem" } },
+						":hover": { "color": { "background": "var:preset|color|accent", "text": "var:preset|color|on-accent" } }
+					}
+				}
+			},
 			"core/separator": {
 				"color": { "text": "var:preset|color|border" }
 			},
@@ -245,8 +286,14 @@
 	},
 	"templateParts": [
 		{ "name": "header", "title": "Header", "area": "header" },
+		{ "name": "checkout-header", "title": "Checkout header", "area": "header" },
+		{ "name": "header-centered", "title": "Header (centered)", "area": "header" },
+		{ "name": "header-minimal", "title": "Header (minimal)", "area": "header" },
 		{ "name": "footer", "title": "Footer", "area": "footer" },
+		{ "name": "footer-minimal", "title": "Footer (minimal)", "area": "footer" },
+		{ "name": "checkout-footer", "title": "Checkout footer", "area": "footer" },
 		{ "name": "announcement-bar", "title": "Announcement bar", "area": "uncategorized" },
-		{ "name": "post-list", "title": "Post list", "area": "uncategorized" }
+		{ "name": "post-list", "title": "Post list", "area": "uncategorized" },
+		{ "name": "mega-menu-shop", "title": "Shop mega menu", "area": "wub-mega-menu" }
 	]
 }

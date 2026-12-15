@@ -1,0 +1,54 @@
+/* Trust row under Add to cart and trust badges under Place order. */
+
+.wub-trust-row {
+	display: grid;
+	gap: 0.55rem;
+	margin: var(--wp--preset--spacing--30, 1rem) 0 0;
+	padding: 0.85rem 1rem;
+	list-style: none;
+	border: 1px solid var(--wp--preset--color--border, #e4e2dd);
+	border-radius: 0.6rem;
+	font-size: var(--wp--preset--font-size--small, 0.875rem);
+}
+
+.wub-trust-row li {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	margin: 0;
+}
+
+.wub-trust-row svg {
+	flex: none;
+	color: var(--wp--preset--color--accent, currentcolor);
+}
+
+.wub-trust-row--compact {
+	padding: 0;
+	border: 0;
+}
+
+.wub-checkout-trust {
+	display: grid;
+	gap: 0.75rem;
+	margin-block-start: var(--wp--preset--spacing--30, 1rem);
+}
+
+.wub-checkout-trust__payments {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	line-height: 1;
+}
+
+.wub-checkout-trust__payments li {
+	padding: 0.35rem 0.7rem;
+	border: 1px solid var(--wp--preset--color--border, #e4e2dd);
+	border-radius: 0.4rem;
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+}

@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wub-shop/promo-banners",
+	"title": "Promo Banners",
+	"category": "woocommerce",
+	"description": "One to four promotional tiles with image, text and a link, in a grid or a large-plus-two layout.",
+	"keywords": [ "banner", "promotion", "offer", "campaign", "collection" ],
+	"textdomain": "wub-shop",
+	"attributes": {
+		"layout": {
+			"type": "string",
+			"enum": [ "1", "2", "3", "4", "1-2", "2-1" ],
+			"default": "1-2"
+		},
+		"items": { "type": "array", "items": { "type": "object" }, "default": [] },
+		"height": {
+			"type": "string",
+			"enum": [ "small", "medium", "large" ],
+			"default": "medium"
+		},
+		"textPosition": {
+			"type": "string",
+			"enum": [ "bottom", "center", "top" ],
+			"default": "bottom"
+		},
+		"priority": { "type": "boolean", "default": false }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": {
+			"margin": [ "top", "bottom" ]
+		}
+	},
+	"editorScript": "wub-shop-commerce-editor",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

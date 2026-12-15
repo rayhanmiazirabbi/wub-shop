@@ -4,7 +4,7 @@ Every page and state a shopper can reach must be designed — not left as WooCom
 
 ## 1. WooCommerce transactional emails
 
-Support both WooCommerce email systems:
+The theme adds email-safe type and line spacing to legacy WooCommerce emails. The block email editor uses WooCommerce's site style sync for the theme palette and styles. The mail-client rendering matrix remains a separate roadmap item.
 
 | System | Approach |
 | --- | --- |
@@ -30,7 +30,7 @@ Templates: `page-my-account` via WC My Account block/shortcode, styled + light-t
 | Area | Design |
 | --- | --- |
 | Dashboard | Greeting, recent order card(s), quick links (orders, addresses, wishlist, details), reorder button |
-| Navigation | Sidebar on desktop, horizontal scroll tabs / select on mobile; icons from SVG system |
+| Navigation | Scrollable horizontal tabs load account sections in place with browser history. Forms, logout and extension actions retain native navigation. |
 | Orders list | Cards on mobile, table on desktop; status badges; view / pay / cancel / reorder |
 | Single order | Timeline of status, items, totals, addresses, tracking info (if courier integration), invoice download link (if plugin) |
 | Addresses | Card layout, edit inline |
@@ -39,7 +39,7 @@ Templates: `page-my-account` via WC My Account block/shortcode, styled + light-t
 | Engine tabs | Wishlist, recently viewed, back-in-stock subscriptions (when modules enabled) |
 
 ### Login / register / lost password
-- Combined tabbed login + register on one screen (mobile), side-by-side on desktop.
+- Login and registration share one tabbed form area at all widths. Without JavaScript both forms stack.
 - Lost/reset password pages styled consistently.
 - Optional modal/drawer login from header account icon (`<dialog>`), falls back to page link.
 - Social login / OTP plugin compatibility (style hooks, no built-in auth).

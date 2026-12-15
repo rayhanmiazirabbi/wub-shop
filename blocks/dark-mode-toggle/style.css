@@ -1,0 +1,17 @@
+.wub-dark-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-inline-size: 44px;
+	min-block-size: 44px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--wp--custom--radius--md, 8px);
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+}
+
+.wub-dark-toggle[aria-pressed="true"] {
+	background: var(--wp--preset--color--base-2);
+}

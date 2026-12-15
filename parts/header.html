@@ -1,11 +1,13 @@
 <!-- wp:template-part {"slug":"announcement-bar","tagName":"div"} /-->
 
-<!-- wp:group {"className":"wub-header-main","layout":{"type":"constrained"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|30","bottom":"var:preset|spacing|30"}}}} -->
-<div class="wp-block-group wub-header-main" style="padding-top:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30)">
-	<!-- wp:group {"layout":{"type":"flex","justifyContent":"space-between","flexWrap":"nowrap"}} -->
-	<div class="wp-block-group">
+<!-- wp:group {"className":"wub-header-main wub-store-header","layout":{"type":"constrained"}} -->
+<div class="wp-block-group wub-header-main wub-store-header">
+	<!-- wp:group {"align":"wide","className":"wub-masthead","layout":{"type":"default"}} -->
+	<div class="wp-block-group alignwide wub-masthead">
+		<!-- wp:site-logo {"width":160} /-->
 		<!-- wp:site-title {"level":0} /-->
-		<!-- wp:navigation {"overlayMenu":"mobile","icon":"menu","layout":{"type":"flex","justifyContent":"right"}} /-->
+		<!-- wp:pattern {"slug":"wub-shop/shop-tools"} /-->
+		<!-- wp:pattern {"slug":"wub-shop/primary-navigation"} /-->
 	</div>
 	<!-- /wp:group -->
 </div>

@@ -1,20 +1,55 @@
-<!-- wp:group {"backgroundColor":"base-2","layout":{"type":"constrained"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}}} -->
-<div class="wp-block-group has-base-2-background-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
-	<!-- wp:columns -->
-	<div class="wp-block-columns">
+<!-- wp:group {"className":"wub-store-footer","layout":{"type":"constrained"}} -->
+<div class="wp-block-group wub-store-footer">
+	<!-- wp:columns {"align":"wide","className":"wub-footer-cols"} -->
+	<div class="wp-block-columns alignwide wub-footer-cols">
 		<!-- wp:column -->
 		<div class="wp-block-column">
 			<!-- wp:site-title {"level":0} /-->
 			<!-- wp:site-tagline /-->
+			<!-- wp:html -->
+			[wub_footer_contact]
+			<!-- /wp:html -->
+			<!-- wp:pattern {"slug":"wub-shop/footer-switchers"} /-->
 		</div>
 		<!-- /wp:column -->
-
 		<!-- wp:column -->
 		<div class="wp-block-column">
-			<!-- wp:navigation {"overlayMenu":"never","layout":{"type":"flex","orientation":"vertical"}} /-->
+			<!-- wp:heading {"level":3,"className":"wub-store-footer__heading"} -->
+			<h3 class="wp-block-heading wub-store-footer__heading">Collections</h3>
+			<!-- /wp:heading -->
+			<!-- wp:woocommerce/product-categories {"hasCount":false,"hasEmpty":false,"isHierarchical":false} /-->
+		</div>
+		<!-- /wp:column -->
+		<!-- wp:column -->
+		<div class="wp-block-column">
+			<!-- wp:heading {"level":3,"className":"wub-store-footer__heading"} -->
+			<h3 class="wp-block-heading wub-store-footer__heading">Help</h3>
+			<!-- /wp:heading -->
+			<!-- wp:html -->
+			[wub_footer_links]
+			<!-- /wp:html -->
+		</div>
+		<!-- /wp:column -->
+		<!-- wp:column -->
+		<div class="wp-block-column">
+			<!-- wp:heading {"level":3,"className":"wub-store-footer__heading"} -->
+			<h3 class="wp-block-heading wub-store-footer__heading">Newsletter</h3>
+			<!-- /wp:heading -->
+			<!-- wp:html -->
+			[wub_footer_newsletter]
+			<!-- /wp:html -->
 		</div>
 		<!-- /wp:column -->
 	</div>
 	<!-- /wp:columns -->
+
+	<!-- wp:group {"align":"wide","className":"wub-footer-bottom","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
+	<div class="wp-block-group alignwide wub-footer-bottom">
+		<!-- wp:html -->
+		[wub_footer_bottom]
+		<!-- /wp:html -->
+	</div>
+	<!-- /wp:group -->
 </div>
 <!-- /wp:group -->
+<!-- wp:pattern {"slug":"wub-shop/mobile-shop-nav"} /-->

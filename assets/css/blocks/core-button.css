@@ -1,5 +1,15 @@
 .wp-block-button__link {
 	transition:
-		background-color var(--wp--custom--duration--fast) var(--wp--custom--easing--standard),
-		color var(--wp--custom--duration--fast) var(--wp--custom--easing--standard);
+		background-color var(--wp--custom--duration--base) var(--wp--custom--easing--standard),
+		border-color var(--wp--custom--duration--base) var(--wp--custom--easing--standard),
+		color var(--wp--custom--duration--base) var(--wp--custom--easing--standard),
+		transform var(--wp--custom--duration--fast) var(--wp--custom--easing--standard),
+		box-shadow var(--wp--custom--duration--base) var(--wp--custom--easing--standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+	.wp-block-button__link:hover {
+		transform: translateY(-1px);
+	}
 }

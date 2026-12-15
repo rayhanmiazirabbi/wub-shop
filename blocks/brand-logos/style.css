@@ -1,0 +1,77 @@
+.wp-block-wub-shop-brand-logos ul {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(10.5rem, 100%), 1fr));
+	gap: 1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.wp-block-wub-shop-brand-logos a {
+	display: grid;
+	place-items: center;
+	padding: 1.15rem;
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: 1rem;
+	background: var(--wp--preset--color--base);
+	transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.wp-block-wub-shop-brand-logos a:hover {
+	transform: translateY(-3px);
+	border-color: var(--wp--preset--color--border-strong);
+	box-shadow: 0 6px 18px rgb(47 53 36 / 0.08);
+}
+
+.wp-block-wub-shop-brand-logos img {
+	width: 7.5rem;
+	height: 3.5rem;
+	object-fit: contain;
+}
+
+.wp-block-wub-shop-brand-logos label {
+	display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	.wp-block-wub-shop-brand-logos.has-marquee {
+		container-type: inline-size;
+		overflow: clip;
+	}
+
+	.wp-block-wub-shop-brand-logos.has-marquee label {
+		display: inline-flex;
+		gap: 0.5rem;
+		padding: 0.5rem;
+		cursor: pointer;
+	}
+
+	.wp-block-wub-shop-brand-logos.has-marquee:not(:has(:checked, a:focus)) ul {
+		display: flex;
+		width: max-content;
+		animation: var(--wub-brand-direction, wub-brands) 28s linear infinite alternate;
+	}
+
+	.wp-block-wub-shop-brand-logos.has-marquee:not(:has(:checked, a:focus)) ul:hover {
+		animation-play-state: paused;
+	}
+
+	@keyframes wub-brands {
+
+		to {
+			translate: calc(100cqi - 100%) 0;
+		}
+	}
+
+	.wp-block-wub-shop-brand-logos.has-marquee:dir(rtl) {
+		--wub-brand-direction: wub-brands-rtl;
+	}
+
+	@keyframes wub-brands-rtl {
+
+		to {
+			translate: calc(100% - 100cqi) 0;
+		}
+	}
+}

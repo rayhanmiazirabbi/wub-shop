@@ -11,7 +11,7 @@ A high-performance WooCommerce block theme that combines the shopping experience
 | Item | Value |
 | --- | --- |
 | Theme path | `wp-content/themes/wub-shop` (this repo) |
-| Companion plugin path | `wp-content/plugins/wub-commerce-engine` (separate repo, planned) |
+| Companion plugin path | `wp-content/plugins/wub-commerce-engine` (separate repo) |
 | WordPress | 7.1.x |
 | WooCommerce | 10.4.x |
 | PHP (local XAMPP) | 8.2 — code must stay 8.2-compatible; CI also tests 8.4 |
@@ -31,6 +31,8 @@ A high-performance WooCommerce block theme that combines the shopping experience
 | [docs/plan/08-theme-options.md](docs/plan/08-theme-options.md) | Theme options page, where each kind of setting lives |
 | [docs/plan/09-checkout-editor.md](docs/plan/09-checkout-editor.md) | Checkout layout presets and field editor (Checkout block based) |
 | [docs/plan/10-pages-and-states.md](docs/plan/10-pages-and-states.md) | Emails, My Account, login, empty/error/stock states, 404, blog, content patterns |
+| [docs/plan/11-homepage-builder.md](docs/plan/11-homepage-builder.md) | Storefront sections, Beauty starter and homepage setup |
+| [docs/roadmap-verification.md](docs/roadmap-verification.md) | Measured results, limitations and advanced module setup |
 
 ## Core principles
 

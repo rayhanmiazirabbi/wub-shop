@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wub-shop/mega-menu",
+	"title": "Mega menu",
+	"category": "theme",
+	"parent": [ "core/navigation" ],
+	"description": "A navigation item that opens a wide panel showing a Mega menu template part.",
+	"keywords": [ "menu", "navigation", "dropdown", "categories" ],
+	"textdomain": "wub-shop",
+	"attributes": {
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"url": {
+			"type": "string",
+			"default": ""
+		},
+		"menuSlug": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"renaming": false
+	},
+	"editorScript": "wub-shop-mega-menu-editor",
+	"viewScriptModule": "@wub-shop/mega-menu",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

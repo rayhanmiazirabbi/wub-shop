@@ -14,6 +14,8 @@ The Site Editor handles **visual design** (colours, typography, spacing, templat
 
 No Customizer usage (classic-theme pattern, heavy, duplicates Site Editor).
 
+With WooCommerce active, the Shop tab controls the starting grid or list layout. **Thumbnail overlay glass** sets the finish for product thumbnail buttons and badges. Choose **Off** for solid surfaces, **Subtle** for light blur, or **Frosted** (the default) for more blur and translucency. The Product page tab toggles native gallery zoom. Cart & checkout controls the header cart drawer, checkout layout and minimal checkout header/footer. Shoppers can change the catalogue view for their current URL.
+
 ## Technical design
 
 - Menu: `Appearance → WUB Shop` (`add_theme_page`, capability `edit_theme_options`).
@@ -45,7 +47,7 @@ No Customizer usage (classic-theme pattern, heavy, duplicates Site Editor).
 
 ### Shop / catalogue
 - Products per page, columns (desktop/tablet/mobile)
-- Pagination: numbered / load more / infinite scroll
+- Catalogue pagination offers Numbered pages (default), Load more button and Scroll to load. Scroll to load fetches the next page near the end of the grid and keeps the button available for manual loading.
 - Default view: grid / list; show view switcher
 - Product card: hover image, quick add, rating, short description, badges
 - Badges: new (days threshold), sale (percent / amount / text), sold out, featured
@@ -86,6 +88,15 @@ No Customizer usage (classic-theme pattern, heavy, duplicates Site Editor).
 ### Tools
 - Export / import / reset
 - System status: theme version, WP/WC/PHP versions, active integrations, template overrides out of date
+
+## Phase 4 additions
+
+- **Header / Footer**: layout variants (template parts `header-centered`, `header-minimal`, `footer-minimal`), a separate front page header, and the header sign-in dialog toggle.
+- **General**: dark mode `off` / `manual` (toggle block) / `system`.
+- **Blog**: list or grid, excerpt length, and show/hide excerpt, date, author, categories (a hidden detail removes its markup). Reading time is not implemented.
+- **Integrations**: language and currency switcher position (header, footer, hidden) for supported plugins.
+- **Tools** (REST `wub-shop/v1`, capability `manage_options`): export/import/reset options (imports pass through `Options::sanitize()`), system status, and starter site import.
+- Not built: header/footer custom code slots (needs a capability-gated raw code field; revisit with the security review) and the out-of-date template override check.
 
 ## Acceptance criteria
 

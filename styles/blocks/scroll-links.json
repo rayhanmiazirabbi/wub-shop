@@ -1,0 +1,11 @@
+{
+	"version": 3,
+	"title": "Scrolling links",
+	"slug": "scroll-links",
+	"blockTypes": [
+		"core/navigation"
+	],
+	"styles": {
+		"css": "& .wp-block-navigation__container, & .wp-block-page-list { flex-wrap: nowrap; overflow-x: auto; gap: .75rem; padding-block: .4rem; } & .wp-block-navigation-item { flex-shrink: 0; } & .wp-block-navigation-item__content { padding: .55rem 1rem; border: 1px solid currentColor; border-radius: 2rem; white-space: nowrap; }"
+	}
+}

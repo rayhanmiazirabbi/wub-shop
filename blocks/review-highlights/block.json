@@ -1,0 +1,51 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wub-shop/review-highlights",
+	"title": "Review Highlights",
+	"category": "woocommerce",
+	"description": "Recent approved product reviews with the store's real average rating. Hidden when no review matches.",
+	"keywords": [ "reviews", "ratings", "testimonials" ],
+	"textdomain": "wub-shop",
+	"attributes": {
+		"limit": {
+			"type": "number",
+			"default": 6
+		},
+		"minRating": {
+			"type": "number",
+			"default": 4
+		},
+		"verifiedOnly": {
+			"type": "boolean",
+			"default": false
+		},
+		"photosOnly": {
+			"type": "boolean",
+			"default": false
+		},
+		"showSummary": {
+			"type": "boolean",
+			"default": true
+		},
+		"layout": {
+			"type": "string",
+			"enum": [ "grid", "scroll" ],
+			"default": "scroll"
+		},
+		"columns": {
+			"type": "number",
+			"default": 3
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": {
+			"margin": [ "top", "bottom" ]
+		}
+	},
+	"editorScript": "wub-shop-commerce-editor",
+	"style": [ "file:./style.css", "wub-shop-scroller" ],
+	"render": "file:./render.php"
+}

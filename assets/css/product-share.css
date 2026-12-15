@@ -1,0 +1,97 @@
+/* Product share menu. */
+.wub-share {
+	position: relative;
+	margin-block-start: var(--wp--preset--spacing--20, 0.75rem);
+}
+
+.wub-share__toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-block-size: 2.75rem;
+	padding-inline: 1rem;
+	border: 1px solid var(--wp--preset--color--border, rgb(0 0 0 / 0.15));
+	border-radius: var(--wp--custom--radius--pill, 999px);
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	font-weight: 600;
+	list-style: none;
+	cursor: pointer;
+}
+
+/* In the product actions row: match the wishlist, compare and chat pills. */
+.wub-product-actions .wub-share {
+	margin: 0;
+}
+
+/* Icon-only circle, same size as the WhatsApp button beside it; the label stays for screen readers. */
+.wub-product-actions .wub-share__toggle {
+	justify-content: center;
+	inline-size: 44px;
+	block-size: 44px;
+	min-block-size: 0;
+	padding: 0;
+	transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.wub-product-actions .wub-share__toggle span {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.wub-share__toggle::-webkit-details-marker {
+	display: none;
+}
+
+.wub-share__toggle:hover,
+.wub-share__menu[open] .wub-share__toggle {
+	background: var(--wp--preset--color--base-2, rgb(0 0 0 / 0.04));
+	border-color: var(--wp--preset--color--border-strong, rgb(0 0 0 / 0.3));
+}
+
+.wub-share__list {
+	position: absolute;
+	inset-block-start: calc(100% + 0.375rem);
+	inset-inline-start: 0;
+	z-index: 20;
+	display: grid;
+	min-inline-size: 12rem;
+	margin: 0;
+	padding: 0.375rem;
+	border: 1px solid var(--wp--preset--color--border, rgb(0 0 0 / 0.1));
+	border-radius: var(--wp--custom--radius--md, 8px);
+	background: var(--wp--preset--color--base);
+	box-shadow: var(--wp--preset--shadow--natural, 0 4px 16px rgb(0 0 0 / 0.15));
+	list-style: none;
+}
+
+.wub-share__link {
+	display: flex;
+	align-items: center;
+	gap: 0.625rem;
+	inline-size: 100%;
+	min-block-size: 2.75rem;
+	padding: 0.5rem 0.75rem;
+	border: 0;
+	border-radius: var(--wp--custom--radius--sm, 4px);
+	background: transparent;
+	color: var(--wp--preset--color--contrast);
+	font: inherit;
+	text-align: start;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.wub-share__link:hover {
+	background: var(--wp--preset--color--base-2, rgb(0 0 0 / 0.05));
+}
+
+.wub-share .wub-share__toggle:focus-visible,
+.wub-share .wub-share__link:focus-visible {
+	outline: 3px solid var(--wp--preset--color--accent, currentcolor);
+	outline-offset: 2px;
+}

@@ -39,70 +39,384 @@ final class Options {
 	 */
 	public static function schema(): array {
 		return array(
-			'general'     => array(
+			'general'      => array(
 				'content_width' => array(
 					'type'    => 'integer',
 					'default' => 0,
 					'min'     => 0,
 					'max'     => 2000,
 				),
+				'dark_mode'     => array(
+					'type'    => 'string',
+					'default' => 'off',
+					'enum'    => array( 'off', 'manual', 'system' ),
+				),
+				'back_to_top'   => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'breadcrumbs'   => array(
+					'type'    => 'string',
+					'default' => 'auto',
+					'enum'    => array( 'auto', 'woocommerce', 'off' ),
+				),
 			),
-			'header'      => array(
-				'sticky' => array(
+			'header'       => array(
+				'sticky'        => array(
 					'type'    => 'string',
 					'default' => 'always',
 					'enum'    => array( 'off', 'always' ),
 				),
+				'variant'       => array(
+					'type'    => 'string',
+					'default' => 'default',
+					'enum'    => array( 'default', 'centered', 'minimal' ),
+				),
+				'front_variant' => array(
+					'type'    => 'string',
+					'default' => 'inherit',
+					'enum'    => array( 'inherit', 'default', 'centered', 'minimal' ),
+				),
+				'login_modal'   => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
 			),
-			'shop'        => array(
-				'view' => array(
+			'footer'       => array(
+				'variant'   => array(
+					'type'    => 'string',
+					'default' => 'default',
+					'enum'    => array( 'default', 'minimal' ),
+				),
+				'facebook'  => array(
+					'type'    => 'string',
+					'default' => '',
+					'pattern' => '^https?:\\/\\/[^\\s]+$',
+				),
+				'instagram' => array(
+					'type'    => 'string',
+					'default' => '',
+					'pattern' => '^https?:\\/\\/[^\\s]+$',
+				),
+				'youtube'   => array(
+					'type'    => 'string',
+					'default' => '',
+					'pattern' => '^https?:\\/\\/[^\\s]+$',
+				),
+				'tiktok'    => array(
+					'type'    => 'string',
+					'default' => '',
+					'pattern' => '^https?:\\/\\/[^\\s]+$',
+				),
+				'x'         => array(
+					'type'    => 'string',
+					'default' => '',
+					'pattern' => '^https?:\\/\\/[^\\s]+$',
+				),
+				'email'     => array(
+					'type'    => 'string',
+					'default' => '',
+					'pattern' => '^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$',
+				),
+				'phone'     => array(
+					'type'    => 'string',
+					'default' => '',
+					'pattern' => '^\\+?[0-9 ()\\-]{5,24}$',
+				),
+				'address'   => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+			),
+			'blog'         => array(
+				'layout'          => array(
+					'type'    => 'string',
+					'default' => 'list',
+					'enum'    => array( 'list', 'grid' ),
+				),
+				'excerpt_length'  => array(
+					'type'    => 'integer',
+					'default' => 30,
+					'min'     => 10,
+					'max'     => 200,
+				),
+				'show_excerpt'    => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'show_date'       => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'show_author'     => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'show_categories' => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+			),
+			'integrations' => array(
+				'whatsapp'          => array(
+					'type'    => 'string',
+					'default' => '',
+					'pattern' => '^\\+?[1-9][0-9]{6,14}$',
+				),
+				'language_position' => array(
+					'type'    => 'string',
+					'default' => 'header',
+					'enum'    => array( 'off', 'header', 'footer' ),
+				),
+				'currency_position' => array(
+					'type'    => 'string',
+					'default' => 'header',
+					'enum'    => array( 'off', 'header', 'footer' ),
+				),
+			),
+			'shop'         => array(
+				'view'           => array(
 					'type'    => 'string',
 					'default' => 'grid',
 					'enum'    => array( 'grid', 'list' ),
 				),
-			),
-			'product'     => array(
-				'gallery_zoom' => array(
+				'pagination'     => array(
+					'type'    => 'string',
+					'default' => 'numbered',
+					'enum'    => array( 'numbered', 'load_more', 'infinite' ),
+				),
+				'card_glass'     => array(
+					'type'    => 'string',
+					'default' => 'frosted',
+					'enum'    => array( 'off', 'subtle', 'frosted' ),
+				),
+				'hover_image'    => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
+				'columns'        => array(
+					'type'    => 'integer',
+					'default' => 4,
+					'min'     => 2,
+					'max'     => 6,
+				),
+				'columns_mobile' => array(
+					'type'    => 'integer',
+					'default' => 2,
+					'min'     => 1,
+					'max'     => 2,
+				),
+				'per_page'       => array(
+					'type'    => 'integer',
+					'default' => 12,
+					'min'     => 4,
+					'max'     => 60,
+				),
+				'sale_format'    => array(
+					'type'    => 'string',
+					'default' => 'both',
+					'enum'    => array( 'both', 'percent', 'amount', 'off' ),
+				),
+				'new_badge_days' => array(
+					'type'    => 'integer',
+					'default' => 0,
+					'min'     => 0,
+					'max'     => 90,
+				),
+				'show_rating'    => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
 			),
-			'checkout'    => array(
-				'cart_drawer' => array(
+			'product'      => array(
+				'gallery_zoom'    => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
-				'layout'      => array(
+				'gallery_layout'  => array(
+					'type'    => 'string',
+					'default' => 'thumbs-below',
+					'enum'    => array( 'thumbs-below', 'thumbs-side' ),
+				),
+				'share'           => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'trust_shipping'  => array(
+					'type'    => 'string',
+					'default' => '',
+					'pattern' => '^[^<>]{0,120}$',
+				),
+				'trust_returns'   => array(
+					'type'    => 'string',
+					'default' => '',
+					'pattern' => '^[^<>]{0,120}$',
+				),
+				'trust_guarantee' => array(
+					'type'    => 'string',
+					'default' => '',
+					'pattern' => '^[^<>]{0,120}$',
+				),
+			),
+			'popup'        => array(
+				'enabled'   => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'image'     => array(
+					'type'    => 'integer',
+					'default' => 0,
+					'min'     => 0,
+					'max'     => PHP_INT_MAX,
+				),
+				'heading'   => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'text'      => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'button'    => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'link'      => array(
+					'type'    => 'string',
+					'default' => '',
+					'pattern' => '^(https?:\\/\\/|\\/)[^\\s"<>]*$',
+				),
+				'trigger'   => array(
+					'type'    => 'string',
+					'default' => 'delay',
+					'enum'    => array( 'delay', 'exit' ),
+				),
+				'delay'     => array(
+					'type'    => 'integer',
+					'default' => 5,
+					'min'     => 0,
+					'max'     => 120,
+				),
+				'frequency' => array(
+					'type'    => 'integer',
+					'default' => 7,
+					'min'     => 0,
+					'max'     => 365,
+				),
+				'pages'     => array(
+					'type'    => 'string',
+					'default' => 'all',
+					'enum'    => array( 'all', 'front', 'shop' ),
+				),
+			),
+			'social_proof' => array(
+				'recent_sales' => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'days'         => array(
+					'type'    => 'integer',
+					'default' => 7,
+					'min'     => 1,
+					'max'     => 30,
+				),
+				'limit'        => array(
+					'type'    => 'integer',
+					'default' => 5,
+					'min'     => 1,
+					'max'     => 20,
+				),
+				'location'     => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'delay'        => array(
+					'type'    => 'integer',
+					'default' => 8,
+					'min'     => 0,
+					'max'     => 120,
+				),
+				'interval'     => array(
+					'type'    => 'integer',
+					'default' => 15,
+					'min'     => 5,
+					'max'     => 300,
+				),
+			),
+			'checkout'     => array(
+				'cart_drawer'         => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'layout'              => array(
 					'type'    => 'string',
 					'default' => 'two-column',
 					'enum'    => array( 'two-column', 'one-column', 'express-first' ),
 				),
-				'focused'     => array(
+				'focused'             => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'sticky_place_order'  => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'editable_summary'    => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'cross_sells'         => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'cross_sell_products' => array(
+					'type'    => 'string',
+					'default' => '',
+					'pattern' => '^[0-9,\s]*$',
+				),
+				'cross_sell_category' => array(
+					'type'    => 'string',
+					'default' => '',
+					'pattern' => '^[^<>"\'&]*$',
+				),
+				'trust_badges'        => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
 			),
-			'performance' => array(
-				'speculation'      => array(
+			'performance'  => array(
+				'speculation'           => array(
 					'type'    => 'string',
 					'default' => 'moderate',
 					'enum'    => array( 'off', 'conservative', 'moderate' ),
 				),
-				'view_transitions' => array(
+				'view_transitions'      => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
-				'remove_emoji'     => array(
+				'remove_emoji'          => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
-				'remove_oembed'    => array(
+				'remove_oembed'         => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
-				'preload_font'     => array(
+				'preload_font'          => array(
 					'type'    => 'boolean',
 					'default' => true,
+				),
+				'blur_placeholder'      => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'remove_jquery_migrate' => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'block_remote_fonts'    => array(
+					'type'    => 'boolean',
+					'default' => false,
 				),
 			),
 		);
@@ -173,6 +487,9 @@ final class Options {
 					return (string) $default;
 				}
 				$value = trim( $value );
+				if ( isset( $field['pattern'] ) && ! preg_match( '/' . $field['pattern'] . '/D', $value ) ) {
+					return (string) $default;
+				}
 				if ( isset( $field['enum'] ) && is_array( $field['enum'] ) && ! in_array( $value, $field['enum'], true ) ) {
 					return (string) $default;
 				}
@@ -255,6 +572,8 @@ final class Options {
 	 */
 	public function register(): void {
 		add_action( 'init', array( $this, 'register_setting' ) );
+		add_action( 'switch_blog', array( self::class, 'flush' ) );
+		add_action( 'delete_option_' . self::NAME, array( self::class, 'flush' ) );
 		add_action( 'update_option_' . self::NAME, array( $this, 'updated' ) );
 		add_action( 'add_option_' . self::NAME, array( $this, 'updated' ) );
 

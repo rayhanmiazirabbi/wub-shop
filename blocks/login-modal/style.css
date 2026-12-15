@@ -1,0 +1,131 @@
+.wub-login__link,
+.wub-login__close {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-inline-size: 44px;
+	min-block-size: 44px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+}
+
+.wub-login__dialog {
+	inline-size: min(28rem, calc(100vw - 2rem));
+	max-block-size: calc(100dvh - 2rem);
+	padding: 0;
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: var(--wp--custom--radius--lg, 12px);
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	box-shadow: var(--wp--preset--shadow--overlay);
+	overflow: auto;
+}
+
+.wub-login__dialog::backdrop {
+	background: rgb(20 20 20 / 0.5);
+}
+
+.wub-login__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40);
+	border-block-end: 1px solid var(--wp--preset--color--border);
+}
+
+.wub-login__header h2 {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--large);
+}
+
+.wub-login__body {
+	padding: var(--wp--preset--spacing--40);
+}
+
+.wub-login__body form {
+	display: grid;
+	gap: var(--wp--preset--spacing--30);
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.wub-login__body form > p,
+.wub-login__body form .form-row {
+	float: none;
+	inline-size: 100%;
+	margin: 0;
+	padding: 0;
+}
+
+.wub-login__body label {
+	display: block;
+	margin-block-end: 0.35rem;
+	font-weight: 600;
+}
+
+.wub-login__password input {
+	padding-inline-end: 4.5rem;
+}
+
+.wub-login__body input:is([type="text"], [type="email"], [type="password"]) {
+	inline-size: 100%;
+	box-sizing: border-box;
+	min-block-size: 44px;
+}
+
+.wub-login__body .woocommerce-form-login__rememberme {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin: 0;
+	font-weight: 400;
+}
+
+.wub-login__body .woocommerce-form-login__submit {
+	inline-size: 100%;
+	min-block-size: 44px;
+	margin: 0;
+}
+
+.wub-login__body .lost_password,
+.wub-login__register {
+	margin: 0;
+	text-align: center;
+}
+
+.wub-login__password {
+	position: relative;
+	display: block;
+}
+
+.wub-login__reveal {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-end: 0;
+	min-inline-size: 44px;
+	padding: 0 0.75rem;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-size: 0.85rem;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.wub-login__error {
+	padding: 0.75rem 1rem;
+	border: 1px solid #b32d2e;
+	border-radius: var(--wp--custom--radius--sm, 6px);
+	background: #fcf0f0;
+	color: #7a1a1b;
+	font-size: 0.9rem;
+}
+
+.wub-login__body form[aria-busy="true"] {
+	opacity: 0.7;
+}

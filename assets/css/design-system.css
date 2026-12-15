@@ -1,0 +1,209 @@
+/*
+ * Design system: shared tokens and the one definition of buttons, links,
+ * badges, radii, section rhythm and toasts. Loaded on every front-end page
+ * after block CSS. Component files should use these tokens, not literals.
+ *
+ * Tokens (also in theme.json settings.custom):
+ *   --wub-radius-sm/md/lg/pill   4 / 8 / 16 / 999  (inputs md, cards lg, buttons+badges+qty pill)
+ *   --wub-section-gap            vertical rhythm between page sections
+ *   --wub-badge-*                badge padding, size, weight, colours
+ *   --wub-arrow                  the single "view all" arrow glyph
+ *   --wub-toast-offset           safe distance for toasts and snackbars
+ *   --wub-disabled-bg/-fg/-border  visible disabled control colours
+ */
+:root {
+	--wub-radius-sm: var(--wp--custom--radius--sm, 4px);
+	--wub-radius-md: var(--wp--custom--radius--md, 8px);
+	--wub-radius-lg: var(--wp--custom--radius--lg, 16px);
+	--wub-radius-pill: var(--wp--custom--radius--pill, 999px);
+	--wub-section-gap: var(--wp--custom--section--gap, clamp(2.5rem, 1.52rem + 4.35vw, 5rem));
+	--wub-section-gap-sm: var(--wp--custom--section--gap-sm, clamp(1.5rem, 1.11rem + 1.74vw, 2.5rem));
+	--wub-badge-bg: var(--wp--preset--color--sale);
+	--wub-badge-fg: var(--wp--preset--color--on-accent);
+	--wub-badge-padding: var(--wp--custom--badge--padding, 0.2rem 0.65rem);
+	--wub-badge-size: var(--wp--custom--badge--font-size, 0.75rem);
+	--wub-badge-weight: 700;
+	--wub-arrow: "\2192";
+	--wub-toast-offset: var(--wp--custom--toast--offset, 1rem);
+	--wub-disabled-bg: #e3e0d4;
+	--wub-disabled-fg: #5b5e52;
+	--wub-disabled-border: #b9b5a6;
+}
+
+/* ---- Headings: one voice (Work Sans, theme.json) everywhere, incl. logo and hero. ---- */
+:is(h1, h2, h3, h4, h5, h6, .wp-block-heading, .wp-block-post-title, .wp-block-site-title, .wp-block-woocommerce-product-title) {
+	font-family: var(--wp--preset--font-family--work-sans);
+}
+
+.wub-store-header .wp-block-site-title.wp-block-site-title,
+.wub-store-footer .wp-block-site-title.wp-block-site-title,
+.wub-checkout-header .wp-block-site-title.wp-block-site-title {
+	font-family: var(--wp--preset--font-family--work-sans);
+	font-weight: 700;
+	letter-spacing: -0.03em;
+}
+
+/* ---- Section rhythm: top-level page sections share one gap. ---- */
+.wp-site-blocks > main > .wp-block-group.alignfull,
+.wp-site-blocks > main > .wp-block-group.alignwide,
+.wub-section {
+	margin-block: 0;
+	padding-block: var(--wub-section-gap);
+}
+
+.wub-section--tight {
+	padding-block: var(--wub-section-gap-sm);
+}
+
+.wub-section-header {
+	margin-block-end: var(--wp--custom--section--head-gap, 1.5rem);
+}
+
+/* ---- Buttons ---- */
+
+/* Primary: green pill (theme.json element + core/button). */
+:is(.wp-element-button, .wp-block-button__link, .wc-block-components-button:not(.is-link)) {
+	border-radius: var(--wub-radius-pill);
+	text-decoration: none;
+	transition: background-color var(--wp--custom--duration--base, 200ms) ease, color var(--wp--custom--duration--base, 200ms) ease, border-color var(--wp--custom--duration--base, 200ms) ease;
+}
+
+/* Secondary / ghost. */
+:is(.wp-block-button.is-style-outline > .wp-block-button__link, .wub-btn--ghost, .wub-btn--secondary) {
+	background: transparent;
+	color: var(--wp--preset--color--accent);
+	border: 1.5px solid var(--wp--preset--color--accent);
+	border-radius: var(--wub-radius-pill);
+}
+
+:is(.wp-block-button.is-style-outline > .wp-block-button__link, .wub-btn--ghost, .wub-btn--secondary):hover {
+	background: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--on-accent);
+}
+
+/* Disabled: visible, flat, clearly inert (never near-invisible). */
+html body :is(.wp-element-button, .wp-block-button__link, .wc-block-components-button, .single_add_to_cart_button, button.button):is(:disabled, .disabled, [aria-disabled="true"], .wc-variation-selection-needed) {
+	background: var(--wub-disabled-bg);
+	color: var(--wub-disabled-fg);
+	border: 1px solid var(--wub-disabled-border);
+	opacity: 1;
+	cursor: not-allowed;
+	box-shadow: none;
+}
+
+/* Icon buttons: 44px target, round, same focus ring. */
+:is(.wub-icon-btn, .wub-qty-btn, .wub-slider__arrow, .wub-scroller__button) {
+	min-inline-size: 2.75rem;
+	min-block-size: 2.75rem;
+	border-radius: 50%;
+}
+
+/*
+ * ---- Text links: one underline style (offset, thin) ----
+ * Card-style promo and product blocks style their own links; `:where()` keeps
+ * the exclusion from raising this rule's specificity.
+ */
+:is(.entry-content, .wp-block-post-content, .wp-block-paragraph, .wp-block-list, .wp-block-table) a:not(.wp-element-button, .wp-block-button__link):where(:not(:is(.wub-showcase, .wub-promo-banners, .wub-deal, .wub-coupon) *)) {
+	text-decoration-line: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+
+/* "View all" links share one arrow glyph. */
+.wub-section-header__link.wub-section-header__link a::after,
+.wub-link-arrow::after,
+.wub-hero .wp-block-button__link.wp-block-button__link::after {
+	content: var(--wub-arrow);
+}
+
+.wub-link-arrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.wub-link-arrow:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+/* ---- Badges: one shape (pill), one colour family, AA contrast. ---- */
+.wub-badge,
+.wub-product-card__badge,
+.wub-product-summary .wub-price-badge,
+.woocommerce .wub-product-layout span.onsale,
+.wc-block-product-template .wc-block-product .wc-block-components-product-sale-badge,
+.wc-block-components-sale-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: var(--wub-badge-padding);
+	border: 0;
+	border-radius: var(--wub-radius-pill);
+	background: var(--wub-badge-bg);
+	color: var(--wub-badge-fg);
+	font-size: var(--wub-badge-size);
+	font-weight: var(--wub-badge-weight);
+	line-height: 1.3;
+	letter-spacing: 0.01em;
+	text-transform: none;
+	text-decoration: none;
+}
+
+.wub-product-card__badge[hidden] {
+	display: none;
+}
+
+/* Sale price: AA on white and cream; regular (struck) price is muted, not brown. */
+:is(.price, .wc-block-components-product-price, .wub-product-card__price) ins,
+.wc-block-components-product-price__value.is-discounted {
+	color: var(--wp--preset--color--sale);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+:is(.price, .wc-block-components-product-price, .wub-product-card__price) del,
+.wc-block-components-product-price__regular {
+	color: var(--wp--preset--color--contrast-2);
+	font-weight: 400;
+}
+
+.wub-price-save {
+	color: var(--wp--preset--color--sale);
+}
+
+/* ---- Radius normalisation ---- */
+.wub-product-card,
+.wc-block-product,
+.wub-card {
+	border-radius: var(--wub-radius-lg);
+}
+
+:is(.woocommerce form .input-text, .woocommerce form select, .woocommerce form textarea, .wc-block-components-text-input input, .wc-block-components-textarea, .wc-blocks-components-select__select, .wp-block-search__input) {
+	border-radius: var(--wub-radius-md);
+}
+
+.quantity .qty {
+	border-radius: var(--wub-radius-pill);
+}
+
+/* ---- Toasts: above content and sticky bars, clear of cards and the viewport edge. ---- */
+.wc-block-components-notices__snackbar,
+.wub-toast-region,
+.wp-block-woocommerce-store-notices .wc-block-components-notices__snackbar {
+	position: fixed;
+	inset-block-end: calc(var(--wub-toast-offset) + env(safe-area-inset-bottom, 0px));
+	inset-inline: var(--wub-toast-offset);
+	z-index: var(--wp--custom--z-index--toast, 500);
+	max-inline-size: 28rem;
+	margin-inline: auto;
+	pointer-events: none;
+}
+
+.wc-block-components-notices__snackbar > *,
+.wub-toast-region > * {
+	pointer-events: auto;
+	box-shadow: var(--wp--preset--shadow--lg);
+	border-radius: var(--wub-radius-md);
+}

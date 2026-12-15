@@ -1,0 +1,21 @@
+/* Conditional visibility: device rules. Breakpoints: mobile < 600px, tablet 600-1023px, desktop 1024px+. */
+@media (max-width: 599px) {
+
+	.wub-hide-mobile {
+		display: none !important;
+	}
+}
+
+@media (min-width: 600px) and (max-width: 1023px) {
+
+	.wub-hide-tablet {
+		display: none !important;
+	}
+}
+
+@media (min-width: 1024px) {
+
+	.wub-hide-desktop {
+		display: none !important;
+	}
+}

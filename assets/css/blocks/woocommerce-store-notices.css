@@ -1,0 +1,68 @@
+.woocommerce-message,
+.woocommerce-info,
+.woocommerce-error {
+	margin-block: var(--wp--preset--spacing--40);
+	border-radius: var(--wp--custom--radius--md);
+}
+
+/* Icons are SVGs masked in the notice colour. WooCommerce notices already carry role="alert" or "status". */
+:is(.woocommerce-message, .woocommerce-info, .woocommerce-error) {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--preset--spacing--20) var(--wp--preset--spacing--30);
+	align-items: center;
+	padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40);
+	border: 1px solid var(--wp--preset--color--border);
+	border-inline-start-width: 4px;
+	background: var(--wp--preset--color--base);
+	list-style: none;
+}
+
+:is(.woocommerce-message, .woocommerce-info, .woocommerce-error)::before {
+	flex: none;
+	inline-size: 1.25rem;
+	block-size: 1.25rem;
+	background: currentcolor;
+	content: "";
+	mask: var(--wub-notice-icon, url(../../icons/info.svg)) center / contain no-repeat;
+}
+
+.woocommerce-message {
+	--wub-notice-icon: url(../../icons/check.svg);
+
+	border-color: var(--wp--preset--color--success);
+	color: var(--wp--preset--color--success);
+}
+
+.woocommerce-info {
+	border-color: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--accent);
+}
+
+.woocommerce-error {
+	--wub-notice-icon: url(../../icons/alert.svg);
+
+	border-color: var(--wp--preset--color--sale);
+	color: var(--wp--preset--color--sale);
+}
+
+:is(.woocommerce-message, .woocommerce-info, .woocommerce-error) > :is(li, a, p) {
+	color: var(--wp--preset--color--contrast);
+}
+
+:is(.woocommerce-message, .woocommerce-info) .button {
+	margin-inline-start: auto;
+}
+
+/* Block cart and checkout notices, including field and payment errors. */
+.wc-block-components-notice-banner {
+	border-radius: var(--wp--custom--radius--md);
+}
+
+.wc-block-components-notice-banner.is-error {
+	border-color: var(--wp--preset--color--sale);
+}
+
+.wc-block-components-validation-error {
+	color: var(--wp--preset--color--sale);
+}

@@ -31,6 +31,13 @@ final class OptionsTest extends TestCase {
 		}
 	}
 
+	public function test_chat_number_must_be_international_digits(): void {
+		foreach ( array( '+8801712345678', '12025550123', '123', '0', '1234567?text=x', '1234567890123456' ) as $i => $number ) {
+			$options = Options::sanitize( array( 'integrations' => array( 'whatsapp' => $number ) ) );
+			$this->assertSame( $i < 2 ? $number : '', $options['integrations']['whatsapp'] );
+		}
+	}
+
 	public function test_enum_rejects_unknown_values(): void {
 		$result = Options::sanitize( array( 'header' => array( 'sticky' => 'reveal-or-else' ) ) );
 		$this->assertSame( 'always', $result['header']['sticky'] );
@@ -77,7 +84,28 @@ final class OptionsTest extends TestCase {
 		$result = Options::sanitize( array( 'header' => array( 'sticky' => 'off' ) ) );
 		$this->assertSame( 'off', $result['header']['sticky'] );
 		$this->assertSame( 'grid', $result['shop']['view'] );
+		$this->assertSame( 'numbered', $result['shop']['pagination'] );
 		$this->assertTrue( $result['product']['gallery_zoom'] );
 		$this->assertSame( 'two-column', $result['checkout']['layout'] );
+	}
+
+	public function test_gallery_layout_accepts_only_known_layouts(): void {
+		$this->assertSame( 'thumbs-below', Options::defaults()['product']['gallery_layout'] );
+		$this->assertSame( 'thumbs-side', Options::sanitize( array( 'product' => array( 'gallery_layout' => 'thumbs-side' ) ) )['product']['gallery_layout'] );
+		$this->assertSame( 'thumbs-below', Options::sanitize( array( 'product' => array( 'gallery_layout' => 'masonry' ) ) )['product']['gallery_layout'] );
+	}
+
+	public function test_pagination_accepts_only_known_modes(): void {
+		$this->assertSame( 'load_more', Options::sanitize( array( 'shop' => array( 'pagination' => 'load_more' ) ) )['shop']['pagination'] );
+		$this->assertSame( 'infinite', Options::sanitize( array( 'shop' => array( 'pagination' => 'infinite' ) ) )['shop']['pagination'] );
+		$this->assertSame( 'numbered', Options::sanitize( array( 'shop' => array( 'pagination' => 'invalid' ) ) )['shop']['pagination'] );
+	}
+
+	public function test_card_glass_accepts_only_known_presets(): void {
+		$this->assertSame( 'frosted', Options::sanitize( array( 'shop' => array( 'view' => 'list' ) ) )['shop']['card_glass'] );
+		$this->assertSame( 'off', Options::sanitize( array( 'shop' => array( 'card_glass' => 'off' ) ) )['shop']['card_glass'] );
+		$this->assertSame( 'subtle', Options::sanitize( array( 'shop' => array( 'card_glass' => 'subtle' ) ) )['shop']['card_glass'] );
+		$this->assertSame( 'frosted', Options::sanitize( array( 'shop' => array( 'card_glass' => 'unknown' ) ) )['shop']['card_glass'] );
+		$this->assertSame( array( 'off', 'subtle', 'frosted' ), Options::rest_schema()['properties']['shop']['properties']['card_glass']['enum'] );
 	}
 }

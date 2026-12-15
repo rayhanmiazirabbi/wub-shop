@@ -1,0 +1,21 @@
+.wub-switcher {
+	display: inline-flex;
+	align-items: center;
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.wub-switcher__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--preset--spacing--20);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.wub-switcher a,
+.wub-switcher select {
+	min-block-size: 44px;
+	display: inline-flex;
+	align-items: center;
+}

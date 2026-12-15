@@ -1,0 +1,46 @@
+{
+    "products": 10000,
+    "object_cache": false,
+    "results": [
+        {
+            "case": "catalogue page 1 (24, default order)",
+            "median_ms": 14.5,
+            "queries": 3
+        },
+        {
+            "case": "catalogue page 200 (deep paging)",
+            "median_ms": 14.4,
+            "queries": 3
+        },
+        {
+            "case": "catalogue sorted by price",
+            "median_ms": 53.2,
+            "queries": 3
+        },
+        {
+            "case": "category archive",
+            "median_ms": 7.2,
+            "queries": 6
+        },
+        {
+            "case": "in-stock only",
+            "median_ms": 59.1,
+            "queries": 3
+        },
+        {
+            "case": "core search (term: fixture)",
+            "median_ms": 53.3,
+            "queries": 3
+        },
+        {
+            "case": "WC product search (instant search)",
+            "median_ms": 76.4,
+            "queries": 4
+        },
+        {
+            "case": "category counts",
+            "median_ms": 4.8,
+            "queries": 4
+        }
+    ]
+}

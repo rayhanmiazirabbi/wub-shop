@@ -132,7 +132,9 @@ final class DesignSystemTest extends TestCase {
 		$files = array_merge(
 			array( self::ROOT . '/theme.json' ),
 			glob( self::ROOT . '/templates/*.html' ) ?: array(),
-			glob( self::ROOT . '/parts/*.html' ) ?: array()
+			glob( self::ROOT . '/parts/*.html' ) ?: array(),
+			glob( self::ROOT . '/styles/sections/*.json' ) ?: array(),
+			glob( self::ROOT . '/styles/blocks/*.json' ) ?: array()
 		);
 		$out = array();
 		foreach ( $files as $file ) {

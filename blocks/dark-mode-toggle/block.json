@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wub-shop/dark-mode-toggle",
+	"title": "Dark mode toggle",
+	"category": "theme",
+	"description": "A button that switches between the light and dark colour schemes. Shown when Dark mode is set to Manual toggle in WUB Shop options.",
+	"keywords": [ "dark", "theme", "mode", "night" ],
+	"textdomain": "wub-shop",
+	"supports": {
+		"html": false,
+		"autoRegister": true
+	},
+	"viewScriptModule": "@wub-shop/dark-mode",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

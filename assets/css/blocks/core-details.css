@@ -1,0 +1,55 @@
+/* Accordion: core Details blocks sharing a "name" open one at a time and need no JavaScript. */
+.wp-block-details {
+	border-block-end: 1px solid color-mix(in srgb, currentcolor 15%, transparent);
+}
+
+.wp-block-details summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding-block: 0.875rem;
+	font-weight: 600;
+	cursor: pointer;
+	list-style: none;
+}
+
+.wp-block-details summary::-webkit-details-marker {
+	display: none;
+}
+
+.wp-block-details summary::after {
+	content: "";
+	flex: none;
+	inline-size: 1.75rem;
+	block-size: 1.75rem;
+	border-radius: 50%;
+	background: var(--wp--preset--color--base-2);
+	background-image: linear-gradient(currentcolor, currentcolor), linear-gradient(currentcolor, currentcolor);
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 0.65rem 1.5px, 1.5px 0.65rem;
+	transition: background-size var(--wp--custom--duration--fast) var(--wp--custom--easing--standard), background-color var(--wp--custom--duration--fast) ease;
+}
+
+.wp-block-details[open] > summary::after {
+	background-color: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--on-accent);
+	background-size: 0.65rem 1.5px, 0 0;
+}
+
+.wp-block-details summary:focus-visible {
+	outline: 2px solid currentcolor;
+	outline-offset: 2px;
+}
+
+.wp-block-details > :not(summary) {
+	padding-block-end: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.wp-block-details summary::after {
+		transition: none;
+	}
+}

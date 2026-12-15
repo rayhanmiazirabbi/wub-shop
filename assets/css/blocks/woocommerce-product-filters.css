@@ -1,0 +1,108 @@
+.wub-catalogue-layout .wc-block-product-filters {
+	--wc-product-filters-overlay-background-color: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+}
+
+.wub-catalogue-layout .wc-block-product-filters__open-overlay {
+	min-block-size: 44px;
+	padding-inline: var(--wp--preset--spacing--40);
+	border: 1px solid var(--wp--preset--color--border-strong);
+	border-radius: 99px;
+}
+
+@media (max-width: 782px) {
+
+	.wub-catalogue-layout .wc-block-product-filters__overlay-dialog {
+		inset-block-start: auto;
+		max-block-size: min(85dvh, 42rem);
+		border-start-start-radius: var(--wp--custom--radius--lg);
+		border-start-end-radius: var(--wp--custom--radius--lg);
+	}
+
+	.wub-catalogue-layout .wc-block-product-filters__overlay-footer {
+		padding-block-end: max(var(--wp--preset--spacing--30), env(safe-area-inset-bottom));
+	}
+}
+
+.wub-catalogue-layout .wc-block-product-filters h2 {
+	font-size: 1.45rem;
+}
+
+.wub-catalogue-layout .wc-block-product-filters h3 {
+	font: 700 0.9rem var(--wp--preset--font-family--inter);
+	text-transform: uppercase;
+}
+
+@media (min-width: 783px) {
+
+	/* One flat panel: sections are separated by rules, not nested cards. */
+	.wub-catalogue-layout .wc-block-product-filters {
+		align-self: start;
+		padding: 0;
+		background: none;
+		border: 0;
+	}
+
+	.wub-catalogue-layout .wc-block-product-filters :is(.wp-block-woocommerce-product-filter-price, .wp-block-woocommerce-product-filter-taxonomy, .wp-block-woocommerce-product-filter-status, .wp-block-woocommerce-product-filter-rating, .wp-block-woocommerce-product-filter-attribute) {
+		margin-block: 0;
+		padding: 1rem 0;
+		background: none;
+		border: 0;
+		border-block-start: 1px solid var(--wp--preset--color--border);
+		border-radius: 0;
+	}
+
+	.wub-catalogue-layout .wc-block-product-filters h3 {
+		margin-block: 0 0.65rem;
+		font-size: 0.8rem;
+		letter-spacing: 0.08em;
+		color: var(--wp--preset--color--contrast-2);
+	}
+}
+
+/* Checkboxes: 24px, clearly visible border, accent when checked. */
+.wub-catalogue-layout .wc-block-product-filter-checkbox-list__input-wrapper::before {
+	display: none;
+}
+
+.wub-catalogue-layout .wc-block-product-filter-checkbox-list__input-wrapper {
+	min-inline-size: 1.5rem;
+	min-block-size: 1.5rem;
+}
+
+.wub-catalogue-layout input[type="checkbox"].wc-block-product-filter-checkbox-list__input {
+	inline-size: 1.5rem;
+	block-size: 1.5rem;
+	margin: 0;
+	border: 2px solid var(--wp--preset--color--border-strong);
+	border-radius: 0.3rem;
+	background: var(--wp--preset--color--base);
+	opacity: 1;
+	cursor: pointer;
+}
+
+.wub-catalogue-layout input[type="checkbox"].wc-block-product-filter-checkbox-list__input:hover {
+	border-color: var(--wp--preset--color--accent);
+}
+
+.wub-catalogue-layout input[type="checkbox"].wc-block-product-filter-checkbox-list__input:checked {
+	border-color: var(--wp--preset--color--accent);
+	background: var(--wp--preset--color--accent);
+}
+
+.wub-catalogue-layout input[type="checkbox"].wc-block-product-filter-checkbox-list__input:focus-visible {
+	outline: 2px solid var(--wp--preset--color--accent);
+	outline-offset: 2px;
+}
+
+.wub-catalogue-layout .wc-block-product-filter-checkbox-list__mark {
+	color: var(--wp--preset--color--on-accent);
+	inline-size: 0.9rem;
+	block-size: 0.9rem;
+}
+
+.wub-catalogue-layout .wc-block-product-filter-checkbox-list__label {
+	min-block-size: 44px;
+	align-items: center;
+	cursor: pointer;
+}

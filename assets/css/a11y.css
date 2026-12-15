@@ -1,0 +1,128 @@
+/*
+ * Global accessibility layer: focus indicator, minimum target size and
+ * reduced motion. Enqueued site-wide after the inline base CSS. Component
+ * stylesheets may refine a focus ring but should not remove it.
+ */
+
+/*
+ * One focus indicator. A 2px contrast-coloured outline with a base-coloured
+ * halo behind it, so the ring stays visible on light, dark and image
+ * backgrounds (WCAG 2.4.11 / 1.4.11). Colours follow the active style
+ * variation, so dark mode needs no separate rule.
+ */
+:focus-visible {
+	outline: 2px solid var(--wp--preset--color--contrast, currentColor);
+	outline-offset: 2px;
+	box-shadow: 0 0 0 4px var(--wp--preset--color--base, #fff);
+}
+
+/* Programmatic focus (modals, tab panels) should not draw a ring on mouse use. */
+:focus:not(:focus-visible) {
+	outline: none;
+}
+
+/* Windows high contrast / forced colors: let the system colour the ring. */
+@media (forced-colors: active) {
+
+	:focus-visible {
+		outline: 2px solid Highlight;
+		box-shadow: none;
+	}
+}
+
+/*
+ * Minimum hit area for generic icon controls (slider dots and arrows,
+ * scroller buttons, close buttons, pagination). 24px everywhere (WCAG 2.5.8),
+ * 44px for touch. Uses min-size so larger designs are untouched; the visible
+ * dot stays small because it is drawn by a pseudo-element.
+ */
+:where(
+	.wub-slider__dot,
+	.wub-slider__arrow,
+	.wub-scroller__button,
+	.wub-login__close,
+	.wub-search-modal__close,
+	.wub-dark-toggle,
+	.wc-block-components-drawer__close,
+	.wp-block-query-pagination a,
+	.wp-block-query-pagination-numbers .page-numbers,
+	.woocommerce-pagination .page-numbers,
+	.wc-block-components-pagination__page,
+	.wc-block-components-pagination button,
+	.wub-qty-btn
+) {
+	min-inline-size: 24px;
+	min-block-size: 24px;
+}
+
+@media (pointer: coarse) {
+
+	:where(
+		.wub-slider__arrow,
+		.wub-scroller__button,
+		.wub-login__close,
+		.wub-search-modal__close,
+		.wc-block-components-drawer__close,
+		.wp-block-query-pagination a,
+		.wp-block-query-pagination-numbers .page-numbers,
+		.woocommerce-pagination .page-numbers,
+		.wc-block-components-pagination__page,
+		.wc-block-components-pagination button,
+		.wub-qty-btn
+	) {
+		min-inline-size: 44px;
+		min-block-size: 44px;
+	}
+
+	/* Dots keep a small visual size; the button itself grows. */
+	:where(.wub-slider__dot) {
+		min-inline-size: 32px;
+		min-block-size: 32px;
+	}
+}
+
+/* Pagination links are inline text: centre content once they get a minimum size. */
+:where(
+	.wp-block-query-pagination a,
+	.wp-block-query-pagination-numbers .page-numbers,
+	.woocommerce-pagination .page-numbers
+) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/*
+ * Reduced motion: stop smooth scrolling, sliding and fading everywhere. Cross
+ * document view transitions are already gated in view-transitions.css; this
+ * also covers any that a plugin adds. Durations of 1ms (not 0) keep
+ * `transitionend` / `animationend` handlers firing.
+ */
+@media (prefers-reduced-motion: reduce) {
+
+	html:focus-within {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 1ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 1ms !important;
+		scroll-behavior: auto !important;
+	}
+
+	/* Skeleton / shimmer placeholders: show static. */
+	.wub-skeleton-line,
+	.is-loading::before,
+	.is-loading::after {
+		animation: none !important;
+	}
+
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none !important;
+	}
+}

@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wub-shop/brand-logos",
+	"title": "Brand Logos",
+	"category": "woocommerce",
+	"textdomain": "wub-shop",
+	"attributes": {
+		"marquee": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": [
+				"top",
+				"bottom"
+			]
+		}
+	},
+	"editorScript": "wub-shop-commerce-editor",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

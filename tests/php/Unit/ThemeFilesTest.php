@@ -40,4 +40,13 @@ final class ThemeFilesTest extends TestCase {
 	public function test_index_template_exists(): void {
 		$this->assertFileExists( self::ROOT . '/templates/index.html' );
 	}
+
+	public function test_store_page_templates_render_assigned_page_content(): void {
+		foreach ( array( 'cart', 'checkout' ) as $page ) {
+			$template = (string) file_get_contents( self::ROOT . '/templates/page-' . $page . '.html' );
+			$this->assertStringContainsString( 'wp:woocommerce/page-content-wrapper {"page":"' . $page . '"}', $template );
+			$this->assertStringContainsString( 'wp:post-content', $template );
+			$this->assertDoesNotMatchRegularExpression( '#wp:woocommerce/' . $page . '(?:\s|/)#', $template );
+		}
+	}
 }

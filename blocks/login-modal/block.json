@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wub-shop/login-modal",
+	"title": "Account / login",
+	"category": "theme",
+	"description": "An account icon. Guests get a sign-in dialog; signed-in visitors go to their account.",
+	"keywords": [ "login", "account", "sign in", "modal" ],
+	"textdomain": "wub-shop",
+	"supports": {
+		"html": false,
+		"autoRegister": true
+	},
+	"viewScriptModule": "@wub-shop/login-modal",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

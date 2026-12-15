@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wub-shop/currency-switcher",
+	"title": "Currency switcher",
+	"category": "theme",
+	"description": "Shows the currency switcher of the active translation or multi-currency plugin. Empty when no supported plugin is active.",
+	"keywords": [ "currency", "switcher", "multilingual" ],
+	"textdomain": "wub-shop",
+	"supports": {
+		"html": false,
+		"autoRegister": true
+	},
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

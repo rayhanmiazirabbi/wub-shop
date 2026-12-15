@@ -1,0 +1,61 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wub-shop/category-slider",
+	"title": "Category Slider",
+	"category": "woocommerce",
+	"description": "Product categories with their image and real product count, in a swipeable row with optional automatic scrolling.",
+	"keywords": [ "categories", "shop", "collections" ],
+	"textdomain": "wub-shop",
+	"attributes": {
+		"categories": {
+			"type": "array",
+			"items": { "type": "number" },
+			"default": []
+		},
+		"limit": {
+			"type": "number",
+			"default": 6
+		},
+		"layout": {
+			"type": "string",
+			"enum": [ "scroll" ],
+			"default": "scroll"
+		},
+		"autoplay": {
+			"type": "boolean",
+			"default": false
+		},
+		"interval": {
+			"type": "number",
+			"default": 6
+		},
+		"columns": {
+			"type": "number",
+			"default": 3
+		},
+		"ratio": {
+			"type": "string",
+			"enum": [ "1/1", "4/5", "3/4", "4/3" ],
+			"default": "1/1"
+		},
+		"showCount": {
+			"type": "boolean",
+			"default": true
+		},
+		"hideEmpty": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": {
+			"margin": [ "top", "bottom" ]
+		}
+	},
+	"editorScript": "wub-shop-commerce-editor",
+	"style": [ "wub-shop-category-cards-style", "wub-shop-scroller" ],
+	"render": "file:../category-cards/render.php"
+}

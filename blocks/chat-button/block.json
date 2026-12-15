@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wub-shop/chat-button",
+	"title": "Chat Button",
+	"attributes": {
+		"productInquiry": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"category": "woocommerce",
+	"textdomain": "wub-shop",
+	"supports": {
+		"html": false,
+		"spacing": {
+			"margin": [
+				"top",
+				"bottom"
+			]
+		}
+	},
+	"editorScript": "wub-shop-commerce-editor",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

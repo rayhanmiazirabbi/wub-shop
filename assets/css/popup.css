@@ -1,0 +1,92 @@
+/* Promotional popup banner: a native modal <dialog>, so it adds no layout shift. */
+.wub-popup {
+	inline-size: min(40rem, calc(100vw - 2rem));
+	max-block-size: calc(100dvh - 2rem);
+	padding: 0;
+	border: 0;
+	border-radius: var(--wp--custom--radius--lg, 12px);
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	box-shadow: var(--wp--preset--shadow--deep, 0 12px 40px rgb(0 0 0 / 0.25));
+	overflow: auto;
+}
+
+.wub-popup::backdrop {
+	background: rgb(0 0 0 / 0.55);
+}
+
+.wub-popup[open] {
+	animation: wub-popup-in var(--wp--custom--duration--base, 200ms) ease-out;
+}
+
+@keyframes wub-popup-in {
+
+	from {
+		opacity: 0;
+		transform: translateY(1rem) scale(0.98);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.wub-popup[open] {
+		animation: none;
+	}
+}
+
+.wub-popup__close-form {
+	position: absolute;
+	inset-block-start: 0.5rem;
+	inset-inline-end: 0.5rem;
+	z-index: 1;
+	margin: 0;
+}
+
+.wub-popup__close {
+	display: grid;
+	place-items: center;
+	inline-size: 2.75rem;
+	block-size: 2.75rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	font-size: 1.5rem;
+	line-height: 1;
+	cursor: pointer;
+	box-shadow: 0 1px 4px rgb(0 0 0 / 0.2);
+}
+
+.wub-popup__close:focus-visible,
+.wub-popup a:focus-visible {
+	outline: 3px solid var(--wp--preset--color--accent, currentcolor);
+	outline-offset: 2px;
+}
+
+.wub-popup__image {
+	display: block;
+	inline-size: 100%;
+	block-size: auto;
+}
+
+.wub-popup__body {
+	display: grid;
+	gap: var(--wp--preset--spacing--20, 0.75rem);
+	padding: var(--wp--preset--spacing--40, 1.5rem);
+	text-align: center;
+}
+
+.wub-popup__heading {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--x-large, 1.75rem);
+}
+
+.wub-popup__text {
+	margin: 0;
+}
+
+.wub-popup__button {
+	justify-self: center;
+	text-decoration: none;
+}

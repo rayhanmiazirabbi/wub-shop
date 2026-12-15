@@ -1,0 +1,89 @@
+/*
+ * Card look for product lists rendered by the commerce-engine plugin (wishlist, recently viewed).
+ * Mirrors .wc-block-product-template .wc-block-product in blocks/woocommerce-product-collection.css.
+ */
+:is(.wub-wl, .wub-rv) :is(.wub-wl__list, .wub-rv__list) {
+	grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+	gap: var(--wp--preset--spacing--40, 1.25rem);
+}
+
+:is(.wub-wl__item, .wub-rv__item) {
+	position: relative;
+	transition: transform 250ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+	:is(.wub-wl__item, .wub-rv__item):hover {
+		transform: translateY(-4px);
+	}
+
+	:is(.wub-wl__item, .wub-rv__item):hover :is(.wub-wl__img, .wub-rv__img) {
+		transform: scale(1.03);
+	}
+}
+
+:is(.wub-wl__link, .wub-rv__link) {
+	gap: 0;
+}
+
+/* Image tile. */
+:is(.wub-wl__link, .wub-rv__link) :is(.wub-wl__img, .wub-rv__img) {
+	border-radius: 1rem;
+	background: #f8f7f3;
+	transition: transform 320ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+:is(.wub-wl, .wub-rv) :is(.wub-wl__list, .wub-rv__list) a:is(.wub-wl__link, .wub-rv__link) {
+	text-decoration: none;
+	text-decoration-line: none;
+}
+
+:is(.wub-wl__link, .wub-rv__link) :is(.wub-wl__name, .wub-rv__name, .wub-wl__price, .wub-rv__price) {
+	text-decoration: none;
+}
+
+/* Title. */
+:is(.wub-wl__link, .wub-rv__link) :is(.wub-wl__name, .wub-rv__name) {
+	margin-block: 0.75rem 0.3rem;
+	font: 500 0.92rem/1.4 var(--wp--preset--font-family--inter);
+	color: var(--wp--preset--color--contrast);
+}
+
+:is(.wub-wl__link, .wub-rv__link):hover :is(.wub-wl__name, .wub-rv__name) {
+	color: var(--wp--preset--color--accent);
+}
+
+/* Price. */
+:is(.wub-wl__link, .wub-rv__link) :is(.wub-wl__price, .wub-rv__price) {
+	font-size: 0.95rem;
+	font-weight: 700;
+	opacity: 1;
+}
+
+/* Remove button: quiet pill under the card. */
+.wub-wl__remove {
+	margin-block-start: 0.5rem;
+	border-radius: 99px;
+	border-color: var(--wp--preset--color--border);
+	font-size: 0.82rem;
+	transition: border-color 150ms ease, color 150ms ease;
+}
+
+.wub-wl__remove:hover {
+	border-color: var(--wp--preset--color--sale);
+	color: var(--wp--preset--color--sale);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	:is(.wub-wl__item, .wub-rv__item),
+	:is(.wub-wl__img, .wub-rv__img) {
+		transition: none;
+	}
+
+	:is(.wub-wl__item, .wub-rv__item):hover,
+	:is(.wub-wl__item, .wub-rv__item):hover :is(.wub-wl__img, .wub-rv__img) {
+		transform: none;
+	}
+}

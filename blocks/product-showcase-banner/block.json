@@ -1,0 +1,164 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wub-shop/product-showcase-banner",
+	"title": "Product Showcase with Banner",
+	"category": "woocommerce",
+	"description": "A product grid or slider with a portrait image slider on its left or right.",
+	"keywords": [
+		"products",
+		"carousel",
+		"slider",
+		"grid",
+		"featured",
+		"sale",
+		"banner",
+		"portrait"
+	],
+	"textdomain": "wub-shop",
+	"attributes": {
+		"heading": {
+			"type": "string",
+			"default": ""
+		},
+		"linkText": {
+			"type": "string",
+			"default": ""
+		},
+		"linkUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"source": {
+			"type": "string",
+			"enum": [
+				"all",
+				"products",
+				"categories",
+				"tags"
+			],
+			"default": "all"
+		},
+		"products": {
+			"type": "array",
+			"items": {
+				"type": "number"
+			},
+			"default": []
+		},
+		"categories": {
+			"type": "array",
+			"items": {
+				"type": "number"
+			},
+			"default": []
+		},
+		"tags": {
+			"type": "array",
+			"items": {
+				"type": "number"
+			},
+			"default": []
+		},
+		"onSale": {
+			"type": "boolean",
+			"default": false
+		},
+		"featured": {
+			"type": "boolean",
+			"default": false
+		},
+		"inStockOnly": {
+			"type": "boolean",
+			"default": true
+		},
+		"order": {
+			"type": "string",
+			"enum": [
+				"date",
+				"popularity",
+				"rating",
+				"price",
+				"price-desc",
+				"menu_order"
+			],
+			"default": "popularity"
+		},
+		"limit": {
+			"type": "number",
+			"default": 8
+		},
+		"layout": {
+			"type": "string",
+			"enum": [
+				"grid",
+				"slider"
+			],
+			"default": "slider"
+		},
+		"columns": {
+			"type": "number",
+			"default": 3
+		},
+		"autoplay": {
+			"type": "boolean",
+			"default": false
+		},
+		"interval": {
+			"type": "number",
+			"default": 6
+		},
+		"bannerPosition": {
+			"type": "string",
+			"enum": [
+				"left",
+				"right"
+			],
+			"default": "left"
+		},
+		"bannerWidth": {
+			"type": "string",
+			"enum": [
+				"narrow",
+				"medium",
+				"wide"
+			],
+			"default": "narrow"
+		},
+		"banners": {
+			"type": "array",
+			"items": {
+				"type": "object"
+			},
+			"default": []
+		},
+		"bannerAutoplay": {
+			"type": "boolean",
+			"default": true
+		},
+		"bannerInterval": {
+			"type": "number",
+			"default": 5
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": [
+				"top",
+				"bottom"
+			]
+		}
+	},
+	"editorScript": "wub-shop-commerce-editor",
+	"style": [
+		"wub-shop-product-showcase-style",
+		"wub-shop-product-tabs-style",
+		"wub-shop-scroller"
+	],
+	"render": "file:../product-showcase/render.php"
+}
