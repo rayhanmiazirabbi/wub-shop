@@ -9,6 +9,8 @@ the GitHub release notes and the "View details" changelog in WordPress.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-15
+
 ### Added
 - Release pipeline: `bin/build-dist.mjs` packages the theme zip, update
   manifest and checksum; `release.yml` tests, smoke-installs and publishes it
@@ -16,10 +18,6 @@ the GitHub release notes and the "View details" changelog in WordPress.
 - Updates from GitHub releases in Dashboard → Updates via `wub/updater`
   (`Update URI` header, SHA-256 verified downloads). Release zips now ship
   `vendor/` from `composer install --no-dev`.
-
-## [0.1.0] - 2026-12-07
-
-### Added
 - Block theme foundation: `theme.json` design tokens, base templates, header
   and footer parts, sticky header and mobile drawer.
 - Performance engine: inline base CSS, per-block stylesheets on demand, LCP
