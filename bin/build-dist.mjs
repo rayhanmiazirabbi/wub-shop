@@ -39,9 +39,10 @@ const REQUIRED = [
 	'theme.json',
 	'templates/index.html',
 	'LICENSE',
+	'vendor/autoload.php',
 ];
 const FORBIDDEN =
-	/^(src|tests|docs|bin|benchmarks|node_modules|\.github|dist)\/|(^|\/)\.env(\.|$)/;
+	/^(src|tests|docs|bin|benchmarks|node_modules|\.github|dist)\/|(^|\/)\.env(\.|$)|^vendor\/bin\//;
 
 /**
  * Stop with an error message.
@@ -345,6 +346,14 @@ const pkgVersion = JSON.parse(
 if ( pkgVersion !== version ) {
 	fail(
 		`package.json version ${ pkgVersion } does not match style.css ${ version }`
+	);
+}
+const constant = /define\(\s*'WUB_SHOP_VERSION',\s*'([^']+)'\s*\)/.exec(
+	readFileSync( join( ROOT, 'functions.php' ), 'utf8' )
+)?.[ 1 ];
+if ( constant !== version ) {
+	fail(
+		`functions.php WUB_SHOP_VERSION "${ constant }" does not match style.css ${ version }`
 	);
 }
 if ( args.tag !== undefined && args.tag !== `v${ version }` ) {
