@@ -45,6 +45,14 @@ async function moduleEntries() {
 		popup: path.resolve( __dirname, 'src/js/popup.mjs' ),
 		'recent-sales': path.resolve( __dirname, 'src/js/recent-sales.mjs' ),
 		'product-share': path.resolve( __dirname, 'src/js/product-share.mjs' ),
+		'mini-cart-close': path.resolve(
+			__dirname,
+			'src/js/mini-cart-close.mjs'
+		),
+		'product-excerpt': path.resolve(
+			__dirname,
+			'src/js/product-excerpt.mjs'
+		),
 		'checkout-trust': path.resolve(
 			__dirname,
 			'src/js/checkout-trust.mjs'

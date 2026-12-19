@@ -65,6 +65,11 @@ final class CommerceBlocks {
 	public const SUMMARY_CACHE = 'wub_shop_review_summary';
 
 	/**
+	 * LiteSpeed Cache's WooCommerce integration, which owns the Store API no-cache filter.
+	 */
+	private const LITESPEED_WOO = 'LiteSpeed\Thirdparty\WooCommerce';
+
+	/**
 	 * Tab sort options: attribute value => Store API `orderby`, `order`.
 	 */
 	public const ORDERS = array(
@@ -274,13 +279,66 @@ final class CommerceBlocks {
 	public static function store_products( array $query ): array {
 		$request = new \WP_REST_Request( 'GET', '/wc/store/v1/products' );
 		$request->set_query_params( $query );
-		$response = rest_do_request( $request );
+
+		// LiteSpeed Cache hard-marks the whole page uncacheable whenever any
+		// /wc/store/ route is dispatched, including this in-process read of
+		// public catalogue data. That kept every page with product tabs or a
+		// product showcase (the homepage) out of the page cache. Detach its
+		// filter for this request only; browser Store API calls (cart,
+		// add-to-cart) still hit it and stay uncached.
+		$detached = self::detach_store_api_nocache();
+		try {
+			$response = rest_do_request( $request );
+		} finally {
+			foreach ( $detached as $callback ) {
+				add_filter( 'rest_pre_dispatch', $callback['function'], $callback['priority'], $callback['accepted_args'] );
+			}
+		}
+
 		if ( $response->is_error() ) {
 			return array();
 		}
 		// The schema returns nested stdClass objects; normalise to arrays.
 		$data = json_decode( (string) wp_json_encode( $response->get_data() ), true );
 		return is_array( $data ) ? array_values( array_filter( $data, 'is_array' ) ) : array();
+	}
+
+	/**
+	 * Remove LiteSpeed Cache's Store API no-cache filter and return what was removed.
+	 *
+	 * Matches only `LiteSpeed\Thirdparty\WooCommerce::nocache_store_api`, so
+	 * nothing happens when LiteSpeed Cache is not active.
+	 *
+	 * @return list<array{function: callable, priority: int, accepted_args: int}>
+	 */
+	private static function detach_store_api_nocache(): array {
+		global $wp_filter;
+		$hook = $wp_filter['rest_pre_dispatch'] ?? null;
+		if ( ! $hook instanceof \WP_Hook ) {
+			return array();
+		}
+
+		$removed = array();
+		foreach ( $hook->callbacks as $priority => $callbacks ) {
+			foreach ( $callbacks as $callback ) {
+				$function = $callback['function'];
+				if (
+					is_array( $function )
+					&& 'nocache_store_api' === $function[1]
+					&& is_a( $function[0], self::LITESPEED_WOO )
+				) {
+					$removed[] = array(
+						'function'      => $function,
+						'priority'      => (int) $priority,
+						'accepted_args' => (int) $callback['accepted_args'],
+					);
+				}
+			}
+		}
+		foreach ( $removed as $callback ) {
+			remove_filter( 'rest_pre_dispatch', $callback['function'], $callback['priority'] );
+		}
+		return $removed;
 	}
 
 	/**

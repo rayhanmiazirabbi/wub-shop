@@ -329,7 +329,24 @@
 	pointer-events: auto;
 }
 
+/* WooCommerce's add-to-cart block prints grid rules for the variable form that win by order;
+   beat them so variable products lay out like simple ones. */
+.wub-product-summary .wp-block-woocommerce-add-to-cart-form form.variations_form {
+	display: block;
+}
+
+.wub-product-summary .wp-block-woocommerce-add-to-cart-form form.cart .woocommerce-variation-add-to-cart {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+}
+
 .wub-product-summary form.cart .woocommerce-variation-add-to-cart .single_add_to_cart_button {
+	flex: 1 1 12rem;
+}
+
+.wub-product-summary form.cart .woocommerce-variation-add-to-cart .wub-buy-now {
 	flex: 1 1 100%;
 }
 
@@ -359,6 +376,18 @@
 	box-shadow: none;
 	color: #117441;
 	text-decoration: none;
+}
+
+/* Circle button: the generic pill padding above would squeeze the icon to a speck. */
+.wub-product-summary .wub-product-actions a.wp-block-wub-shop-chat-button {
+	padding: 0;
+	inline-size: 44px;
+	block-size: 44px;
+}
+
+.wub-product-summary .wub-product-actions .wp-block-wub-shop-chat-button svg {
+	inline-size: 26px;
+	block-size: 26px;
 }
 
 .wub-product-actions :is(.wub-wl-btn, .wub-cmp-btn, .wub-sg button, .wp-block-wub-shop-chat-button) {
@@ -469,6 +498,35 @@ body:has(.wub-sticky:not([hidden])) .wub-card-cart-status {
 .wub-product-summary form.variations_form .variations :is(th, td) {
 	padding-block: 0.35rem;
 	vertical-align: middle;
+}
+
+/* Label above the select, both full width, so the selector lines up with the form. */
+.wub-product-summary form.variations_form table.variations,
+.wub-product-summary form.variations_form table.variations :is(tbody, tr, th, td) {
+	display: block;
+	inline-size: 100%;
+}
+
+.wub-product-summary form.variations_form table.variations {
+	margin-block: var(--wp--preset--spacing--30, 1rem);
+}
+
+.wub-product-summary form.variations_form table.variations tr + tr {
+	margin-block-start: 0.5rem;
+}
+
+.wub-product-summary form.variations_form table.variations th {
+	padding: 0 0 0.35rem;
+	text-align: start;
+	font-weight: 600;
+}
+
+.wub-product-summary form.variations_form table.variations td {
+	padding: 0;
+}
+
+.wub-product-summary form.variations_form .variations select:not(.wub-swatch-select) {
+	max-inline-size: none;
 }
 
 /* Missing-option feedback and its inline alert. */

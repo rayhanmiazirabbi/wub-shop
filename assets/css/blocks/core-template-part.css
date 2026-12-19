@@ -29,6 +29,7 @@
  * screen readers) and the magnifier is drawn with a mask.
  */
 .wub-product-search > summary {
+	gap: 0; /* the hidden text is still a flex item; a gap would push the icon off-centre */
 	font-size: 0;
 }
 
@@ -410,9 +411,24 @@
 @media (max-width: 1050px) {
 
 	.wub-masthead {
+		position: relative;
 		flex-wrap: nowrap;
+		justify-content: flex-start;
 		gap: 0.45rem;
 		padding-block: 0.65rem;
+		min-block-size: calc(40px + 1.3rem);
+	}
+
+	/* Icons never squash or wrap, whatever the title or logo width. */
+	.wub-masthead > nav,
+	.wub-masthead :is(.wub-login__link, .wc-block-mini-cart__button, .wub-cart-link, .wub-hdr-link, .wub-product-search, .wp-block-navigation__responsive-container-open) {
+		flex: none;
+	}
+
+	/* Menu and search sit on the left, the rest on the right; the logo is centred on the
+	   bar itself so it stays put however many icons each side has. */
+	.wub-masthead .wub-product-search {
+		margin-inline-end: auto;
 	}
 
 	.wub-masthead > nav {
@@ -436,10 +452,20 @@
 	}
 
 	.wub-masthead :is(.wp-block-site-title, .wp-block-site-logo) {
-		max-inline-size: none;
+		position: absolute;
+		inset-block-start: 50%;
+		inset-inline: 0;
+		transform: translateY(-50%);
+		inline-size: fit-content;
+		max-inline-size: calc(100% - 2 * (2 * 40px + 1.35rem));
 		margin-inline: auto;
 		text-align: center;
 		font-size: clamp(1rem, 4vw, 1.6rem);
+	}
+
+	.wub-masthead .wp-block-site-logo img {
+		max-inline-size: 100%;
+		block-size: auto;
 	}
 
 	.wub-masthead :is(.wub-login__link, .wc-block-mini-cart__button, .wub-cart-link, .wub-hdr-link, .wub-product-search > summary, .wp-block-navigation__responsive-container-open) {
@@ -488,6 +514,7 @@
 	   there so menu | title | search stays balanced and the title sits centred. */
 	.wub-masthead:not(:has(:is(.wub-hdr-link, .wub-dark-toggle, .wp-block-wub-shop-language-switcher, .wp-block-wub-shop-currency-switcher))) .wub-product-search {
 		order: 3;
+		margin-inline: auto 0;
 	}
 }
 

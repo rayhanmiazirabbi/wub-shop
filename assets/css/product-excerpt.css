@@ -1,0 +1,55 @@
+/* Single product short description: clamped, with an inline "See more". */
+.wub-excerpt {
+	position: relative;
+}
+
+.wub-excerpt__text > :first-child {
+	margin-block-start: 0;
+}
+
+.wub-excerpt__text > :last-child {
+	margin-block-end: 0;
+}
+
+/* Clamp only once the script is running, so no-JS visitors read everything. */
+.wub-excerpt.is-ready:not(.is-open) .wub-excerpt__text {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 4;
+	line-clamp: 4;
+	overflow: hidden;
+}
+
+.wub-excerpt__toggle {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--wp--preset--color--accent);
+	font: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+	cursor: pointer;
+}
+
+.wub-excerpt__toggle:focus-visible {
+	outline: 3px solid var(--wp--preset--color--accent, currentcolor);
+	outline-offset: 2px;
+}
+
+/* Collapsed: the button sits at the end of the last visible line, over a fade. */
+.wub-excerpt.is-ready:not(.is-open) .wub-excerpt__toggle {
+	position: absolute;
+	inset-block-end: 0;
+	inset-inline-end: 0;
+	padding-inline-start: 2.5rem;
+	background: linear-gradient(to right, transparent, var(--wp--preset--color--base, #fff) 2rem);
+}
+
+.wub-excerpt.is-ready:not(.is-open) .wub-excerpt__toggle:dir(rtl) {
+	background: linear-gradient(to left, transparent, var(--wp--preset--color--base, #fff) 2rem);
+}
+
+.wub-excerpt.is-open .wub-excerpt__toggle {
+	margin-block-start: 0.35rem;
+}

@@ -18,6 +18,11 @@ a.wp-block-wub-shop-chat-button {
 	fill: currentcolor;
 }
 
+a.wp-block-wub-shop-chat-button svg {
+	inline-size: 28px;
+	block-size: 28px;
+}
+
 .editor-styles-wrapper .wp-block-wub-shop-chat-button {
 	position: static;
 }
