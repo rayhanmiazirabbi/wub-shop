@@ -49,6 +49,7 @@ use WubShop\WooCommerce\CategoryList;
 use WubShop\WooCommerce\CheckoutExtras;
 use WubShop\WooCommerce\CommerceBlocks;
 use WubShop\WooCommerce\PriceFormat;
+use WubShop\WooCommerce\ProductExcerpt;
 use WubShop\WooCommerce\ProductShare;
 use WubShop\WooCommerce\RecentSales;
 use WubShop\WooCommerce\Storefront;
@@ -145,6 +146,7 @@ final class Theme {
 		( new CheckoutExtras() )->register();
 		( new StoreNotice() )->register();
 		( new ProductShare() )->register();
+		( new ProductExcerpt() )->register();
 		( new RecentSales() )->register();
 		( new PopupBanner() )->register();
 		( new Breadcrumbs() )->register();

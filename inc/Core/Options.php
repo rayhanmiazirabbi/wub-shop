@@ -131,7 +131,7 @@ final class Options {
 			'blog'         => array(
 				'layout'          => array(
 					'type'    => 'string',
-					'default' => 'list',
+					'default' => 'grid',
 					'enum'    => array( 'list', 'grid' ),
 				),
 				'excerpt_length'  => array(

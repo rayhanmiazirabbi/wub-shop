@@ -9,6 +9,28 @@ the GitHub release notes and the "View details" changelog in WordPress.
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-19
+
+### Fixed
+- Mobile header: the logo or site title is now centred on the bar itself, and the
+  menu, search and right-hand icons no longer shift when the icon counts differ.
+- The header search magnifier is centred in its button again (it sat off to
+  the left).
+- Variable product pages: the option selector sits under its label, and Add to
+  cart and Buy now lay out like simple products (WooCommerce's grid rules for
+  the variable form no longer win).
+- The single product short description is no longer cut off at 60 words; it is
+  clamped to a few lines with an inline "See more" / "See less" toggle.
+- The WhatsApp button icon on product pages was squeezed to a speck; it is now
+  26px (28px on the floating button).
+- The side cart no longer shows a tinted strip beside the panel on desktop, and
+  "Return to shop" in the empty cart closes the drawer instead of navigating.
+- With LiteSpeed Cache active, pages showing Product tabs or Product showcase
+  (the homepage) were never page-cached. The in-process Store API read that
+  renders their first products tripped LiteSpeed's Store API no-cache rule;
+  that rule is now skipped for this read only, so browser cart calls stay
+  uncached.
+
 ## [0.1.1] - 2026-12-15
 
 ### Fixed

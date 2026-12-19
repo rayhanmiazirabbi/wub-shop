@@ -53,7 +53,7 @@ final class StartersTest extends TestCase {
 		$merged = Starters::merge_options( array(), array( 'header' => array( 'variant' => 'centered' ), 'blog' => array( 'layout' => 'sideways' ), 'nope' => array( 'a' => 1 ) ) );
 
 		$this->assertSame( 'centered', $merged['header']['variant'] );
-		$this->assertSame( 'list', $merged['blog']['layout'] );
+		$this->assertSame( 'grid', $merged['blog']['layout'] );
 		$this->assertArrayNotHasKey( 'nope', $merged );
 	}
 

@@ -3,9 +3,18 @@
 	min-block-size: 44px;
 }
 
-.wc-block-mini-cart__drawer {
+/* The tint belongs on the full-screen overlay. On the drawer panel it left a coloured strip
+   beside the content (the panel is wider than the content cap). */
+.wc-block-components-drawer__screen-overlay:has(.wc-block-mini-cart__drawer) {
 	background: rgb(28 32 22 / 0.42);
 	backdrop-filter: blur(2px);
+}
+
+.wc-block-components-drawer.wc-block-mini-cart__drawer {
+	--drawer-width: min(27.5rem, 100vw);
+	--neg-drawer-width: calc(-1 * min(27.5rem, 100vw));
+	inline-size: min(27.5rem, 100vw);
+	background: var(--wp--preset--color--base, #fff);
 }
 
 .wc-block-mini-cart__drawer[aria-hidden="true"] {
@@ -13,7 +22,8 @@
 }
 
 .wc-block-mini-cart__drawer .wc-block-components-drawer__content {
-	max-inline-size: min(27.5rem, 100vw);
+	inline-size: 100%;
+	max-inline-size: none;
 	box-shadow: -12px 0 40px rgb(20 24 14 / 0.18);
 }
 

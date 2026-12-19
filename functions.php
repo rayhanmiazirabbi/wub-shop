@@ -11,7 +11,7 @@ declare( strict_types=1 );
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WUB_SHOP_VERSION', '0.1.1' );
+define( 'WUB_SHOP_VERSION', '0.1.2' );
 define( 'WUB_SHOP_DIR', __DIR__ );
 
 /*

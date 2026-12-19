@@ -76,6 +76,11 @@ final class Blog {
 			return $content;
 		}
 
+		// The card image only belongs to the grid layout.
+		if ( str_contains( ' ' . $class . ' ', ' wub-card-image ' ) && 'grid' !== Options::get( 'blog.layout' ) ) {
+			return '';
+		}
+
 		$key = self::detail_key( $class );
 		return null !== $key && ! Options::get( 'blog.' . $key ) ? '' : $content;
 	}

@@ -9,6 +9,8 @@ declare( strict_types=1 );
 
 namespace WubShop\WooCommerce;
 
+use WubShop\Core\Theme;
+
 /**
  * WooCommerce swaps the Mini-Cart block for an invisible placeholder on the
  * cart and checkout pages. The icon then vanishes and the header shifts. On the
@@ -28,6 +30,8 @@ final class CartHeader {
 		add_filter( 'render_block_woocommerce/mini-cart', array( $this, 'keep_icon' ), 20 );
 		add_filter( 'render_block_woocommerce/mini-cart-footer-block', array( $this, 'drawer_actions' ), 20 );
 		add_filter( 'render_block_woocommerce/mini-cart-products-table-block', array( $this, 'drawer_controls' ) );
+		// The empty drawer's "Return to shop" button is drawn in the browser, so a small module closes the drawer on click.
+		Theme::instance()->assets()->add_module( '@wub-shop/mini-cart-close', 'mini-cart-close', static fn(): bool => ! is_cart() && ! is_checkout() );
 	}
 
 	/**
